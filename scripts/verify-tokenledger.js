@@ -129,9 +129,31 @@ function startServer() {
   return new Promise((resolve) => {
     const srv = http.createServer((req, res) => {
       const p = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+      if (p === '/index.html') {
+        res.writeHead(308, { Location: '/' });
+        res.end();
+        return;
+      }
+      if (p.endsWith('/index.html')) {
+        res.writeHead(308, { Location: p.slice(0, -10) });
+        res.end();
+        return;
+      }
+      if (p.endsWith('.html') && fs.existsSync(path.join(ROOT, p.replace(/^\/+/, '')))) {
+        res.writeHead(308, { Location: p.slice(0, -5) });
+        res.end();
+        return;
+      }
       let fp = path.join(ROOT, p.replace(/^\/+/, ''));
       if (fs.existsSync(fp) && fs.statSync(fp).isDirectory()) fp = path.join(fp, 'index.html');
-      if (!fs.existsSync(fp)) { res.writeHead(404); res.end('Not found'); return; }
+      else if (!fs.existsSync(fp) && !path.extname(fp) && fs.existsSync(fp + '.html')) fp = fp + '.html';
+      if (!fs.existsSync(fp)) {
+        const nf = path.join(ROOT, '404.html');
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        if (fs.existsSync(nf)) fs.createReadStream(nf).pipe(res);
+        else res.end('Not found');
+        return;
+      }
       res.writeHead(200, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream' });
       fs.createReadStream(fp).pipe(res);
     });
@@ -143,6 +165,7 @@ async function runBrowserTests() {
   const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const paths = [...sm.matchAll(/<loc>https:\/\/tokenledger-8x7\.pages\.dev([^<]+)<\/loc>/g)].map(m => m[1]);
   assert(paths.length === 160, `Expected 160 sitemap URLs, got ${paths.length}`);
+  assert(paths.every(p => !p.endsWith('.html')), 'sitemap.xml must use extensionless clean URLs (no .html)');
 
   const { srv, origin } = await startServer();
   const browser = await chromium.launch({ headless: true });
@@ -157,6 +180,15 @@ async function runBrowserTests() {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
 
+    // Verify .html -> extensionless 308 redirect & real 404.html status
+    const r308 = await fetch(`${origin}/about.html`, { redirect: 'manual' });
+    assert.strictEqual(r308.status, 308, 'Expected 308 redirect from /about.html');
+    assert.strictEqual(r308.headers.get('location'), '/about', 'Expected /about.html -> /about');
+    const r404 = await fetch(`${origin}/does-not-exist-404`, { redirect: 'manual' });
+    assert.strictEqual(r404.status, 404, 'Expected HTTP 404 on unknown route');
+    const body404 = await r404.text();
+    assert(/noindex/i.test(body404), '404.html must include noindex');
+
     // Check all pages on mobile 390x844
     for (const p of paths) {
       const resp = await page.goto(`${origin}${p}`, { waitUntil: 'domcontentloaded' });
@@ -166,13 +198,17 @@ async function runBrowserTests() {
         title: document.title,
         h1: document.querySelector('h1')?.textContent?.trim() || '',
         canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
+        ogUrl: document.querySelector('meta[property="og:url"]')?.getAttribute('content') || '',
+        dotHtmlLinks: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => h && h.startsWith('/') && /\.html(?:[?#]|$)/.test(h)),
         hasBeacon: Boolean(document.querySelector('script[src*="cloudflareinsights.com/beacon.min.js"][data-cf-beacon*="5b25f3b3091241dfbaf9f4ff2f1f6cdb"]'))
       }));
       assert(rep.overflow <= 1, `Mobile 390px overflow ${rep.overflow}px on ${p}`);
-      assert(rep.h1.length > 5 && rep.canonical.startsWith('https://tokenledger-8x7.pages.dev'), `Metadata issue on ${p}`);
+      assert(rep.h1.length > 5 && rep.canonical === `https://tokenledger-8x7.pages.dev${p}`, `Canonical mismatch on ${p}: ${rep.canonical}`);
+      assert.strictEqual(rep.ogUrl, rep.canonical, `og:url mismatch on ${p}`);
+      assert.strictEqual(rep.dotHtmlLinks.length, 0, `Internal .html link(s) on ${p}: ${rep.dotHtmlLinks.join(', ')}`);
       assert(rep.hasBeacon, `Missing Cloudflare Web Analytics beacon on ${p}`);
     }
-    console.log(`[PASS] All ${paths.length} pages verified on 390x844 mobile (0px overflow, 200 OK, metadata intact)`);
+    console.log(`[PASS] All ${paths.length} pages verified on 390x844 mobile (0px overflow, 200 OK, clean canonicals, zero .html links)`);
 
     // Interactive E2E on Home Studio
     await page.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
@@ -192,7 +228,7 @@ async function runBrowserTests() {
     assert((await page.textContent('#kpiSonnet')).includes('$'), 'Currency switcher did not restore USD');
 
     // Interactive E2E on Token Inspector (Load sample JSON -> Minify -> verify savings banner!)
-    await page.goto(`${origin}/tools/token-inspector.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/token-inspector`, { waitUntil: 'domcontentloaded' });
     await page.click('#btnSampleJson');
     const tokBefore = Number((await page.textContent('#kpiTokOpenAI')).replace(/,/g, ''));
     await page.click('#btnMinifyJson');
@@ -200,79 +236,80 @@ async function runBrowserTests() {
     const saveVisible = await page.locator('#minifySavings').isVisible();
     assert(tokAfter < tokBefore && saveVisible, `JSON minifier failed: before=${tokBefore}, after=${tokAfter}, visible=${saveVisible}`);
 
-    // Interactive E2E on Agent Burn, SaaS Margin, RAG TCO, Self-Host GPU vs API & KO Hub
-    await page.goto(`${origin}/tools/agent-budget.html`, { waitUntil: 'domcontentloaded' });
+    // Interactive E2E on Agent Burn, SaaS Margin, RAG TCO, Self-Host GPU vs API & Locale Hubs
+    await page.goto(`${origin}/tools/agent-budget`, { waitUntil: 'domcontentloaded' });
     assert.strictEqual(await page.locator('#turnChart .tl-chart-row').count(), 14);
-    await page.goto(`${origin}/tools/saas-margin.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/saas-margin`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#saasCompareBody tr').count()) === 7);
-    await page.goto(`${origin}/tools/rag-calculator.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/rag-calculator`, { waitUntil: 'domcontentloaded' });
     assert((await page.textContent('#kpiRagTotal')).includes('$'));
-    await page.goto(`${origin}/tools/self-host-vs-api.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/self-host-vs-api`, { waitUntil: 'domcontentloaded' });
     assert((await page.textContent('#kpiBreakEven')).includes('/day'));
-    await page.goto(`${origin}/tools/mcp-schema-auditor.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/mcp-schema-auditor`, { waitUntil: 'domcontentloaded' });
     await page.click('#btnMcpSample');
     assert((await page.locator('#mcpToolTableBody tr').count()) === 3);
-    await page.goto(`${origin}/tools/multimodal-budget.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/multimodal-budget`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#voiceCompareBody tr').count()) === 4);
     await page.goto(`${origin}/ko/`, { waitUntil: 'domcontentloaded' });
     assert.strictEqual(await page.evaluate(() => document.documentElement.lang), 'ko');
     assert((await page.locator('#modelTableBody tr').count()) === 48);
+    assert((await page.textContent('h1, .tl-kicker, #spreadSummary')).includes('48'), 'KO hub should reflect 48 models');
     await page.goto(`${origin}/es/`, { waitUntil: 'domcontentloaded' });
     assert.strictEqual(await page.evaluate(() => document.documentElement.lang), 'es');
-    await page.goto(`${origin}/tools/ai-runway.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/ai-runway`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#runwayTableBody tr').count()) >= 8);
-    await page.goto(`${origin}/tools/prompt-diff.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/prompt-diff`, { waitUntil: 'domcontentloaded' });
     await page.click('#btnDiffSample');
     assert((await page.textContent('#kpiDiffDelta')).startsWith('-'));
     assert(await page.locator('#btnCopyGhAction').isVisible(), 'GitHub Action CI YAML button missing');
-    await page.goto(`${origin}/tools/fine-tune-vs-rag.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/fine-tune-vs-rag`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#ftBreakdownBody tr').count()) === 3);
     assert((await page.textContent('#kpiFtAnnual')).includes('$'));
-    await page.goto(`${origin}/tools/llm-rate-limit-planner.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/llm-rate-limit-planner`, { waitUntil: 'domcontentloaded' });
     assert((await page.textContent('#kpiRlPeakTpm')).includes('TPM'));
     assert((await page.textContent('#rlConfigPreview')).includes('tokenBucket'));
-    await page.goto(`${origin}/tools/gpu-vram-calculator.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/gpu-vram-calculator`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#vrMatrixBody tr').count()) === 5);
     assert((await page.textContent('#kpiVrTotal')).includes('GB'));
-    await page.goto(`${origin}/tools/batch-vs-realtime-router.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/batch-vs-realtime-router`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#hyWaterfallBody tr').count()) === 6);
     assert((await page.textContent('#kpiHySaveYr')).includes('/yr'));
-    await page.goto(`${origin}/tools/audio-transcription-cost.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/audio-transcription-cost`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#auSttTableBody tr').count()) === 7);
     assert((await page.locator('#auTtsTableBody tr').count()) === 8);
     assert((await page.textContent('#kpiAuTotal')).includes('/mo'));
-    await page.goto(`${origin}/tools/image-video-gen-budget.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/image-video-gen-budget`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#mvImgTableBody tr').count()) === 10);
     assert((await page.locator('#mvVidTableBody tr').count()) === 6);
     assert((await page.textContent('#kpiMvTotal')).includes('/mo'));
-    await page.goto(`${origin}/tools/llm-latency-ttft-calculator.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/llm-latency-ttft-calculator`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#ltTableBody tr').count()) === 12);
     assert((await page.textContent('#kpiLtTtft')).includes('s'));
-    await page.goto(`${origin}/tools/ai-pricing-tier-designer.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/ai-pricing-tier-designer`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#ptTableBody tr').count()) === 4);
     assert((await page.textContent('#kpiPtProCap')).includes('cr/mo'));
-    await page.goto(`${origin}/tools/vector-db-cost-calculator.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/vector-db-cost-calculator`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#vdbTableBody tr').count()) === 5);
     assert((await page.textContent('#kpiVdbRam')).includes('GB'));
-    await page.goto(`${origin}/tools/ai-coding-seat-vs-api.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/ai-coding-seat-vs-api`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#csTableBody tr').count()) === 5);
     assert((await page.textContent('#kpiCsBreakEven')).includes('sess/d'));
-    await page.goto(`${origin}/tools/llm-context-caching-roi.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/llm-context-caching-roi`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#ccTableBody tr').count()) === 4);
     assert((await page.textContent('#kpiCcBe5m')).includes('hits'));
-    await page.goto(`${origin}/tools/ai-eval-judge-budget.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/ai-eval-judge-budget`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#evTableBody tr').count()) === 6);
     assert((await page.textContent('#kpiEvCalls')).includes('/mo'));
-    await page.goto(`${origin}/tools/ai-guardrail-moderation-cost.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/ai-guardrail-moderation-cost`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#grTableBody tr').count()) === 5);
     assert((await page.textContent('#kpiGrScanned')).includes('tok'));
-    await page.goto(`${origin}/tools/multi-agent-orchestration-cost.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/multi-agent-orchestration-cost`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#swTableBody tr').count()) === 3);
     assert((await page.textContent('#kpiSwSaveYr')).includes('/yr'));
-    await page.goto(`${origin}/tools/llm-context-compaction-roi.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/llm-context-compaction-roi`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#cpTableBody tr').count()) === 4);
     assert((await page.textContent('#kpiCpSaveYr')).includes('/yr'));
-    await page.goto(`${origin}/tools/enterprise-ptu-vs-paygo.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/tools/enterprise-ptu-vs-paygo`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#ptuTableBody tr').count()) === 3);
     assert((await page.textContent('#kpiPtuBe')).includes('%'));
     await page.click('#tlCmdOpen');

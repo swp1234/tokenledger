@@ -6,8 +6,8 @@
   <meta name="google-site-verification" content="SaGeXV5HO2lva9I9zv9PY--mkPvtS7n29UgDVj5rM9I">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <title>AI 大模型 API 费用计算器 (GPT-5, Claude 4, Gemini 2.5, DeepSeek) — 缓存与批处理 | TokenLedger</title>
-  <meta name="description" content="免费、100%本地运行的24款大模型 API 成本计算器，支持提示词缓存、50% Batch 批处理折扣、70/30 模型路由省钱测算与 CSV/Markdown 导出。">
-  <meta name="dateModified" content="2026-11-28">
+  <meta name="description" content="免费、100%本地运行的48款大模型 API 成本计算器，支持提示词缓存、50% Batch 批处理折扣、70/30 模型路由省钱测算与 CSV/Markdown 导出。">
+  <meta name="dateModified" content="2026-12-08">
   <link rel="canonical" href="https://tokenledger-8x7.pages.dev/zh/">
   <link rel="alternate" hreflang="en" href="https://tokenledger-8x7.pages.dev/">
   <link rel="alternate" hreflang="ko" href="https://tokenledger-8x7.pages.dev/ko/">
@@ -24,12 +24,12 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI 大模型 API 费用计算器 (GPT-5, Claude 4, Gemini 2.5, DeepSeek) — 缓存与批处理 | TokenLedger">
-  <meta property="og:description" content="免费、100%本地运行的24款大模型 API 成本计算器，支持提示词缓存、50% Batch 批处理折扣、70/30 模型路由省钱测算与 CSV/Markdown 导出。">
+  <meta property="og:description" content="免费、100%本地运行的48款大模型 API 成本计算器，支持提示词缓存、50% Batch 批处理折扣、70/30 模型路由省钱测算与 CSV/Markdown 导出。">
   <meta property="og:url" content="https://tokenledger-8x7.pages.dev/zh/">
   <meta property="og:image" content="https://tokenledger-8x7.pages.dev/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI 大模型 API 费用计算器 (GPT-5, Claude 4, Gemini 2.5, DeepSeek) — 缓存与批处理 | TokenLedger">
-  <meta name="twitter:description" content="免费、100%本地运行的24款大模型 API 成本计算器，支持提示词缓存、50% Batch 批处理折扣、70/30 模型路由省钱测算与 CSV/Markdown 导出。">
+  <meta name="twitter:description" content="免费、100%本地运行的48款大模型 API 成本计算器，支持提示词缓存、50% Batch 批处理折扣、70/30 模型路由省钱测算与 CSV/Markdown 导出。">
   <meta name="twitter:image" content="https://tokenledger-8x7.pages.dev/og-image.png">
 
   <link rel="stylesheet" href="/css/tokenledger.css">
@@ -50,6 +50,27 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "我粘贴的 Prompt 或 JSON 会上传到服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。所有 48 款大模型价格测算、Token 估算与 CSV/Markdown 导出均 100% 在本地浏览器运行，零网络上传。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "提示词缓存与大小模型路由能省多少成本？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "对系统提示词和工具定义开启缓存可获 75%–90% 折扣，配合 70% 简单流量路由至轻量模型，通常可降低 65%–85% 月度账单。"
+          }
+        }
+      ]
     }
   ]
 }
@@ -62,13 +83,13 @@
       <a href="/" class="tl-brand"><span class="tl-logo" aria-hidden="true">TL</span><span>TokenLedger</span></a>
       <nav class="tl-nav-links" aria-label="Primary">
         <a href="/" class="active">Estimator</a>
-        <a href="/tools/agent-budget.html">Agent Burn</a>
-        <a href="/tools/mcp-schema-auditor.html">MCP Tax</a>
-        <a href="/tools/saas-margin.html">SaaS Margin</a>
-        <a href="/tools/rag-calculator.html">RAG TCO</a>
-        <a href="/tools/self-host-vs-api.html">GPU vs API</a>
-        <a href="/tools/multimodal-budget.html">Voice & Vision</a>
-        <a href="/tools/token-inspector.html">Inspector</a>
+        <a href="/tools/agent-budget">Agent Burn</a>
+        <a href="/tools/mcp-schema-auditor">MCP Tax</a>
+        <a href="/tools/saas-margin">SaaS Margin</a>
+        <a href="/tools/rag-calculator">RAG TCO</a>
+        <a href="/tools/self-host-vs-api">GPU vs API</a>
+        <a href="/tools/multimodal-budget">Voice & Vision</a>
+        <a href="/tools/token-inspector">Inspector</a>
       </nav>
       <div class="tl-nav-actions">
         <button type="button" id="tlCmdOpen" class="tl-icon-btn" title="Quick Search (Ctrl+K)" aria-label="Quick Search">⌘K</button>
@@ -86,9 +107,9 @@
 
   <main id="main" class="tl-wrap">
   <section class="tl-hero">
-    <div class="tl-kicker">24款大模型 · 100% 浏览器本地运行 · 零数据上传</div>
+    <div class="tl-kicker">48款大模型 · 100% 浏览器本地运行 · 零数据上传</div>
     <h1>AI 与大模型 API 成本计算器 &amp; FinOps 工作台</h1>
-    <p>即时对比 OpenAI GPT-5、Claude 4、Gemini 2.5、DeepSeek、Llama 4 与通义千问等24款模型的单次、月度与年度 API 成本。</p>
+    <p>即时对比 OpenAI GPT-5、Claude 4、Gemini 2.5、DeepSeek、Llama 4 与通义千问等48款模型的单次、月度与年度 API 成本。</p>
     <div class="tl-pills">
       <a class="tl-pill" href="/" style="text-decoration:none">English</a>
       <a class="tl-pill" href="/ko/" style="text-decoration:none">한국어</a>
@@ -97,14 +118,18 @@
       <a class="tl-pill" href="/fr/" style="text-decoration:none">Français</a>
       <a class="tl-pill" href="/es/" style="text-decoration:none">Español</a>
       <a class="tl-pill" href="/pt/" style="text-decoration:none">Português</a>
+      <a class="tl-pill" href="/zh/" style="text-decoration:none">中文</a>
+      <a class="tl-pill" href="/hi/" style="text-decoration:none">हिन्दी</a>
+      <a class="tl-pill" href="/id/" style="text-decoration:none">Indonesia</a>
+      <a class="tl-pill" href="/tr/" style="text-decoration:none">Türkçe</a>
     </div>
   </section>
 
   <section class="tl-grid-4">
-    <div class="kpi-card"><div class="kpi-label">Lowest Monthly</div><div class="kpi-val accent" id="kpiCheapest">$0.00/mo</div><div class="kpi-sub" id="kpiCheapestSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">最低月度成本</div><div class="kpi-val accent" id="kpiCheapest">$0.00/mo</div><div class="kpi-sub" id="kpiCheapestSub">-</div></div>
     <div class="kpi-card"><div class="kpi-label">OpenAI GPT-5</div><div class="kpi-val" id="kpiGpt5">$0.00/mo</div><div class="kpi-sub" id="kpiGpt5Sub">-</div></div>
     <div class="kpi-card"><div class="kpi-label">Claude Sonnet 4</div><div class="kpi-val" id="kpiSonnet">$0.00/mo</div><div class="kpi-sub" id="kpiSonnetSub">-</div></div>
-    <div class="kpi-card"><div class="kpi-label">Cascade Savings</div><div class="kpi-val accent" id="kpiCascadeSave">$0.00/mo</div><div class="kpi-sub" id="kpiCascadeSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">级联路由节省</div><div class="kpi-val accent" id="kpiCascadeSave">$0.00/mo</div><div class="kpi-sub" id="kpiCascadeSub">-</div></div>
   </section>
 
   <section class="tl-grid-2">
@@ -150,9 +175,9 @@
     </div>
   </section>
 
-  <section class="tl-panel">
+  <section class="tl-panel" style="margin-bottom:24px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
-      <h2 style="margin:0">3. 24款模型实时成本对比表</h2>
+      <h2 style="margin:0">3. 48款模型实时成本对比表</h2>
       <div id="spreadSummary" class="kpi-sub num" style="margin:0"></div>
     </div>
     <div class="tl-chips">
@@ -164,9 +189,27 @@
     </div>
     <div class="tl-table-wrap">
       <table class="tl-table">
-        <thead><tr><th>Model &amp; Context</th><th>Tier</th><th>In / Out (1M)</th><th>Per Req</th><th>Monthly</th><th>Annual</th><th>Relative</th></tr></thead>
+        <thead><tr><th>模型与上下文</th><th>级别</th><th>输入 / 输出 (1M)</th><th>单次请求</th><th>月度费用</th><th>年度费用</th><th>相对成本</th></tr></thead>
         <tbody id="modelTableBody"></tbody>
       </table>
+    </div>
+  </section>
+
+  <section style="margin-bottom:24px">
+    <h2 style="margin:0 0 12px">AI FinOps 专项成本工作台</h2>
+    <div class="tl-card-grid">
+      <a class="tl-link-card" href="/tools/agent-budget"><strong>AI Agent Loop Burn</strong><span>O(N²) context growth vs caching &amp; windowing.</span><em>Open →</em></a>
+      <a class="tl-link-card" href="/tools/mcp-schema-auditor"><strong>MCP Schema Tax Auditor</strong><span>Audit MCP tool tokens &amp; JSON bloat.</span><em>Open →</em></a>
+      <a class="tl-link-card" href="/tools/saas-margin"><strong>AI SaaS Gross Margin</strong><span>Per-seat COGS &amp; break-even request caps.</span><em>Open →</em></a>
+      <a class="tl-link-card" href="/tools/rag-calculator"><strong>RAG &amp; Vector DB TCO</strong><span>Embeddings, HNSW RAM &amp; synthesis spend.</span><em>Open →</em></a>
+    </div>
+  </section>
+
+  <section class="tl-prose">
+    <h2>常见问题（中文指南）</h2>
+    <div class="tl-faq-grid">
+      <div class="tl-faq-item"><h3>我粘贴的 Prompt 或 JSON 会上传到服务器吗？</h3><p>不会。所有 48 款大模型价格测算、Token 估算与 CSV/Markdown 导出均 100% 在本地浏览器运行，零网络上传。</p></div>
+      <div class="tl-faq-item"><h3>提示词缓存与大小模型路由能省多少成本？</h3><p>对系统提示词和工具定义开启缓存可获 75%–90% 折扣，配合 70% 简单流量路由至轻量模型，通常可降低 65%–85% 月度账单。</p></div>
     </div>
   </section>
   <section class="tl-resources" aria-label="Recommended AI Engineering and FinOps Books">
@@ -194,10 +237,10 @@
 
   <footer class="tl-footer">
     <div class="tl-footer-inner">
-      <div><strong>TokenLedger</strong> &bull; 100% Browser-Private AI &amp; LLM FinOps Studio &bull; Pricing snapshot: 2026-11-28</div>
+      <div><strong>TokenLedger</strong> &bull; 100% Browser-Private AI &amp; LLM FinOps Studio &bull; Pricing snapshot: 2026-12-08</div>
       <div>
-        <a href="/about.html">Methodology</a>
-        <a href="/privacy.html">Privacy</a>
+        <a href="/about">Methodology</a>
+        <a href="/privacy">Privacy</a>
         <a href="/api/pricing.json">Pricing JSON</a>
         <a href="https://github.com/swp1234/tokenledger" target="_blank" rel="noopener">GitHub ↗</a>
       </div>

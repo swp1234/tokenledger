@@ -6,8 +6,8 @@
   <meta name="google-site-verification" content="SaGeXV5HO2lva9I9zv9PY--mkPvtS7n29UgDVj5rM9I">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <title>Kalkulator Biaya API LLM &amp; AI (GPT-5, Claude 4, Gemini 2.5, DeepSeek) | TokenLedger</title>
-  <meta name="description" content="Hitung biaya bulanan &amp; tahunan 24 API LLM secara lokal dengan Prompt Caching, diskon Batch 50%, simulasi model router, dan ekspor CSV/Markdown.">
-  <meta name="dateModified" content="2026-11-28">
+  <meta name="description" content="Hitung biaya bulanan &amp; tahunan 48 API LLM secara lokal dengan Prompt Caching, diskon Batch 50%, simulasi model router, dan ekspor CSV/Markdown.">
+  <meta name="dateModified" content="2026-12-08">
   <link rel="canonical" href="https://tokenledger-8x7.pages.dev/id/">
   <link rel="alternate" hreflang="en" href="https://tokenledger-8x7.pages.dev/">
   <link rel="alternate" hreflang="ko" href="https://tokenledger-8x7.pages.dev/ko/">
@@ -24,12 +24,12 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kalkulator Biaya API LLM &amp; AI (GPT-5, Claude 4, Gemini 2.5, DeepSeek) | TokenLedger">
-  <meta property="og:description" content="Hitung biaya bulanan &amp; tahunan 24 API LLM secara lokal dengan Prompt Caching, diskon Batch 50%, simulasi model router, dan ekspor CSV/Markdown.">
+  <meta property="og:description" content="Hitung biaya bulanan &amp; tahunan 48 API LLM secara lokal dengan Prompt Caching, diskon Batch 50%, simulasi model router, dan ekspor CSV/Markdown.">
   <meta property="og:url" content="https://tokenledger-8x7.pages.dev/id/">
   <meta property="og:image" content="https://tokenledger-8x7.pages.dev/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kalkulator Biaya API LLM &amp; AI (GPT-5, Claude 4, Gemini 2.5, DeepSeek) | TokenLedger">
-  <meta name="twitter:description" content="Hitung biaya bulanan &amp; tahunan 24 API LLM secara lokal dengan Prompt Caching, diskon Batch 50%, simulasi model router, dan ekspor CSV/Markdown.">
+  <meta name="twitter:description" content="Hitung biaya bulanan &amp; tahunan 48 API LLM secara lokal dengan Prompt Caching, diskon Batch 50%, simulasi model router, dan ekspor CSV/Markdown.">
   <meta name="twitter:image" content="https://tokenledger-8x7.pages.dev/og-image.png">
 
   <link rel="stylesheet" href="/css/tokenledger.css">
@@ -50,6 +50,27 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apakah prompt saya dikirim ke server mana pun?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak pernah. Estimasi token, matriks 48 model, dan ekspor CSV/Markdown berjalan 100% secara lokal di browser Anda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Seberapa besar penghematan Prompt Caching dan Batch API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prompt caching memangkas biaya prefiks berulang sebesar 75–90%, sedangkan Batch API memberi diskon 50% untuk pemrosesan asinkron."
+          }
+        }
+      ]
     }
   ]
 }
@@ -62,13 +83,13 @@
       <a href="/" class="tl-brand"><span class="tl-logo" aria-hidden="true">TL</span><span>TokenLedger</span></a>
       <nav class="tl-nav-links" aria-label="Primary">
         <a href="/" class="active">Estimator</a>
-        <a href="/tools/agent-budget.html">Agent Burn</a>
-        <a href="/tools/mcp-schema-auditor.html">MCP Tax</a>
-        <a href="/tools/saas-margin.html">SaaS Margin</a>
-        <a href="/tools/rag-calculator.html">RAG TCO</a>
-        <a href="/tools/self-host-vs-api.html">GPU vs API</a>
-        <a href="/tools/multimodal-budget.html">Voice & Vision</a>
-        <a href="/tools/token-inspector.html">Inspector</a>
+        <a href="/tools/agent-budget">Agent Burn</a>
+        <a href="/tools/mcp-schema-auditor">MCP Tax</a>
+        <a href="/tools/saas-margin">SaaS Margin</a>
+        <a href="/tools/rag-calculator">RAG TCO</a>
+        <a href="/tools/self-host-vs-api">GPU vs API</a>
+        <a href="/tools/multimodal-budget">Voice & Vision</a>
+        <a href="/tools/token-inspector">Inspector</a>
       </nav>
       <div class="tl-nav-actions">
         <button type="button" id="tlCmdOpen" class="tl-icon-btn" title="Quick Search (Ctrl+K)" aria-label="Quick Search">⌘K</button>
@@ -86,7 +107,7 @@
 
   <main id="main" class="tl-wrap">
   <section class="tl-hero">
-    <div class="tl-kicker">24 MODEL AI · 100% PRIVAT DI BROWSER · TANPA UPLOAD</div>
+    <div class="tl-kicker">48 MODEL AI · 100% PRIVAT DI BROWSER · TANPA UPLOAD</div>
     <h1>Kalkulator Biaya API LLM &amp; Studio FinOps</h1>
     <p>Bandingkan biaya real-time untuk GPT-5, Claude 4, Gemini 2.5, DeepSeek, Llama 4, dan Mistral lengkap dengan caching, agen multi-turn, dan margin SaaS.</p>
     <div class="tl-pills">
@@ -97,14 +118,18 @@
       <a class="tl-pill" href="/fr/" style="text-decoration:none">Français</a>
       <a class="tl-pill" href="/es/" style="text-decoration:none">Español</a>
       <a class="tl-pill" href="/pt/" style="text-decoration:none">Português</a>
+      <a class="tl-pill" href="/zh/" style="text-decoration:none">中文</a>
+      <a class="tl-pill" href="/hi/" style="text-decoration:none">हिन्दी</a>
+      <a class="tl-pill" href="/id/" style="text-decoration:none">Indonesia</a>
+      <a class="tl-pill" href="/tr/" style="text-decoration:none">Türkçe</a>
     </div>
   </section>
 
   <section class="tl-grid-4">
-    <div class="kpi-card"><div class="kpi-label">Lowest Monthly</div><div class="kpi-val accent" id="kpiCheapest">$0.00/mo</div><div class="kpi-sub" id="kpiCheapestSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Biaya Bulanan Terendah</div><div class="kpi-val accent" id="kpiCheapest">$0.00/mo</div><div class="kpi-sub" id="kpiCheapestSub">-</div></div>
     <div class="kpi-card"><div class="kpi-label">OpenAI GPT-5</div><div class="kpi-val" id="kpiGpt5">$0.00/mo</div><div class="kpi-sub" id="kpiGpt5Sub">-</div></div>
     <div class="kpi-card"><div class="kpi-label">Claude Sonnet 4</div><div class="kpi-val" id="kpiSonnet">$0.00/mo</div><div class="kpi-sub" id="kpiSonnetSub">-</div></div>
-    <div class="kpi-card"><div class="kpi-label">Cascade Savings</div><div class="kpi-val accent" id="kpiCascadeSave">$0.00/mo</div><div class="kpi-sub" id="kpiCascadeSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Penghematan Kaskade</div><div class="kpi-val accent" id="kpiCascadeSave">$0.00/mo</div><div class="kpi-sub" id="kpiCascadeSub">-</div></div>
   </section>
 
   <section class="tl-grid-2">
@@ -150,7 +175,7 @@
     </div>
   </section>
 
-  <section class="tl-panel">
+  <section class="tl-panel" style="margin-bottom:24px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
       <h2 style="margin:0">3. Matriks Biaya 24 Model LLM</h2>
       <div id="spreadSummary" class="kpi-sub num" style="margin:0"></div>
@@ -164,9 +189,27 @@
     </div>
     <div class="tl-table-wrap">
       <table class="tl-table">
-        <thead><tr><th>Model &amp; Context</th><th>Tier</th><th>In / Out (1M)</th><th>Per Req</th><th>Monthly</th><th>Annual</th><th>Relative</th></tr></thead>
+        <thead><tr><th>Model &amp; Konteks</th><th>Tingkat</th><th>Input / Output (1M)</th><th>Per Permintaan</th><th>Bulanan</th><th>Tahunan</th><th>Relatif</th></tr></thead>
         <tbody id="modelTableBody"></tbody>
       </table>
+    </div>
+  </section>
+
+  <section style="margin-bottom:24px">
+    <h2 style="margin:0 0 12px">Kalkulator AI FinOps Khusus</h2>
+    <div class="tl-card-grid">
+      <a class="tl-link-card" href="/tools/agent-budget"><strong>AI Agent Loop Burn</strong><span>O(N²) context growth vs caching &amp; windowing.</span><em>Open →</em></a>
+      <a class="tl-link-card" href="/tools/mcp-schema-auditor"><strong>MCP Schema Tax Auditor</strong><span>Audit MCP tool tokens &amp; JSON bloat.</span><em>Open →</em></a>
+      <a class="tl-link-card" href="/tools/saas-margin"><strong>AI SaaS Gross Margin</strong><span>Per-seat COGS &amp; break-even request caps.</span><em>Open →</em></a>
+      <a class="tl-link-card" href="/tools/rag-calculator"><strong>RAG &amp; Vector DB TCO</strong><span>Embeddings, HNSW RAM &amp; synthesis spend.</span><em>Open →</em></a>
+    </div>
+  </section>
+
+  <section class="tl-prose">
+    <h2>Pertanyaan Umum (Bahasa Indonesia)</h2>
+    <div class="tl-faq-grid">
+      <div class="tl-faq-item"><h3>Apakah prompt saya dikirim ke server mana pun?</h3><p>Tidak pernah. Estimasi token, matriks 48 model, dan ekspor CSV/Markdown berjalan 100% secara lokal di browser Anda.</p></div>
+      <div class="tl-faq-item"><h3>Seberapa besar penghematan Prompt Caching dan Batch API?</h3><p>Prompt caching memangkas biaya prefiks berulang sebesar 75–90%, sedangkan Batch API memberi diskon 50% untuk pemrosesan asinkron.</p></div>
     </div>
   </section>
   <section class="tl-resources" aria-label="Recommended AI Engineering and FinOps Books">
@@ -194,10 +237,10 @@
 
   <footer class="tl-footer">
     <div class="tl-footer-inner">
-      <div><strong>TokenLedger</strong> &bull; 100% Browser-Private AI &amp; LLM FinOps Studio &bull; Pricing snapshot: 2026-11-28</div>
+      <div><strong>TokenLedger</strong> &bull; 100% Browser-Private AI &amp; LLM FinOps Studio &bull; Pricing snapshot: 2026-12-08</div>
       <div>
-        <a href="/about.html">Methodology</a>
-        <a href="/privacy.html">Privacy</a>
+        <a href="/about">Methodology</a>
+        <a href="/privacy">Privacy</a>
         <a href="/api/pricing.json">Pricing JSON</a>
         <a href="https://github.com/swp1234/tokenledger" target="_blank" rel="noopener">GitHub ↗</a>
       </div>

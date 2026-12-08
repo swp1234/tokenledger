@@ -7,14 +7,14 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <title>LLM GPU VRAM &amp; KV-Cache Math: Sizing FP16, FP8 &amp; Q4_K_M Without OOM Crashes | TokenLedger</title>
   <meta name="description" content="Exact formula for model weights + Grouped-Query Attention (GQA) KV-cache memory across concurrent batches so you rent the right GPU node.">
-  <meta name="dateModified" content="2026-11-28">
-  <link rel="canonical" href="https://tokenledger-8x7.pages.dev/guides/llm-gpu-vram-kv-cache-quantization-guide.html">
+  <meta name="dateModified" content="2026-12-08">
+  <link rel="canonical" href="https://tokenledger-8x7.pages.dev/guides/llm-gpu-vram-kv-cache-quantization-guide">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="LLM GPU VRAM &amp; KV-Cache Math: Sizing FP16, FP8 &amp; Q4_K_M Without OOM Crashes | TokenLedger">
   <meta property="og:description" content="Exact formula for model weights + Grouped-Query Attention (GQA) KV-cache memory across concurrent batches so you rent the right GPU node.">
-  <meta property="og:url" content="https://tokenledger-8x7.pages.dev/guides/llm-gpu-vram-kv-cache-quantization-guide.html">
+  <meta property="og:url" content="https://tokenledger-8x7.pages.dev/guides/llm-gpu-vram-kv-cache-quantization-guide">
   <meta property="og:image" content="https://tokenledger-8x7.pages.dev/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LLM GPU VRAM &amp; KV-Cache Math: Sizing FP16, FP8 &amp; Q4_K_M Without OOM Crashes | TokenLedger">
@@ -30,13 +30,13 @@
       "@type": "Article",
       "headline": "LLM GPU VRAM & KV-Cache Math: Sizing FP16, FP8 & Q4_K_M Without OOM Crashes",
       "description": "Exact formula for model weights + Grouped-Query Attention (GQA) KV-cache memory across concurrent batches so you rent the right GPU node.",
-      "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
       "author": {
         "@type": "Organization",
         "name": "TokenLedger"
       },
-      "mainEntityOfPage": "https://tokenledger-8x7.pages.dev/guides/llm-gpu-vram-kv-cache-quantization-guide.html",
+      "mainEntityOfPage": "https://tokenledger-8x7.pages.dev/guides/llm-gpu-vram-kv-cache-quantization-guide",
       "image": "https://tokenledger-8x7.pages.dev/og-image.png"
     },
     {
@@ -52,7 +52,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "LLM GPU VRAM & KV-Cache Math: Sizing FP16, FP8 & Q4_K_M Without OOM Crashes",
-          "item": "https://tokenledger-8x7.pages.dev/guides/llm-gpu-vram-kv-cache-quantization-guide.html"
+          "item": "https://tokenledger-8x7.pages.dev/guides/llm-gpu-vram-kv-cache-quantization-guide"
         }
       ]
     }
@@ -67,13 +67,13 @@
       <a href="/" class="tl-brand"><span class="tl-logo" aria-hidden="true">TL</span><span>TokenLedger</span></a>
       <nav class="tl-nav-links" aria-label="Primary">
         <a href="/">Estimator</a>
-        <a href="/tools/agent-budget.html">Agent Burn</a>
-        <a href="/tools/mcp-schema-auditor.html">MCP Tax</a>
-        <a href="/tools/saas-margin.html">SaaS Margin</a>
-        <a href="/tools/rag-calculator.html">RAG TCO</a>
-        <a href="/tools/self-host-vs-api.html">GPU vs API</a>
-        <a href="/tools/multimodal-budget.html">Voice & Vision</a>
-        <a href="/tools/token-inspector.html">Inspector</a>
+        <a href="/tools/agent-budget">Agent Burn</a>
+        <a href="/tools/mcp-schema-auditor">MCP Tax</a>
+        <a href="/tools/saas-margin">SaaS Margin</a>
+        <a href="/tools/rag-calculator">RAG TCO</a>
+        <a href="/tools/self-host-vs-api">GPU vs API</a>
+        <a href="/tools/multimodal-budget">Voice & Vision</a>
+        <a href="/tools/token-inspector">Inspector</a>
       </nav>
       <div class="tl-nav-actions">
         <button type="button" id="tlCmdOpen" class="tl-icon-btn" title="Quick Search (Ctrl+K)" aria-label="Quick Search">⌘K</button>
@@ -94,14 +94,14 @@
     <div class="tl-kicker">AI FINOPS ENGINEERING PLAYBOOK</div>
     <h1>LLM GPU VRAM &amp; KV-Cache Math: Sizing FP16, FP8 &amp; Q4_K_M Without OOM Crashes</h1>
     <p>Exact formula for model weights + Grouped-Query Attention (GQA) KV-cache memory across concurrent batches so you rent the right GPU node.</p>
-    <div class="tl-btn-bar"><a class="tl-btn tl-btn-primary" href="/tools/gpu-vram-calculator.html">Open GPU VRAM &amp; KV-Cache Calculator →</a></div>
+    <div class="tl-btn-bar"><a class="tl-btn tl-btn-primary" href="/tools/gpu-vram-calculator">Open GPU VRAM &amp; KV-Cache Calculator →</a></div>
   </section>
   <article class="tl-panel tl-prose">
     <h2>1. Why Model Weights Are Only Half the VRAM Story</h2>
     <p>A 70B model in Q4_K_M takes ~41 GB of weights, yet serving 16 concurrent 32K-context users in FP16 KV-cache adds 20+ GB of dynamic KV memory plus activation buffers—pushing a single 48 GB L40S straight into OOM.</p>
     <h2>2. Cutting KV-Cache Footprint 50% with FP8 KV Quantization</h2>
     <p>Modern engines like vLLM and TensorRT-LLM support FP8 KV-cache quantization with negligible perplexity loss, immediately doubling concurrent batch capacity on the exact same GPU hardware.</p>
-    <div class="tl-btn-bar" style="margin-top:24px"><a class="tl-btn tl-btn-primary" href="/tools/gpu-vram-calculator.html">Open GPU VRAM &amp; KV-Cache Calculator →</a><a class="tl-btn" href="/">All 24 Models Estimator</a></div>
+    <div class="tl-btn-bar" style="margin-top:24px"><a class="tl-btn tl-btn-primary" href="/tools/gpu-vram-calculator">Open GPU VRAM &amp; KV-Cache Calculator →</a><a class="tl-btn" href="/">All 48 Models Estimator</a></div>
   </article>
   <section class="tl-resources" aria-label="Recommended AI Engineering and FinOps Books">
     <h2>Recommended AI Engineering &amp; Cloud FinOps Books</h2>
@@ -128,10 +128,10 @@
 
   <footer class="tl-footer">
     <div class="tl-footer-inner">
-      <div><strong>TokenLedger</strong> &bull; 100% Browser-Private AI &amp; LLM FinOps Studio &bull; Pricing snapshot: 2026-11-28</div>
+      <div><strong>TokenLedger</strong> &bull; 100% Browser-Private AI &amp; LLM FinOps Studio &bull; Pricing snapshot: 2026-12-08</div>
       <div>
-        <a href="/about.html">Methodology</a>
-        <a href="/privacy.html">Privacy</a>
+        <a href="/about">Methodology</a>
+        <a href="/privacy">Privacy</a>
         <a href="/api/pricing.json">Pricing JSON</a>
         <a href="https://github.com/swp1234/tokenledger" target="_blank" rel="noopener">GitHub ↗</a>
       </div>

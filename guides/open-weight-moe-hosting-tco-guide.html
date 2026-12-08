@@ -7,14 +7,14 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <title>Hosting Open-Weight MoE Models (Llama 4 &amp; DeepSeek-R1) vs. Managed APIs: 2026 TCO | TokenLedger</title>
   <meta name="description" content="Understanding why Mixture-of-Experts models run fast per token yet demand huge total VRAM—and where the real cloud vs GPU break-even sits.">
-  <meta name="dateModified" content="2026-11-28">
-  <link rel="canonical" href="https://tokenledger-8x7.pages.dev/guides/open-weight-moe-hosting-tco-guide.html">
+  <meta name="dateModified" content="2026-12-08">
+  <link rel="canonical" href="https://tokenledger-8x7.pages.dev/guides/open-weight-moe-hosting-tco-guide">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Hosting Open-Weight MoE Models (Llama 4 &amp; DeepSeek-R1) vs. Managed APIs: 2026 TCO | TokenLedger">
   <meta property="og:description" content="Understanding why Mixture-of-Experts models run fast per token yet demand huge total VRAM—and where the real cloud vs GPU break-even sits.">
-  <meta property="og:url" content="https://tokenledger-8x7.pages.dev/guides/open-weight-moe-hosting-tco-guide.html">
+  <meta property="og:url" content="https://tokenledger-8x7.pages.dev/guides/open-weight-moe-hosting-tco-guide">
   <meta property="og:image" content="https://tokenledger-8x7.pages.dev/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hosting Open-Weight MoE Models (Llama 4 &amp; DeepSeek-R1) vs. Managed APIs: 2026 TCO | TokenLedger">
@@ -30,13 +30,13 @@
       "@type": "Article",
       "headline": "Hosting Open-Weight MoE Models (Llama 4 & DeepSeek-R1) vs. Managed APIs: 2026 TCO",
       "description": "Understanding why Mixture-of-Experts models run fast per token yet demand huge total VRAM—and where the real cloud vs GPU break-even sits.",
-      "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
       "author": {
         "@type": "Organization",
         "name": "TokenLedger"
       },
-      "mainEntityOfPage": "https://tokenledger-8x7.pages.dev/guides/open-weight-moe-hosting-tco-guide.html",
+      "mainEntityOfPage": "https://tokenledger-8x7.pages.dev/guides/open-weight-moe-hosting-tco-guide",
       "image": "https://tokenledger-8x7.pages.dev/og-image.png"
     },
     {
@@ -52,7 +52,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Hosting Open-Weight MoE Models (Llama 4 & DeepSeek-R1) vs. Managed APIs: 2026 TCO",
-          "item": "https://tokenledger-8x7.pages.dev/guides/open-weight-moe-hosting-tco-guide.html"
+          "item": "https://tokenledger-8x7.pages.dev/guides/open-weight-moe-hosting-tco-guide"
         }
       ]
     }
@@ -67,13 +67,13 @@
       <a href="/" class="tl-brand"><span class="tl-logo" aria-hidden="true">TL</span><span>TokenLedger</span></a>
       <nav class="tl-nav-links" aria-label="Primary">
         <a href="/">Estimator</a>
-        <a href="/tools/agent-budget.html">Agent Burn</a>
-        <a href="/tools/mcp-schema-auditor.html">MCP Tax</a>
-        <a href="/tools/saas-margin.html">SaaS Margin</a>
-        <a href="/tools/rag-calculator.html">RAG TCO</a>
-        <a href="/tools/self-host-vs-api.html">GPU vs API</a>
-        <a href="/tools/multimodal-budget.html">Voice & Vision</a>
-        <a href="/tools/token-inspector.html">Inspector</a>
+        <a href="/tools/agent-budget">Agent Burn</a>
+        <a href="/tools/mcp-schema-auditor">MCP Tax</a>
+        <a href="/tools/saas-margin">SaaS Margin</a>
+        <a href="/tools/rag-calculator">RAG TCO</a>
+        <a href="/tools/self-host-vs-api">GPU vs API</a>
+        <a href="/tools/multimodal-budget">Voice & Vision</a>
+        <a href="/tools/token-inspector">Inspector</a>
       </nav>
       <div class="tl-nav-actions">
         <button type="button" id="tlCmdOpen" class="tl-icon-btn" title="Quick Search (Ctrl+K)" aria-label="Quick Search">⌘K</button>
@@ -94,14 +94,14 @@
     <div class="tl-kicker">AI FINOPS ENGINEERING PLAYBOOK</div>
     <h1>Hosting Open-Weight MoE Models (Llama 4 &amp; DeepSeek-R1) vs. Managed APIs: 2026 TCO</h1>
     <p>Understanding why Mixture-of-Experts models run fast per token yet demand huge total VRAM—and where the real cloud vs GPU break-even sits.</p>
-    <div class="tl-btn-bar"><a class="tl-btn tl-btn-primary" href="/tools/gpu-vram-calculator.html">Size MoE VRAM &amp; Monthly Cost →</a></div>
+    <div class="tl-btn-bar"><a class="tl-btn tl-btn-primary" href="/tools/gpu-vram-calculator">Size MoE VRAM &amp; Monthly Cost →</a></div>
   </section>
   <article class="tl-panel tl-prose">
     <h2>1. Active Parameters vs. Total VRAM Footprint</h2>
     <p>An MoE model like DeepSeek-R1 activates only ~37B parameters per token (fast inference), yet ALL 671B weights must reside in GPU VRAM simultaneously—requiring an 8x H100/H200 node even for a single user.</p>
     <h2>2. When Managed Open-Weight Endpoints Beat Dedicated Clusters</h2>
     <p>Until sustained traffic utilizes &gt;35% of an 8-GPU node around the clock, serverless APIs remain 5x–10x cheaper than dedicated bare-metal GPUs.</p>
-    <div class="tl-btn-bar" style="margin-top:24px"><a class="tl-btn tl-btn-primary" href="/tools/gpu-vram-calculator.html">Size MoE VRAM &amp; Monthly Cost →</a><a class="tl-btn" href="/">All 24 Models Estimator</a></div>
+    <div class="tl-btn-bar" style="margin-top:24px"><a class="tl-btn tl-btn-primary" href="/tools/gpu-vram-calculator">Size MoE VRAM &amp; Monthly Cost →</a><a class="tl-btn" href="/">All 48 Models Estimator</a></div>
   </article>
   <section class="tl-resources" aria-label="Recommended AI Engineering and FinOps Books">
     <h2>Recommended AI Engineering &amp; Cloud FinOps Books</h2>
@@ -128,10 +128,10 @@
 
   <footer class="tl-footer">
     <div class="tl-footer-inner">
-      <div><strong>TokenLedger</strong> &bull; 100% Browser-Private AI &amp; LLM FinOps Studio &bull; Pricing snapshot: 2026-11-28</div>
+      <div><strong>TokenLedger</strong> &bull; 100% Browser-Private AI &amp; LLM FinOps Studio &bull; Pricing snapshot: 2026-12-08</div>
       <div>
-        <a href="/about.html">Methodology</a>
-        <a href="/privacy.html">Privacy</a>
+        <a href="/about">Methodology</a>
+        <a href="/privacy">Privacy</a>
         <a href="/api/pricing.json">Pricing JSON</a>
         <a href="https://github.com/swp1234/tokenledger" target="_blank" rel="noopener">GitHub ↗</a>
       </div>

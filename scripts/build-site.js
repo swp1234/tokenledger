@@ -7,7 +7,7 @@ const ROOT = path.resolve(__dirname, '..');
 const ENGINE = require(path.join(ROOT, 'js', 'pricing-engine.js'));
 const ORIGIN = 'https://tokenledger-8x7.pages.dev';
 const REPO_URL = 'https://github.com/swp1234/tokenledger';
-const TODAY = '2026-11-28';
+const TODAY = '2026-12-08';
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -38,13 +38,13 @@ function renderShell(opts) {
   const canonical = `${ORIGIN}${opts.path}`;
   const nav = [
     { href: '/', label: 'Estimator', key: 'home' },
-    { href: '/tools/agent-budget.html', label: 'Agent Burn', key: 'agent' },
-    { href: '/tools/mcp-schema-auditor.html', label: 'MCP Tax', key: 'mcp' },
-    { href: '/tools/saas-margin.html', label: 'SaaS Margin', key: 'saas' },
-    { href: '/tools/rag-calculator.html', label: 'RAG TCO', key: 'rag' },
-    { href: '/tools/self-host-vs-api.html', label: 'GPU vs API', key: 'selfhost' },
-    { href: '/tools/multimodal-budget.html', label: 'Voice & Vision', key: 'multimodal' },
-    { href: '/tools/token-inspector.html', label: 'Inspector', key: 'inspector' }
+    { href: '/tools/agent-budget', label: 'Agent Burn', key: 'agent' },
+    { href: '/tools/mcp-schema-auditor', label: 'MCP Tax', key: 'mcp' },
+    { href: '/tools/saas-margin', label: 'SaaS Margin', key: 'saas' },
+    { href: '/tools/rag-calculator', label: 'RAG TCO', key: 'rag' },
+    { href: '/tools/self-host-vs-api', label: 'GPU vs API', key: 'selfhost' },
+    { href: '/tools/multimodal-budget', label: 'Voice & Vision', key: 'multimodal' },
+    { href: '/tools/token-inspector', label: 'Inspector', key: 'inspector' }
   ];
   const navHtml = nav.map(n => `        <a href="${n.href}"${opts.active === n.key ? ' class="active"' : ''}>${n.label}</a>`).join('\n');
   const scriptsHtml = (opts.scripts || []).map(s => `  <script src="${s}" defer></script>`).join('\n');
@@ -113,8 +113,8 @@ ${opts.hideBooks ? '' : renderResourcesCard()}
     <div class="tl-footer-inner">
       <div><strong>TokenLedger</strong> &bull; 100% Browser-Private AI &amp; LLM FinOps Studio &bull; Pricing snapshot: ${TODAY}</div>
       <div>
-        <a href="/about.html">Methodology</a>
-        <a href="/privacy.html">Privacy</a>
+        <a href="/about">Methodology</a>
+        <a href="/privacy">Privacy</a>
         <a href="/api/pricing.json">Pricing JSON</a>
         <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
@@ -240,7 +240,7 @@ const GUIDES = [
       { h2: 'Why Prompt Caching Alone Is Half the Fix', p: 'Prefix caching slashes the cost of re-reading prior turns by up to 90%, yet verbose raw JSON/HTML tool outputs still degrade attention quality and inflate cache writes. Truncating raw tool payloads before appending them to message history compounds caching savings.' },
       { h2: 'Sliding-Window Rolling Summaries for Long Sessions', p: 'Capping active message history to the last 4–6 raw turns plus a compact 400-token structured state summary bounds per-turn input tokens flat even on 40-turn autonomous runs.' }
     ],
-    ctaHref: '/tools/agent-budget.html', ctaLabel: 'Model Your Agent Burn Curve →'
+    ctaHref: '/tools/agent-budget', ctaLabel: 'Model Your Agent Burn Curve →'
   },
   {
     slug: 'saas-ai-gross-margin-benchmarks',
@@ -251,7 +251,7 @@ const GUIDES = [
       { h2: 'Calculating Your Hard Power-User Break-Even Cap', p: 'Every subscription tier has an exact break-even request ceiling: (Price − Payment Fee − Fixed Infra) ÷ Cost per Request. Knowing that threshold lets you design fair soft-throttles (e.g., fast frontier credits followed by automatic Flash/Mini fallback) instead of silent negative margins.' },
       { h2: 'Three Pricing Levers That Protect Margin', p: '1) Hybrid seat + pooled team credits; 2) Automatic model routing by task complexity; 3) Prompt caching on shared workspace knowledge bases.' }
     ],
-    ctaHref: '/tools/saas-margin.html', ctaLabel: 'Simulate Your SaaS Gross Margin →'
+    ctaHref: '/tools/saas-margin', ctaLabel: 'Simulate Your SaaS Gross Margin →'
   },
   {
     slug: 'rag-chunking-cost-architecture',
@@ -262,7 +262,7 @@ const GUIDES = [
       { h2: 'Chunk Size, Overlap & Top-K Discipline', p: 'Using 400–600 token semantic chunks with 10–15% overlap and a lightweight reranker to pass only the top 4–6 relevant passages cuts synthesis input tokens in half while improving grounded answer accuracy.' },
       { h2: 'Watch Vector Memory Footprint on High-Dimension Embeddings', p: '3072-dimension float32 vectors consume 2x the RAM of 1536-dimension vectors and 3x that of 1024-dimension models. Dimension reduction (Matryoshka embeddings) or scalar quantization cuts managed vector DB bills sharply at scale.' }
     ],
-    ctaHref: '/tools/rag-calculator.html', ctaLabel: 'Calculate Your RAG Monthly TCO →'
+    ctaHref: '/tools/rag-calculator', ctaLabel: 'Calculate Your RAG Monthly TCO →'
   },
   {
     slug: 'mcp-tool-schema-token-bloat',
@@ -273,7 +273,7 @@ const GUIDES = [
       { h2: 'Why Lazy Tool Deferral Beats Always-On Schemas', p: 'Sending only a compact 14-token name/summary index upfront and loading full JSON schemas on demand trims 80–90% of recurring schema tokens while also improving tool-selection accuracy.' },
       { h2: 'Audit & Minify Tool Descriptions Before Shipping', p: 'Paste your raw MCP or OpenAI tools JSON into TokenLedger’s MCP Schema Auditor to rank your heaviest tool definitions and strip redundant prose and pretty-print whitespace.' }
     ],
-    ctaHref: '/tools/mcp-schema-auditor.html', ctaLabel: 'Audit Your MCP Schema Tax →'
+    ctaHref: '/tools/mcp-schema-auditor', ctaLabel: 'Audit Your MCP Schema Tax →'
   },
   {
     slug: 'multimodal-vision-voice-api-pricing',
@@ -283,7 +283,7 @@ const GUIDES = [
       { h2: 'Why PDF & Image Billing Differs 5x Across Providers', p: 'Google Gemini bills standard images/pages at a flat ~258 tokens, whereas tile-based vision models (OpenAI high-detail, Anthropic Claude) can consume 765 to 1,600+ tokens per page depending on resolution. Resizing document scans to 1024px before upload saves 40–60% without hurting OCR accuracy.' },
       { h2: 'Speech-to-Speech Realtime vs. Cascaded Voice Pipelines', p: 'Native speech-to-speech Realtime APIs deliver ultra-low latency (~300ms) at $0.04–$0.24/minute, while a cascaded Whisper STT + Flash LLM + streaming TTS pipeline runs ~$0.025–$0.035/minute for structured support calls.' }
     ],
-    ctaHref: '/tools/multimodal-budget.html', ctaLabel: 'Open Voice & Vision Cost Studio →'
+    ctaHref: '/tools/multimodal-budget', ctaLabel: 'Open Voice & Vision Cost Studio →'
   },
   {
     slug: 'prompt-caching-architecture-guide',
@@ -314,7 +314,7 @@ const GUIDES = [
       { h2: '2. When Fine-Tuning Wins Decisively on Unit Economics', p: 'If you run 20,000+ daily requests with a massive 6,000-token style guide or complex extraction rubric, distilling that behavior into a fine-tuned small model (e.g., GPT-4.1 mini or Llama 4) eliminates thousands of repeated input tokens per call and pays back training costs within weeks.' },
       { h2: '3. The Third Contender: Long-Context Prompt Caching Under 200K Tokens', p: 'If your entire domain knowledge fits under 100K–200K tokens and traffic is steady enough to keep caches warm, 90%-discounted prompt caching often delivers higher accuracy than RAG with zero vector database maintenance.' }
     ],
-    ctaHref: '/tools/fine-tune-vs-rag.html', ctaLabel: 'Run 12-Month Fine-Tune vs RAG TCO →'
+    ctaHref: '/tools/fine-tune-vs-rag', ctaLabel: 'Run 12-Month Fine-Tune vs RAG TCO →'
   },
   {
     slug: 'llm-rate-limits-tpm-rpm-architecture',
@@ -325,7 +325,7 @@ const GUIDES = [
       { h2: '2. Sizing Concurrent Streams with Little’s Law', p: 'Required concurrent open connections equal (Peak RPM ÷ 60) × Average Latency in seconds. A 300-RPM burst with 6-second streaming responses holds 30 concurrent workers open—meaning slow frontier reasoning models amplify connection-pool pressure.' },
       { h2: '3. Designing Graceful 429/529 Failover Policies', p: 'Combine jittered exponential backoff with cross-region endpoints (e.g., US + EU Bedrock/Vertex) or an automated secondary provider fallback so users never see hard timeouts during provider congestion.' }
     ],
-    ctaHref: '/tools/llm-rate-limit-planner.html', ctaLabel: 'Calculate Peak TPM & Tier Capacity →'
+    ctaHref: '/tools/llm-rate-limit-planner', ctaLabel: 'Calculate Peak TPM & Tier Capacity →'
   },
   {
     slug: 'enterprise-ai-gateway-bedrock-vertex-azure-pricing',
@@ -335,7 +335,7 @@ const GUIDES = [
       { h2: '1. On-Demand List Parity vs. Hidden Regional & Cross-Region Premiums', p: 'While headline per-1M token list rates on AWS Bedrock, Google Vertex AI, and Azure OpenAI frequently match direct vendor APIs, regional endpoints (EU/APAC) and data-residency routing can add 10% premiums. Always verify whether prompt caching and 50% batch discounts are enabled in your target region.' },
       { h2: '2. When Provisioned Throughput (PTU / GSU) Pays Off', p: 'Reserved throughput eliminates noisy-neighbor 429 errors and guarantees p99 latency, yet under-utilized PTUs burn 24/7 fixed spend. Hybrid routing—sending steady base load to PTU and spilling peak bursts to PayGo—preserves both SLA and gross margin.' }
     ],
-    ctaHref: '/tools/self-host-vs-api.html', ctaLabel: 'Model Dedicated vs PayGo Break-Even →'
+    ctaHref: '/tools/self-host-vs-api', ctaLabel: 'Model Dedicated vs PayGo Break-Even →'
   },
   {
     slug: 'ci-cd-llm-token-budget-guardrails',
@@ -345,7 +345,7 @@ const GUIDES = [
       { h2: '1. Why One Unreviewed PR Can Add $12,000/Year in Silent Token Spend', p: 'Adding 400 tokens of verbose few-shot examples or two unminified MCP JSON schemas to a high-volume system prompt looks harmless in code review—until 10,000 daily requests multiply that diff into a five-figure annual bill.' },
       { h2: '2. Automating Token Diffs in GitHub Actions', p: 'Run a zero-dependency CLI token budget check inside every pull request touching prompts/ or tools/ directories, posting exact monthly & annual cost impact directly into the GitHub Step Summary before merge.' }
     ],
-    ctaHref: '/tools/prompt-diff.html', ctaLabel: 'Generate GitHub Action Budget Guard →'
+    ctaHref: '/tools/prompt-diff', ctaLabel: 'Generate GitHub Action Budget Guard →'
   },
   {
     slug: 'llm-gpu-vram-kv-cache-quantization-guide',
@@ -355,7 +355,7 @@ const GUIDES = [
       { h2: '1. Why Model Weights Are Only Half the VRAM Story', p: 'A 70B model in Q4_K_M takes ~41 GB of weights, yet serving 16 concurrent 32K-context users in FP16 KV-cache adds 20+ GB of dynamic KV memory plus activation buffers—pushing a single 48 GB L40S straight into OOM.' },
       { h2: '2. Cutting KV-Cache Footprint 50% with FP8 KV Quantization', p: 'Modern engines like vLLM and TensorRT-LLM support FP8 KV-cache quantization with negligible perplexity loss, immediately doubling concurrent batch capacity on the exact same GPU hardware.' }
     ],
-    ctaHref: '/tools/gpu-vram-calculator.html', ctaLabel: 'Open GPU VRAM & KV-Cache Calculator →'
+    ctaHref: '/tools/gpu-vram-calculator', ctaLabel: 'Open GPU VRAM & KV-Cache Calculator →'
   },
   {
     slug: 'cfo-ai-unit-economics-finops-reporting',
@@ -365,7 +365,7 @@ const GUIDES = [
       { h2: '1. The Three Metrics Every Board Asks About AI COGS', p: 'Track (a) Blended Cost per Active User/Month, (b) Top-5% Power-User Margin Floor, and (c) Total AI COGS as a % of Gross Revenue (target under 15–22% for SaaS valuation multiples).' },
       { h2: '2. Stacking Caching, Cascade Routing & Async Batching', p: 'Combining 70% prompt caching + 55% mini-model routing + 25% async batch offloading routinely trims raw frontier API spend by 65–82% without degrading customer outcomes.' }
     ],
-    ctaHref: '/tools/batch-vs-realtime-router.html', ctaLabel: 'Build CFO Savings Waterfall →'
+    ctaHref: '/tools/batch-vs-realtime-router', ctaLabel: 'Build CFO Savings Waterfall →'
   },
   {
     slug: 'prompt-caching-ttl-optimization-guide',
@@ -385,7 +385,7 @@ const GUIDES = [
       { h2: '1. Active Parameters vs. Total VRAM Footprint', p: 'An MoE model like DeepSeek-R1 activates only ~37B parameters per token (fast inference), yet ALL 671B weights must reside in GPU VRAM simultaneously—requiring an 8x H100/H200 node even for a single user.' },
       { h2: '2. When Managed Open-Weight Endpoints Beat Dedicated Clusters', p: 'Until sustained traffic utilizes >35% of an 8-GPU node around the clock, serverless APIs remain 5x–10x cheaper than dedicated bare-metal GPUs.' }
     ],
-    ctaHref: '/tools/gpu-vram-calculator.html', ctaLabel: 'Size MoE VRAM & Monthly Cost →'
+    ctaHref: '/tools/gpu-vram-calculator', ctaLabel: 'Size MoE VRAM & Monthly Cost →'
   },
   {
     slug: 'stt-tts-voice-pipeline-cost-optimization',
@@ -395,7 +395,7 @@ const GUIDES = [
       { h2: '1. Strip Silence Before Calling STT APIs (25–40% Instant Savings)', p: 'Unedited customer support calls and meeting recordings contain 28% to 42% dead air. Running lightweight Silero VAD on-device or on edge workers strips silence before hitting Whisper or Deepgram, slashing billed minutes immediately.' },
       { h2: '2. Cache Repetitive TTS Phrases & Tier Expressive Voices', p: 'Greetings, confirmations, and IVR prompts account for 20–45% of spoken characters in production voice bots. Hashing static phrases to object storage and reserving ElevenLabs for high-value dialogue saves thousands monthly.' }
     ],
-    ctaHref: '/tools/audio-transcription-cost.html', ctaLabel: 'Open STT & TTS Cost Calculator →'
+    ctaHref: '/tools/audio-transcription-cost', ctaLabel: 'Open STT & TTS Cost Calculator →'
   },
   {
     slug: 'ai-image-video-generation-agency-unit-economics',
@@ -405,7 +405,7 @@ const GUIDES = [
       { h2: '1. The Hidden Cost Multiplier: Retries & Discarded Renders', p: 'Marketing teams and creative apps rarely publish the first generated image or video clip. Accounting for a realistic 2.5x–3.5x generation retry ratio prevents painful budget surprises on GPT-Image-1 High or Google Veo.' },
       { h2: '2. Two-Stage Draft Cascades (FLUX schnell -> Pro Final)', p: 'Generate 3–4 layout explorations on FLUX.1 schnell ($0.003/img) and invoke FLUX 1.1 Pro ($0.04) or GPT-Image-1 High ($0.167) only once the user approves the composition—cutting total studio image spend by up to 70%.' }
     ],
-    ctaHref: '/tools/image-video-gen-budget.html', ctaLabel: 'Model Image & Video Studio Budget →'
+    ctaHref: '/tools/image-video-gen-budget', ctaLabel: 'Model Image & Video Studio Budget →'
   },
   {
     slug: 'vector-database-tco-pinecone-qdrant-pgvector',
@@ -415,7 +415,7 @@ const GUIDES = [
       { h2: '1. Dimensionality Multiplies RAM Linearly', p: 'Storing 10M float32 vectors at 3072 dimensions consumes ~120 GB of raw vectors plus 40–60% HNSW graph overhead (~180 GB RAM). Applying Matryoshka truncation (1024 dims) or int8 scalar quantization shrinks memory footprint 4x–8x.' },
       { h2: '2. When pgvector Beats Dedicated Vector Clouds', p: 'Under 5M vectors with moderate QPS, co-locating pgvector (HNSW + halfvec) inside your existing PostgreSQL database eliminates cross-service latency and saves $200–$1,200/month in idle vector pods.' }
     ],
-    ctaHref: '/tools/rag-calculator.html', ctaLabel: 'Calculate RAG & Vector DB TCO →'
+    ctaHref: '/tools/rag-calculator', ctaLabel: 'Calculate RAG & Vector DB TCO →'
   },
   {
     slug: 'llm-observability-evaluation-cost-budget',
@@ -425,7 +425,7 @@ const GUIDES = [
       { h2: '1. Why Naive Frontier Judges Double Production Spend', p: 'Running GPT-5 or Claude Opus as an online judge on 100% of production traces immediately doubles your API bill. Sample 5–10% of low-risk traces and run deterministic assertions (JSON schema, regex, latency) before invoking any LLM judge.' },
       { h2: '2. Shift Nightly Golden-Set Evals to 50% Batch APIs', p: 'CI/CD regression evals across 2,000 test cases rarely need synchronous 1-second streaming. Submitting nightly eval sets via OpenAI or Anthropic Batch APIs cuts QA token budgets by 50% flat.' }
     ],
-    ctaHref: '/tools/batch-vs-realtime-router.html', ctaLabel: 'Model Batch & Cascade Savings →'
+    ctaHref: '/tools/batch-vs-realtime-router', ctaLabel: 'Model Batch & Cascade Savings →'
   },
   {
     slug: 'ai-coding-agent-seat-vs-api-tco',
@@ -435,7 +435,7 @@ const GUIDES = [
       { h2: '1. Why Coding Agents Have Extreme Input-to-Output Ratios (20:1)', p: 'Autonomous coding agents repeatedly read repository trees, diffs, and test logs—making prompt caching (80–90% prefix hit rate) the single biggest factor keeping per-developer API bills under $80–$150/month.' },
       { h2: '2. Hybrid Seat + API Budgeting by Engineer Persona', p: 'Power users running multi-hour autonomous refactors save money on capped subscription tiers, while occasional users and CI bot runners are far cheaper on pay-as-you-go cached API keys.' }
     ],
-    ctaHref: '/tools/agent-budget.html', ctaLabel: 'Simulate Coding Agent Token Burn →'
+    ctaHref: '/tools/agent-budget', ctaLabel: 'Simulate Coding Agent Token Burn →'
   },
   {
     slug: 'multi-provider-llm-failover-cost-architecture',
@@ -445,7 +445,7 @@ const GUIDES = [
       { h2: '1. Primary Sticky Routing Preserves Prompt Caches', p: 'Round-robin load balancing across two LLM providers destroys prefix cache hit rates. Route 100% of healthy traffic to a primary provider and trigger fallback lanes only on HTTP 429/529 circuit-breaker trips.' },
       { h2: '2. Aligning Fallback Model Cost Tiers', p: 'Never fail over a $0.25/1M mini workload onto a $15/1M frontier model during an outage—map every tier to a same-cost cross-vendor peer (e.g., GPT-5 mini <-> Gemini 2.5 Flash).' }
     ],
-    ctaHref: '/tools/llm-rate-limit-planner.html', ctaLabel: 'Generate Failover Rate-Limit Policy →'
+    ctaHref: '/tools/llm-rate-limit-planner', ctaLabel: 'Generate Failover Rate-Limit Policy →'
   },
   {
     slug: 'llm-ttft-streaming-latency-ux-guide',
@@ -455,7 +455,7 @@ const GUIDES = [
       { h2: '1. Separate Perceived Latency (TTFT) From Total Generation Time', p: 'Users perceive an AI chat or voice agent as responsive when the first token streams under 500–800ms. Switching from non-streaming REST waits to Server-Sent Events (SSE) immediately cuts perceived lag by 70%.' },
       { h2: '2. Matching Inference Hardware to SLA Tier', p: 'Use ultra-fast Cerebras or Groq endpoints (300–2,100 tok/s) for voice agents and autocomplete, while reserving slower deep-reasoning models (o3, DeepSeek-R1) for async background research tabs.' }
     ],
-    ctaHref: '/tools/llm-latency-ttft-calculator.html', ctaLabel: 'Open LLM Latency & TTFT Calculator →'
+    ctaHref: '/tools/llm-latency-ttft-calculator', ctaLabel: 'Open LLM Latency & TTFT Calculator →'
   },
   {
     slug: 'ai-saas-credit-pricing-tier-architecture',
@@ -465,7 +465,7 @@ const GUIDES = [
       { h2: '1. Never Ship "Unlimited AI" on Frontier Models Without a Margin Floor', p: 'Even 2% of heavy subscribers running continuous multi-turn agents can turn a $29/mo flat subscription deeply cash-negative. Express tier allowances in clear monthly AI credits derived directly from your target gross margin floor.' },
       { h2: '2. Price Overage Packs at Target Margin Plus Buffer', p: 'When a user exhausts included credits, offer frictionless top-up packs priced at 4x–5x raw token COGS so expansion revenue boosts net dollar retention rather than eroding margins.' }
     ],
-    ctaHref: '/tools/ai-pricing-tier-designer.html', ctaLabel: 'Design Margin-Safe Pricing Tiers →'
+    ctaHref: '/tools/ai-pricing-tier-designer', ctaLabel: 'Design Margin-Safe Pricing Tiers →'
   },
   {
     slug: 'claude-4-5-sonnet-vs-haiku-agent-routing',
@@ -475,7 +475,7 @@ const GUIDES = [
       { h2: '1. Offload Tool Parsing & Sub-Agent Summarization to Haiku 4.5', p: 'In multi-step coding and support agents, over half of LLM calls merely classify intent, compress long logs, or validate JSON outputs—tasks where Claude 4.5 Haiku runs 3x cheaper and noticeably faster than Sonnet.' },
       { h2: '2. Preserve Cache Breakpoints Across Multi-Turn Loops', p: 'Keep repository maps and tool definitions pinned above your cache breakpoint so every subsequent turn reads static context at 90% off.' }
     ],
-    ctaHref: '/tools/batch-vs-realtime-router.html', ctaLabel: 'Simulate Cascade + Cache Waterfall →'
+    ctaHref: '/tools/batch-vs-realtime-router', ctaLabel: 'Simulate Cascade + Cache Waterfall →'
   },
   {
     slug: 'aws-bedrock-amazon-nova-finops-playbook',
@@ -485,7 +485,7 @@ const GUIDES = [
       { h2: '1. Right-Sizing Between Nova Pro ($0.80/$3.20) and Claude Sonnet ($3/$15)', p: 'Routing document classification, structured JSON extraction, and internal Q&A to Amazon Nova Pro immediately reduces AWS Bedrock token spend by 73% while remaining 100% inside IAM/VPC governance.' },
       { h2: '2. Avoiding Provisioned Throughput Over-Commitment', p: 'Only purchase Provisioned Throughput once sustained 24/7 utilization exceeds 60%; bursty daytime B2B traffic almost always costs less on On-Demand + Batch.' }
     ],
-    ctaHref: '/compare/amazon-nova-pro-vs-claude-sonnet-4-5.html', ctaLabel: 'Compare Nova Pro vs Claude 4.5 →'
+    ctaHref: '/compare/amazon-nova-pro-vs-claude-sonnet-4-5', ctaLabel: 'Compare Nova Pro vs Claude 4.5 →'
   },
   {
     slug: 'reasoning-model-token-budget-o3-deepseek-r1',
@@ -495,7 +495,7 @@ const GUIDES = [
       { h2: '1. Invisible Thinking Tokens Bill at Full Output Rates', p: 'A 300-word final answer from a reasoning model can silently consume 4,000–12,000 internal thinking tokens billed at full output rates ($8–$80/1M). Always monitor reasoning_tokens separately in telemetry.' },
       { h2: '2. Gate Reasoning Models Behind Complexity Classifiers', p: 'Reserve o3 and o3-pro strictly for hard architectural, mathematical, or legal synthesis—never for simple greetings, formatting, or schema lookups.' }
     ],
-    ctaHref: '/tools/agent-budget.html', ctaLabel: 'Model Multi-Turn Reasoning Burn →'
+    ctaHref: '/tools/agent-budget', ctaLabel: 'Model Multi-Turn Reasoning Burn →'
   },
   {
     slug: 'qwen-3-open-weight-moe-finops-guide',
@@ -505,7 +505,7 @@ const GUIDES = [
       { h2: '1. Sparse Activation Unlocks Sub-Dollar Output Pricing', p: 'By activating only ~22B–37B parameters per token out of 235B–671B total weights, modern MoE architectures deliver massive quality-per-dollar breakthroughs for Asian and European multilingual workloads.' },
       { h2: '2. Serverless Hosted MoE vs. Dedicated Multi-GPU Nodes', p: 'Hosted endpoints let startups pay $0.22–$0.28/1M input with zero idle GPU burn, whereas self-hosting only makes financial sense above tens of millions of daily tokens.' }
     ],
-    ctaHref: '/tools/self-host-vs-api.html', ctaLabel: 'Check GPU vs API Break-Even →'
+    ctaHref: '/tools/self-host-vs-api', ctaLabel: 'Check GPU vs API Break-Even →'
   },
   {
     slug: 'vector-quantization-int8-binary-rag-savings',
@@ -515,7 +515,7 @@ const GUIDES = [
       { h2: '1. Why Float32 HNSW Indexes Blow Up Cloud Bills Past 5M Vectors', p: 'Every 1536-dimensional float32 vector requires 6 KB of raw memory plus ~45% HNSW graph overhead. At 20M vectors that crosses 170+ GB of RAM—costing thousands monthly on managed pods.' },
       { h2: '2. Two-Stage Binary/INT8 Search + Full-Precision Rescoring', p: 'Compressing in-memory HNSW vectors to INT8 (4x smaller) or 1-bit binary (32x smaller) and rescoring the top-100 candidates from NVMe disk preserves 97–99% recall at a fraction of the RAM bill.' }
     ],
-    ctaHref: '/tools/vector-db-cost-calculator.html', ctaLabel: 'Compare Vector DB Cloud Costs →'
+    ctaHref: '/tools/vector-db-cost-calculator', ctaLabel: 'Compare Vector DB Cloud Costs →'
   },
   {
     slug: 'enterprise-ai-coding-budget-cursor-copilot-byok',
@@ -525,7 +525,7 @@ const GUIDES = [
       { h2: '1. Usage Follows a Steep Power Law Across Engineering Teams', p: 'Typically 20% of staff engineers consume 65% of AI coding tokens in long agentic refactors, while light users average under 4 sessions/day—making one-size-fits-all $100/seat plans wasteful.' },
       { h2: '2. Find Your Exact Sessions-Per-Day Break-Even Threshold', p: 'With 85% prompt caching on Claude 4.5 Sonnet, light/medium developers often cost $14–$28/month on BYOK APIs, whereas heavy autonomous coders rapidly cross $120+/month where flat seats win.' }
     ],
-    ctaHref: '/tools/ai-coding-seat-vs-api.html', ctaLabel: 'Run Seat vs. BYOK Break-Even →'
+    ctaHref: '/tools/ai-coding-seat-vs-api', ctaLabel: 'Run Seat vs. BYOK Break-Even →'
   },
   {
     slug: 'llm-prompt-caching-ttl-write-premium-roi',
@@ -535,7 +535,7 @@ const GUIDES = [
       { h2: '1. Why Caching Can Increase Bills on Cold Low-Traffic Tenants', p: 'Anthropic charges a 1.25x write premium on 5-minute caches and 2.0x on 1-hour extended caches. If a tenant sends only one request every 20 minutes on a 5-minute TTL, every call pays a 25% surcharge with zero cache hits.' },
       { h2: '2. The 2-Hit & 3-Hit Break-Even Rules', p: 'With 90% read discounts, a 5-minute cache breaks even after just 2 cache hits within its TTL window, while a 1-hour extended cache breaks even at 3 hits—making extended TTL ideal for periodic agent cron jobs and sparse enterprise workspaces.' }
     ],
-    ctaHref: '/tools/llm-context-caching-roi.html', ctaLabel: 'Calculate Cache TTL ROI →'
+    ctaHref: '/tools/llm-context-caching-roi', ctaLabel: 'Calculate Cache TTL ROI →'
   },
   {
     slug: 'llm-as-a-judge-ci-eval-budget-architecture',
@@ -545,7 +545,7 @@ const GUIDES = [
       { h2: '1. CI Eval Multiplier: Cases × Rubrics × PR Frequency', p: 'Running 500 golden test cases across 3 scoring rubrics on 80 pull requests per month executes 120,000 judge calls—costing $400+/mo on frontier judges unless batched and prompt-cached.' },
       { h2: '2. Stacking 65% Rubric Caching + 50% Async Batch + Mini Judges', p: 'Because judge rubric prompts stay identical across every test case, prefix caching plus 50%-off async batch endpoints and calibrated GPT-5 mini / Gemini 2.5 Flash judges cut monthly eval spend by 80–90%.' }
     ],
-    ctaHref: '/tools/ai-eval-judge-budget.html', ctaLabel: 'Budget Your AI Eval Pipeline →'
+    ctaHref: '/tools/ai-eval-judge-budget', ctaLabel: 'Budget Your AI Eval Pipeline →'
   },
   {
     slug: 'ai-guardrail-pii-moderation-cost-architecture',
@@ -555,7 +555,7 @@ const GUIDES = [
       { h2: '1. Why Unit-Priced Cloud Guardrails Can Exceed Your Base Mini LLM Bill', p: 'Scanning both 1,800-token prompts and 450-token completions on a 1,000-character unit rate ($0.38–$0.75 per 1K units) adds 9–12 units per request—quietly adding $1,500–$3,000/month on 300K requests.' },
       { h2: '2. Tiered Safety Pipelines: Regex PII + Fast Classifier + Frontier Escalation', p: 'Running local deterministic PII regex scrubbing plus a $0.05/1M open-weight safety classifier (Llama Guard 3) or free OpenAI Moderation cuts safety overhead below 2% of total AI spend.' }
     ],
-    ctaHref: '/tools/ai-guardrail-moderation-cost.html', ctaLabel: 'Calculate Guardrail Overhead →'
+    ctaHref: '/tools/ai-guardrail-moderation-cost', ctaLabel: 'Calculate Guardrail Overhead →'
   },
   {
     slug: 'multi-agent-swarm-orchestration-finops',
@@ -565,7 +565,7 @@ const GUIDES = [
       { h2: '1. The Multi-Agent Handoff Multiplier', p: 'A 4-worker swarm with 3 orchestration handoffs executes 19+ LLM calls per user task. Running every worker and critic on Claude Opus 4.5 or GPT-5 Pro multiplies monthly spend exponentially.' },
       { h2: '2. Frontier Planner + Flash Workers + Compact State JSON', p: 'Reserving frontier reasoning strictly for initial planning and final synthesis while assigning parallel workers to Gemini 2.5 Flash / GPT-5 mini and passing compact JSON state cuts swarm bills 70–85%.' }
     ],
-    ctaHref: '/tools/multi-agent-orchestration-cost.html', ctaLabel: 'Model Multi-Agent Swarm Cost →'
+    ctaHref: '/tools/multi-agent-orchestration-cost', ctaLabel: 'Model Multi-Agent Swarm Cost →'
   },
   {
     slug: 'long-session-context-compaction-finops',
@@ -575,7 +575,7 @@ const GUIDES = [
       { h2: '1. Why Unbounded Tool Logs Blow Up Both Latency and Token Spend', p: 'Appending raw stack traces, HTML pages, and 300-line file reads on every turn balloons input context past 60K–100K tokens by turn 25, multiplying per-session cost even with 80% prompt caching.' },
       { h2: '2. Combining Tool Truncation with 32K Threshold Rolling Summaries', p: 'Truncating verbose tool payloads before storage and compacting history into a clean 2.5K structured summary whenever context crosses 32K–48K tokens caps peak memory and cuts annual agent spend by over 60%.' }
     ],
-    ctaHref: '/tools/llm-context-compaction-roi.html', ctaLabel: 'Simulate Context Compaction ROI →'
+    ctaHref: '/tools/llm-context-compaction-roi', ctaLabel: 'Simulate Context Compaction ROI →'
   },
   {
     slug: 'enterprise-ptu-gsu-vs-paygo-capacity-guide',
@@ -585,7 +585,7 @@ const GUIDES = [
       { h2: '1. The Idle-Night PTU Trap', p: 'Enterprise traffic peaks during business hours and drops 70% overnight. Provisioning 100% of peak TPM on fixed monthly PTUs leaves expensive GPU reservations sitting idle 14 hours a day.' },
       { h2: '2. Hybrid 60% Base PTU + Elastic PayGo Spill Routing', p: 'Reserving dedicated PTUs strictly for steady baseline traffic while routing morning burst spikes to PayGo secures zero-429 SLAs at 25–45% lower monthly TCO.' }
     ],
-    ctaHref: '/tools/enterprise-ptu-vs-paygo.html', ctaLabel: 'Model PTU vs PayGo Break-Even →'
+    ctaHref: '/tools/enterprise-ptu-vs-paygo', ctaLabel: 'Model PTU vs PayGo Break-Even →'
   }
 ];
 
@@ -602,13 +602,13 @@ function registerPage(urlPath, relFile, html, priority = '0.8') {
 }
 
 // --- PAGE 1: HOME (/) ---
-const homeCompareCards = COMPARISONS.map(c => `      <a class="tl-link-card" href="/compare/${c.slug}.html">
+const homeCompareCards = COMPARISONS.map(c => `      <a class="tl-link-card" href="/compare/${c.slug}">
         <strong>${esc(c.title.replace(/ \(2026\)$/, ''))}</strong>
         <span>${esc(c.summary)}</span>
         <em>Open Comparison →</em>
       </a>`).join('\n');
 
-const homeGuideCards = GUIDES.map(g => `      <a class="tl-link-card" href="/guides/${g.slug}.html">
+const homeGuideCards = GUIDES.map(g => `      <a class="tl-link-card" href="/guides/${g.slug}">
         <strong>${esc(g.title)}</strong>
         <span>${esc(g.desc)}</span>
         <em>Read Playbook →</em>
@@ -633,8 +633,8 @@ registerPage('/', 'index.html', renderShell({
   path: '/',
   active: 'home',
   hreflangs: HOME_HREFLANGS,
-  title: 'AI & LLM API Cost Calculator (44 Models) — Prompt Caching, Batch & FinOps Studio',
-  description: 'Free, 100% browser-private AI & LLM API cost calculator comparing 44 flagship models (GPT-5 Pro, GPT-4o mini, Claude 4.5/3.7/3.5, Gemini 2.5/2.0, DeepSeek-V3.1/0324, Qwen 3, Llama 4/3.3, Mistral Codestral/Medium 3, Cohere Command A, Nova Pro/Lite) with 24 FinOps workspaces.',
+  title: `AI & LLM API Cost Calculator (${ENGINE.MODELS.length} Models) — Prompt Caching, Batch & FinOps Studio`,
+  description: `Free, 100% browser-private AI & LLM API cost calculator comparing ${ENGINE.MODELS.length} flagship models (GPT-5 Pro, GPT-4o mini, Claude 4.5/3.7/3.5, Gemini 2.5/2.0, DeepSeek-V3.1/0324, Qwen 3, Llama 4/3.3, Mistral Codestral/Medium 3, Cohere Command A, Nova Pro/Lite) with 26 FinOps workspaces.`,
   scripts: ['/js/budget-card.js', '/js/studio-home.js'],
   schemaGraph: [
     { '@type': 'SoftwareApplication', name: 'TokenLedger AI & LLM Cost Studio', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Browser-private LLM API cost estimator, agent burn simulator, SaaS gross margin calculator, and RAG TCO planner.' },
@@ -644,7 +644,7 @@ registerPage('/', 'index.html', renderShell({
     ] }
   ],
   body: `  <section class="tl-hero">
-    <div class="tl-kicker">44 MODELS &bull; 24 WORKSPACES &bull; 100% BROWSER-PRIVATE</div>
+    <div class="tl-kicker">${ENGINE.MODELS.length} MODELS &bull; 26 WORKSPACES &bull; 100% BROWSER-PRIVATE</div>
     <h1>AI &amp; LLM API Cost Calculator &amp; FinOps Studio</h1>
     <p>Model real production spend across OpenAI GPT-5, Anthropic Claude 4, Google Gemini 2.5, DeepSeek, Llama 4, Grok 3, and Mistral — including Prompt Caching, 50% Batch discounts, Model Cascade routing, and executive CSV/PDF exports.</p>
     <div class="tl-pills">
@@ -718,11 +718,11 @@ registerPage('/', 'index.html', renderShell({
 
   <section class="tl-panel" style="margin-bottom:24px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
-      <h2 style="margin:0">3. 44-Model Side-by-Side Cost Matrix</h2>
+      <h2 style="margin:0">3. ${ENGINE.MODELS.length}-Model Side-by-Side Cost Matrix</h2>
       <div id="spreadSummary" class="kpi-sub num" style="margin:0"></div>
     </div>
     <div class="tl-chips" aria-label="Filter by Provider">
-      <button type="button" class="tl-chip active" data-provider="all">All Providers (44)</button>
+      <button type="button" class="tl-chip active" data-provider="all">All Providers (${ENGINE.MODELS.length})</button>
       <button type="button" class="tl-chip" data-provider="OpenAI">OpenAI</button>
       <button type="button" class="tl-chip" data-provider="Anthropic">Anthropic</button>
       <button type="button" class="tl-chip" data-provider="Google">Google</button>
@@ -742,31 +742,31 @@ registerPage('/', 'index.html', renderShell({
   <section style="margin-bottom:28px">
     <h2 style="margin:0 0 12px">Specialized AI FinOps Workspaces</h2>
     <div class="tl-card-grid">
-      <a class="tl-link-card" href="/tools/agent-budget.html"><strong>AI Agent Loop Burn Calculator</strong><span>Visualize O(N²) multi-turn context snowballing vs. prompt caching &amp; sliding windows.</span><em>Open Calculator →</em></a>
-      <a class="tl-link-card" href="/tools/mcp-schema-auditor.html"><strong>MCP &amp; Tool Schema Tax Auditor</strong><span>Audit hidden upfront token bloat across connected MCP servers + JSON schema ranker.</span><em>Audit MCP Tax →</em></a>
-      <a class="tl-link-card" href="/tools/saas-margin.html"><strong>AI SaaS Gross Margin Simulator</strong><span>Calculate per-seat AI COGS, Stripe fees, net profit, and power-user break-even caps.</span><em>Open Simulator →</em></a>
-      <a class="tl-link-card" href="/tools/rag-calculator.html"><strong>RAG &amp; Vector DB TCO Planner</strong><span>Estimate embedding ingestion, HNSW RAM footprint, re-index churn, and synthesis cost.</span><em>Open Planner →</em></a>
-      <a class="tl-link-card" href="/tools/self-host-vs-api.html"><strong>Self-Hosted GPU vs Cloud API</strong><span>Calculate exact daily request break-even for H100/A100/L40S/4090 vLLM vs cloud APIs.</span><em>Compare GPU vs API →</em></a>
-      <a class="tl-link-card" href="/tools/multimodal-budget.html"><strong>Voice, Vision &amp; Image Cost Studio</strong><span>Estimate PDF/image vision tokens, OpenAI Realtime vs Gemini Live voice, and Imagen/Flux.</span><em>Open Studio →</em></a>
-      <a class="tl-link-card" href="/tools/ai-runway.html"><strong>AI Startup Burn &amp; Runway Planner</strong><span>Model LLM spend scaling with MRR, cloud infra, payroll, and exact Default-Alive month.</span><em>Model Runway →</em></a>
-      <a class="tl-link-card" href="/tools/prompt-diff.html"><strong>Prompt A/B Compression Cost Diff</strong><span>Compare before vs. after system prompts and copy PR-ready annual USD savings tables + CI Action.</span><em>Run Prompt Diff →</em></a>
-      <a class="tl-link-card" href="/tools/fine-tune-vs-rag.html"><strong>Fine-Tuning vs. RAG vs. Caching TCO</strong><span>Compare 12-month LoRA training refreshes, vector DB RAG, and long-context caching + ADR export.</span><em>Compare Architectures →</em></a>
-      <a class="tl-link-card" href="/tools/llm-rate-limit-planner.html"><strong>LLM Rate-Limit (RPM/TPM) Planner</strong><span>Calculate peak TPM, Little’s Law concurrency, vendor tier needed, and export rate-limiter JSON.</span><em>Plan Capacity →</em></a>
-      <a class="tl-link-card" href="/tools/gpu-vram-calculator.html"><strong>GPU VRAM &amp; KV-Cache Quantization</strong><span>Size FP16/FP8/Q4_K_M weights + GQA KV-cache for Llama 70B, Qwen 32B &amp; DeepSeek-R1 + hardware cost.</span><em>Size GPU VRAM →</em></a>
-      <a class="tl-link-card" href="/tools/batch-vs-realtime-router.html"><strong>CFO Hybrid FinOps Waterfall Simulator</strong><span>Stack Prompt Caching + Mini Cascade + 50% Async Batch lanes and export an executive memo.</span><em>Model Savings →</em></a>
-      <a class="tl-link-card" href="/tools/audio-transcription-cost.html"><strong>STT &amp; TTS Audio API Cost Calculator</strong><span>Compare Whisper, Deepgram Nova-3, Groq, ElevenLabs &amp; Cartesia with VAD silence trimming.</span><em>Price Audio Pipeline →</em></a>
-      <a class="tl-link-card" href="/tools/image-video-gen-budget.html"><strong>AI Image &amp; Video Gen Studio Budget</strong><span>Estimate FLUX, GPT-Image-1, Imagen 3, Veo, Runway &amp; Sora with retry &amp; draft-cascade math.</span><em>Size Creative Budget →</em></a>
-      <a class="tl-link-card" href="/tools/llm-latency-ttft-calculator.html"><strong>LLM Latency, TTFT &amp; Speed Calculator</strong><span>Compare Cerebras, Groq, Fireworks, Gemini, GPT-5 &amp; Claude 4.5 streaming UX against your SLA.</span><em>Benchmark Speed →</em></a>
-      <a class="tl-link-card" href="/tools/ai-pricing-tier-designer.html"><strong>AI SaaS Pricing Tier &amp; Credit Architect</strong><span>Generate Free/Pro/Team/Enterprise credit caps &amp; Stripe JSON with hard gross-margin floors.</span><em>Design Tiers →</em></a>
-      <a class="tl-link-card" href="/tools/vector-db-cost-calculator.html"><strong>Vector DB Cloud Cost Comparator</strong><span>Compare Pinecone, Qdrant, pgvector, Weaviate &amp; Turbopuffer across FP32/INT8/Binary quantization.</span><em>Compare Vector DBs →</em></a>
-      <a class="tl-link-card" href="/tools/ai-coding-seat-vs-api.html"><strong>AI Coding Seat vs. BYOK API Calculator</strong><span>Benchmark Cursor, GitHub Copilot, Windsurf &amp; Claude Max seats vs cached BYOK token spend.</span><em>Compare Seats vs API →</em></a>
-      <a class="tl-link-card" href="/tools/llm-context-caching-roi.html"><strong>Prompt Caching TTL &amp; Write-Premium ROI</strong><span>Compare 5-min ephemeral (1.25x) vs 1-hour extended (2.0x) vs explicit storage cache break-even hits.</span><em>Model Cache TTL →</em></a>
-      <a class="tl-link-card" href="/tools/ai-eval-judge-budget.html"><strong>LLM-as-a-Judge &amp; CI Eval Budget</strong><span>Size monthly CI regression suites and prod trace sampling across 6 judge models with 50% Batch.</span><em>Budget AI Evals →</em></a>
-      <a class="tl-link-card" href="/tools/ai-guardrail-moderation-cost.html"><strong>AI Guardrail, PII &amp; Moderation Cost</strong><span>Compare AWS Bedrock Guardrails, Azure Content Safety, Llama Guard 3 &amp; OpenAI Moderation overhead %.</span><em>Price Guardrails →</em></a>
-      <a class="tl-link-card" href="/tools/multi-agent-orchestration-cost.html"><strong>Multi-Agent Swarm Cost Calculator</strong><span>Model LangGraph/CrewAI Planner + Flash Workers + Critic handoffs vs. all-frontier orchestration.</span><em>Model Swarm Cost →</em></a>
-      <a class="tl-link-card" href="/tools/llm-context-compaction-roi.html"><strong>Context Compaction &amp; Summary ROI</strong><span>Model 30–60 turn agent tool truncation + threshold rolling compaction savings vs. unbounded history.</span><em>Simulate Compaction →</em></a>
-      <a class="tl-link-card" href="/tools/enterprise-ptu-vs-paygo.html"><strong>Enterprise PTU / GSU vs. PayGo</strong><span>Calculate Azure PTU / Bedrock Provisioned utilization break-even and Hybrid Base+Burst TCO.</span><em>Compare PTU vs PayGo →</em></a>
-      <a class="tl-link-card" href="/tools/token-inspector.html"><strong>Context &amp; JSON Minifier Inspector</strong><span>Inspect OpenAI/Claude/Gemini tokens and minify tool JSON schemas for instant savings.</span><em>Open Inspector →</em></a>
+      <a class="tl-link-card" href="/tools/agent-budget"><strong>AI Agent Loop Burn Calculator</strong><span>Visualize O(N²) multi-turn context snowballing vs. prompt caching &amp; sliding windows.</span><em>Open Calculator →</em></a>
+      <a class="tl-link-card" href="/tools/mcp-schema-auditor"><strong>MCP &amp; Tool Schema Tax Auditor</strong><span>Audit hidden upfront token bloat across connected MCP servers + JSON schema ranker.</span><em>Audit MCP Tax →</em></a>
+      <a class="tl-link-card" href="/tools/saas-margin"><strong>AI SaaS Gross Margin Simulator</strong><span>Calculate per-seat AI COGS, Stripe fees, net profit, and power-user break-even caps.</span><em>Open Simulator →</em></a>
+      <a class="tl-link-card" href="/tools/rag-calculator"><strong>RAG &amp; Vector DB TCO Planner</strong><span>Estimate embedding ingestion, HNSW RAM footprint, re-index churn, and synthesis cost.</span><em>Open Planner →</em></a>
+      <a class="tl-link-card" href="/tools/self-host-vs-api"><strong>Self-Hosted GPU vs Cloud API</strong><span>Calculate exact daily request break-even for H100/A100/L40S/4090 vLLM vs cloud APIs.</span><em>Compare GPU vs API →</em></a>
+      <a class="tl-link-card" href="/tools/multimodal-budget"><strong>Voice, Vision &amp; Image Cost Studio</strong><span>Estimate PDF/image vision tokens, OpenAI Realtime vs Gemini Live voice, and Imagen/Flux.</span><em>Open Studio →</em></a>
+      <a class="tl-link-card" href="/tools/ai-runway"><strong>AI Startup Burn &amp; Runway Planner</strong><span>Model LLM spend scaling with MRR, cloud infra, payroll, and exact Default-Alive month.</span><em>Model Runway →</em></a>
+      <a class="tl-link-card" href="/tools/prompt-diff"><strong>Prompt A/B Compression Cost Diff</strong><span>Compare before vs. after system prompts and copy PR-ready annual USD savings tables + CI Action.</span><em>Run Prompt Diff →</em></a>
+      <a class="tl-link-card" href="/tools/fine-tune-vs-rag"><strong>Fine-Tuning vs. RAG vs. Caching TCO</strong><span>Compare 12-month LoRA training refreshes, vector DB RAG, and long-context caching + ADR export.</span><em>Compare Architectures →</em></a>
+      <a class="tl-link-card" href="/tools/llm-rate-limit-planner"><strong>LLM Rate-Limit (RPM/TPM) Planner</strong><span>Calculate peak TPM, Little’s Law concurrency, vendor tier needed, and export rate-limiter JSON.</span><em>Plan Capacity →</em></a>
+      <a class="tl-link-card" href="/tools/gpu-vram-calculator"><strong>GPU VRAM &amp; KV-Cache Quantization</strong><span>Size FP16/FP8/Q4_K_M weights + GQA KV-cache for Llama 70B, Qwen 32B &amp; DeepSeek-R1 + hardware cost.</span><em>Size GPU VRAM →</em></a>
+      <a class="tl-link-card" href="/tools/batch-vs-realtime-router"><strong>CFO Hybrid FinOps Waterfall Simulator</strong><span>Stack Prompt Caching + Mini Cascade + 50% Async Batch lanes and export an executive memo.</span><em>Model Savings →</em></a>
+      <a class="tl-link-card" href="/tools/audio-transcription-cost"><strong>STT &amp; TTS Audio API Cost Calculator</strong><span>Compare Whisper, Deepgram Nova-3, Groq, ElevenLabs &amp; Cartesia with VAD silence trimming.</span><em>Price Audio Pipeline →</em></a>
+      <a class="tl-link-card" href="/tools/image-video-gen-budget"><strong>AI Image &amp; Video Gen Studio Budget</strong><span>Estimate FLUX, GPT-Image-1, Imagen 3, Veo, Runway &amp; Sora with retry &amp; draft-cascade math.</span><em>Size Creative Budget →</em></a>
+      <a class="tl-link-card" href="/tools/llm-latency-ttft-calculator"><strong>LLM Latency, TTFT &amp; Speed Calculator</strong><span>Compare Cerebras, Groq, Fireworks, Gemini, GPT-5 &amp; Claude 4.5 streaming UX against your SLA.</span><em>Benchmark Speed →</em></a>
+      <a class="tl-link-card" href="/tools/ai-pricing-tier-designer"><strong>AI SaaS Pricing Tier &amp; Credit Architect</strong><span>Generate Free/Pro/Team/Enterprise credit caps &amp; Stripe JSON with hard gross-margin floors.</span><em>Design Tiers →</em></a>
+      <a class="tl-link-card" href="/tools/vector-db-cost-calculator"><strong>Vector DB Cloud Cost Comparator</strong><span>Compare Pinecone, Qdrant, pgvector, Weaviate &amp; Turbopuffer across FP32/INT8/Binary quantization.</span><em>Compare Vector DBs →</em></a>
+      <a class="tl-link-card" href="/tools/ai-coding-seat-vs-api"><strong>AI Coding Seat vs. BYOK API Calculator</strong><span>Benchmark Cursor, GitHub Copilot, Windsurf &amp; Claude Max seats vs cached BYOK token spend.</span><em>Compare Seats vs API →</em></a>
+      <a class="tl-link-card" href="/tools/llm-context-caching-roi"><strong>Prompt Caching TTL &amp; Write-Premium ROI</strong><span>Compare 5-min ephemeral (1.25x) vs 1-hour extended (2.0x) vs explicit storage cache break-even hits.</span><em>Model Cache TTL →</em></a>
+      <a class="tl-link-card" href="/tools/ai-eval-judge-budget"><strong>LLM-as-a-Judge &amp; CI Eval Budget</strong><span>Size monthly CI regression suites and prod trace sampling across 6 judge models with 50% Batch.</span><em>Budget AI Evals →</em></a>
+      <a class="tl-link-card" href="/tools/ai-guardrail-moderation-cost"><strong>AI Guardrail, PII &amp; Moderation Cost</strong><span>Compare AWS Bedrock Guardrails, Azure Content Safety, Llama Guard 3 &amp; OpenAI Moderation overhead %.</span><em>Price Guardrails →</em></a>
+      <a class="tl-link-card" href="/tools/multi-agent-orchestration-cost"><strong>Multi-Agent Swarm Cost Calculator</strong><span>Model LangGraph/CrewAI Planner + Flash Workers + Critic handoffs vs. all-frontier orchestration.</span><em>Model Swarm Cost →</em></a>
+      <a class="tl-link-card" href="/tools/llm-context-compaction-roi"><strong>Context Compaction &amp; Summary ROI</strong><span>Model 30–60 turn agent tool truncation + threshold rolling compaction savings vs. unbounded history.</span><em>Simulate Compaction →</em></a>
+      <a class="tl-link-card" href="/tools/enterprise-ptu-vs-paygo"><strong>Enterprise PTU / GSU vs. PayGo</strong><span>Calculate Azure PTU / Bedrock Provisioned utilization break-even and Hybrid Base+Burst TCO.</span><em>Compare PTU vs PayGo →</em></a>
+      <a class="tl-link-card" href="/tools/token-inspector"><strong>Context &amp; JSON Minifier Inspector</strong><span>Inspect OpenAI/Claude/Gemini tokens and minify tool JSON schemas for instant savings.</span><em>Open Inspector →</em></a>
     </div>
     <div class="tl-pills" style="margin-top:14px">
       <a class="tl-pill" href="/ko/" style="text-decoration:none;color:var(--accent)">한국어</a>
@@ -806,14 +806,14 @@ ${homeGuideCards}
 }), '1.0');
 
 // --- PAGE 2: AGENT LOOP BURN CALCULATOR ---
-registerPage('/tools/agent-budget.html', 'tools/agent-budget.html', renderShell({
-  path: '/tools/agent-budget.html',
+registerPage('/tools/agent-budget', 'tools/agent-budget.html', renderShell({
+  path: '/tools/agent-budget',
   active: 'agent',
   title: 'AI Agent Loop & Multi-Turn Token Snowball Burn Calculator',
   description: 'Model quadratic O(N²) context accumulation in multi-turn AI coding and research agents. Compare naive history vs. prompt caching and sliding-window summarization.',
   scripts: ['/js/agent-budget.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Agent Burn Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/agent-budget.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Agent Burn Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/agent-budget`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'Why do multi-turn AI agents cost dramatically more than single-turn chat?', acceptedAnswer: { '@type': 'Answer', text: 'Each agent turn re-sends the full growing history of prior assistant responses and tool outputs, causing input tokens to scale quadratically with turn count.' } }
     ] }
@@ -864,14 +864,14 @@ registerPage('/tools/agent-budget.html', 'tools/agent-budget.html', renderShell(
 }), '0.9');
 
 // --- PAGE 3: AI SAAS GROSS MARGIN SIMULATOR ---
-registerPage('/tools/saas-margin.html', 'tools/saas-margin.html', renderShell({
-  path: '/tools/saas-margin.html',
+registerPage('/tools/saas-margin', 'tools/saas-margin.html', renderShell({
+  path: '/tools/saas-margin',
   active: 'saas',
   title: 'AI SaaS Unit Economics, Gross Margin & Power-User Cap Simulator',
   description: 'Calculate AI SaaS gross margin %, per-seat LLM COGS, Stripe payment fees, 1,000-seat net profit, and exact break-even request caps per subscriber.',
   scripts: ['/js/saas-margin.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger AI SaaS Margin Simulator', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/saas-margin.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger AI SaaS Margin Simulator', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/saas-margin`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'What is a healthy gross margin target for an AI SaaS product?', acceptedAnswer: { '@type': 'Answer', text: 'Most software investors and founders target 70% to 80%+ gross margin after LLM token COGS, payment processing fees, and cloud infrastructure.' } }
     ] }
@@ -932,14 +932,14 @@ registerPage('/tools/saas-margin.html', 'tools/saas-margin.html', renderShell({
 }), '0.9');
 
 // --- PAGE 4: RAG & VECTOR EMBEDDING TCO PLANNER ---
-registerPage('/tools/rag-calculator.html', 'tools/rag-calculator.html', renderShell({
-  path: '/tools/rag-calculator.html',
+registerPage('/tools/rag-calculator', 'tools/rag-calculator.html', renderShell({
+  path: '/tools/rag-calculator',
   active: 'rag',
   title: 'RAG & Vector Database Cost Calculator (Embeddings + HNSW RAM + Synthesis)',
   description: 'Calculate total cost of ownership for Retrieval-Augmented Generation (RAG): one-time embedding ingestion, monthly re-indexing, HNSW vector RAM, and synthesis LLM spend.',
   scripts: ['/js/rag-calculator.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger RAG TCO Planner', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/rag-calculator.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger RAG TCO Planner', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/rag-calculator`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'Which layer dominates monthly RAG infrastructure spend?', acceptedAnswer: { '@type': 'Answer', text: 'For active knowledge apps, LLM answer synthesis across Top-K retrieved chunks typically accounts for 75% to 95% of monthly spend, far exceeding embedding generation costs.' } }
     ] }
@@ -991,14 +991,14 @@ registerPage('/tools/rag-calculator.html', 'tools/rag-calculator.html', renderSh
 }), '0.9');
 
 // --- PAGE 5: CONTEXT WINDOW & JSON MINIFIER TOKEN INSPECTOR ---
-registerPage('/tools/token-inspector.html', 'tools/token-inspector.html', renderShell({
-  path: '/tools/token-inspector.html',
+registerPage('/tools/token-inspector', 'tools/token-inspector.html', renderShell({
+  path: '/tools/token-inspector',
   active: 'inspector',
   title: 'LLM Token Counter, Context Window Gauge & JSON Schema Minifier',
   description: 'Browser-private token estimator for OpenAI, Claude, and Gemini with 128K/200K/1M context fill bars and one-click JSON schema minification savings.',
   scripts: ['/js/token-inspector.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger Token & JSON Inspector', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/token-inspector.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Token & JSON Inspector', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/token-inspector`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'Does minifying JSON tool schemas reduce LLM API costs?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Stripping pretty-printed indentation and redundant whitespace from JSON tool definitions typically trims 15% to 35% of schema tokens on every single API request.' } }
     ] }
@@ -1046,14 +1046,14 @@ registerPage('/tools/token-inspector.html', 'tools/token-inspector.html', render
 }), '0.9');
 
 // --- PAGE 6: SELF-HOSTED GPU (vLLM) VS CLOUD API BREAK-EVEN CALCULATOR ---
-registerPage('/tools/self-host-vs-api.html', 'tools/self-host-vs-api.html', renderShell({
-  path: '/tools/self-host-vs-api.html',
+registerPage('/tools/self-host-vs-api', 'tools/self-host-vs-api.html', renderShell({
+  path: '/tools/self-host-vs-api',
   active: 'selfhost',
   title: 'Self-Hosted GPU (H100/A100/L40S/4090) vs Cloud LLM API Break-Even Calculator',
   description: 'Calculate the exact daily request volume where self-hosting open-weight LLMs (Llama 4, DeepSeek, Qwen via vLLM) beats paying per token on OpenAI, Anthropic, or Gemini.',
   scripts: ['/js/self-host-vs-api.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger Self-Hosted GPU vs Cloud API Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/self-host-vs-api.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Self-Hosted GPU vs Cloud API Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/self-host-vs-api`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'When is self-hosting an H100 GPU cheaper than using a Cloud LLM API?', acceptedAnswer: { '@type': 'Answer', text: 'Self-hosting typically breaks even once steady daily request volume exceeds several thousand requests per day (often 3,000–15,000+ depending on output length and prompt caching) and GPU utilization stays above 25–35%.' } }
     ] }
@@ -1108,14 +1108,14 @@ registerPage('/tools/self-host-vs-api.html', 'tools/self-host-vs-api.html', rend
 }), '0.9');
 
 // --- PAGE 7: MCP & TOOL-CALLING SCHEMA BLOAT AUDITOR ---
-registerPage('/tools/mcp-schema-auditor.html', 'tools/mcp-schema-auditor.html', renderShell({
-  path: '/tools/mcp-schema-auditor.html',
+registerPage('/tools/mcp-schema-auditor', 'tools/mcp-schema-auditor.html', renderShell({
+  path: '/tools/mcp-schema-auditor',
   active: 'mcp',
   title: 'MCP & Function-Calling Tool Schema Token Bloat Auditor (Claude, Cursor & Agents)',
   description: 'Calculate hidden upfront token tax from connected MCP servers and function schemas. Paste raw MCP tools JSON to rank bloated tools and estimate lazy-loading savings.',
   scripts: ['/js/mcp-auditor.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger MCP Schema Tax Auditor', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/mcp-schema-auditor.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger MCP Schema Tax Auditor', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/mcp-schema-auditor`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How many tokens do connected MCP servers add to every LLM turn?', acceptedAnswer: { '@type': 'Answer', text: 'A typical MCP tool schema uses 180 to 400 tokens; connecting 5 servers with 14 tools each injects roughly 15,000 to 22,000 tokens before the user types a prompt.' } }
     ] }
@@ -1176,14 +1176,14 @@ registerPage('/tools/mcp-schema-auditor.html', 'tools/mcp-schema-auditor.html', 
 }), '0.9');
 
 // --- PAGE 8: VOICE, REALTIME & MULTIMODAL COST STUDIO ---
-registerPage('/tools/multimodal-budget.html', 'tools/multimodal-budget.html', renderShell({
-  path: '/tools/multimodal-budget.html',
+registerPage('/tools/multimodal-budget', 'tools/multimodal-budget.html', renderShell({
+  path: '/tools/multimodal-budget',
   active: 'multimodal',
   title: 'Voice Realtime, Vision PDF OCR & Image Generation API Cost Calculator',
   description: 'Calculate monthly spend for OpenAI Realtime Voice vs Gemini Live Audio, Vision/PDF page OCR tokens (GPT-5, Claude 4, Gemini 2.5), and GPT Image / Imagen / Flux generation.',
   scripts: ['/js/multimodal-budget.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger Multimodal Voice & Vision Cost Studio', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/multimodal-budget.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Multimodal Voice & Vision Cost Studio', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/multimodal-budget`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How much does a Realtime AI voice agent cost per minute?', acceptedAnswer: { '@type': 'Answer', text: 'Depending on provider and speech-to-speech vs. cascaded architecture, AI voice agents typically range from $0.028/min (cascaded STT+Flash+TTS) to $0.042/min (Gemini Live) up to $0.24/min (OpenAI Realtime full).' } }
     ] }
@@ -1238,14 +1238,14 @@ registerPage('/tools/multimodal-budget.html', 'tools/multimodal-budget.html', re
 }), '0.9');
 
 // --- PAGE 9: AI STARTUP MONTHLY BURN & RUNWAY PLANNER ---
-registerPage('/tools/ai-runway.html', 'tools/ai-runway.html', renderShell({
-  path: '/tools/ai-runway.html',
+registerPage('/tools/ai-runway', 'tools/ai-runway.html', renderShell({
+  path: '/tools/ai-runway',
   active: 'saas',
   title: 'AI Startup Burn Rate, LLM Spend Scaling & Runway Calculator (Default Alive)',
   description: 'Model startup cash runway with scaling LLM API spend, cloud infra, payroll, and MRR growth rate. See exact Default-Alive month and 24-month cash table.',
   scripts: ['/js/ai-runway.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Startup Burn & Runway Planner', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-runway.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }
+    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Startup Burn & Runway Planner', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-runway`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }
   ],
   body: `  <section class="tl-hero">
     <div class="tl-kicker">FOUNDER FINANCE &bull; AI BURN &amp; DEFAULT-ALIVE SIMULATOR</div>
@@ -1292,14 +1292,14 @@ registerPage('/tools/ai-runway.html', 'tools/ai-runway.html', renderShell({
 }), '0.9');
 
 // --- PAGE 10: PROMPT A/B COMPRESSION COST DIFF ---
-registerPage('/tools/prompt-diff.html', 'tools/prompt-diff.html', renderShell({
-  path: '/tools/prompt-diff.html',
+registerPage('/tools/prompt-diff', 'tools/prompt-diff.html', renderShell({
+  path: '/tools/prompt-diff',
   active: 'inspector',
   title: 'Prompt Compression A/B Token & Annual USD Savings Diff Tool',
   description: 'Paste Prompt A (before) vs Prompt B (after) locally to calculate exact token savings, compression %, and annual USD saved across GPT-5, Claude 4, and Gemini 2.5.',
   scripts: ['/js/prompt-diff.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger Prompt A/B Cost Diff', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/prompt-diff.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Prompt A/B Cost Diff', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/prompt-diff`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }
   ],
   body: `  <section class="tl-hero">
     <div class="tl-kicker">PROMPT OPTIMIZATION &bull; PR COST-DIFF BENCHMARK</div>
@@ -1345,14 +1345,14 @@ registerPage('/tools/prompt-diff.html', 'tools/prompt-diff.html', renderShell({
 }), '0.9');
 
 // --- PAGE 11: FINE-TUNING VS RAG VS PROMPT CACHING 12-MONTH TCO ---
-registerPage('/tools/fine-tune-vs-rag.html', 'tools/fine-tune-vs-rag.html', renderShell({
-  path: '/tools/fine-tune-vs-rag.html',
+registerPage('/tools/fine-tune-vs-rag', 'tools/fine-tune-vs-rag.html', renderShell({
+  path: '/tools/fine-tune-vs-rag',
   active: 'rag',
   title: 'Fine-Tuning vs RAG vs Prompt Caching 12-Month TCO Calculator (2026)',
   description: 'Compare 12-month total cost of ownership across LoRA/SFT fine-tuning retrains, RAG + Vector DB synthesis, and long-context prompt caching — with one-click ADR Markdown export.',
   scripts: ['/js/fine-tune-vs-rag.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger Fine-Tuning vs RAG TCO Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/fine-tune-vs-rag.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Fine-Tuning vs RAG TCO Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/fine-tune-vs-rag`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'When is Fine-Tuning cheaper than RAG?', acceptedAnswer: { '@type': 'Answer', text: 'Fine-tuning typically beats RAG when request volume is very high (15,000+ req/day), knowledge changes infrequently, and distilling a long 3,000+ token rubric into fine-tuned weights eliminates heavy per-request input tokens.' } }
     ] }
@@ -1415,14 +1415,14 @@ registerPage('/tools/fine-tune-vs-rag.html', 'tools/fine-tune-vs-rag.html', rend
 }), '0.9');
 
 // --- PAGE 12: LLM RATE-LIMIT (RPM / TPM / CONCURRENCY) CAPACITY PLANNER ---
-registerPage('/tools/llm-rate-limit-planner.html', 'tools/llm-rate-limit-planner.html', renderShell({
-  path: '/tools/llm-rate-limit-planner.html',
+registerPage('/tools/llm-rate-limit-planner', 'tools/llm-rate-limit-planner.html', renderShell({
+  path: '/tools/llm-rate-limit-planner',
   active: 'selfhost',
   title: 'LLM Rate-Limit (RPM, TPM & Concurrency) & Multi-Provider Failover Planner',
   description: 'Calculate exact peak Tokens-Per-Minute (TPM), Little’s Law concurrent streams, required OpenAI/Anthropic/Gemini tier, and export a ready-to-use token-bucket rate-limiter policy JSON.',
   scripts: ['/js/llm-rate-limit-planner.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger LLM Rate-Limit Capacity Planner', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/llm-rate-limit-planner.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger LLM Rate-Limit Capacity Planner', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/llm-rate-limit-planner`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How do you calculate required LLM concurrency from RPM and latency?', acceptedAnswer: { '@type': 'Answer', text: 'By Little’s Law (L = λ × W), required concurrent streams equal (Peak RPM ÷ 60) × Average Response Latency in seconds.' } }
     ] }
@@ -1468,14 +1468,14 @@ registerPage('/tools/llm-rate-limit-planner.html', 'tools/llm-rate-limit-planner
 }), '0.9');
 
 // --- PAGE 13: LLM GPU VRAM & KV-CACHE QUANTIZATION CALCULATOR ---
-registerPage('/tools/gpu-vram-calculator.html', 'tools/gpu-vram-calculator.html', renderShell({
-  path: '/tools/gpu-vram-calculator.html',
+registerPage('/tools/gpu-vram-calculator', 'tools/gpu-vram-calculator.html', renderShell({
+  path: '/tools/gpu-vram-calculator',
   active: 'selfhost',
   title: 'LLM GPU VRAM & KV-Cache Quantization Calculator (Llama 70B, DeepSeek-R1, Qwen)',
   description: 'Calculate exact GPU VRAM for open-weight LLMs across FP16, FP8, Q6_K, Q4_K_M, and Q3_K_M including GQA KV-Cache memory, concurrent batch size, and recommended H100/A100/L40S/4090 hardware.',
   scripts: ['/js/gpu-vram-calculator.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger GPU VRAM & KV-Cache Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/gpu-vram-calculator.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger GPU VRAM & KV-Cache Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/gpu-vram-calculator`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How much VRAM does Llama 3.3 70B Q4_K_M need?', acceptedAnswer: { '@type': 'Answer', text: 'Llama 3.3 70B in Q4_K_M requires roughly 41 GB for weights plus 3–12 GB for KV-cache and activation overhead depending on context length and batch size, fitting on 1x 48GB L40S for small batches or 1x 80GB A100/H100 for multi-user serving.' } }
     ] }
@@ -1519,14 +1519,14 @@ registerPage('/tools/gpu-vram-calculator.html', 'tools/gpu-vram-calculator.html'
 }), '0.9');
 
 // --- PAGE 14: CFO HYBRID CACHING + BATCH + CASCADE SAVINGS WATERFALL ---
-registerPage('/tools/batch-vs-realtime-router.html', 'tools/batch-vs-realtime-router.html', renderShell({
-  path: '/tools/batch-vs-realtime-router.html',
+registerPage('/tools/batch-vs-realtime-router', 'tools/batch-vs-realtime-router.html', renderShell({
+  path: '/tools/batch-vs-realtime-router',
   active: 'home',
   title: 'Enterprise LLM Savings Waterfall: Prompt Caching + Cascade Router + 50% Batch Simulator',
   description: 'Model stacked LLM cost reductions combining Prompt Caching, Fast/Mini Model Cascade routing, and 50% Async Batch APIs — and export a CFO-ready executive savings memo.',
   scripts: ['/js/batch-vs-realtime-router.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger Enterprise FinOps Waterfall Simulator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/batch-vs-realtime-router.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Enterprise FinOps Waterfall Simulator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/batch-vs-realtime-router`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }
   ],
   body: `  <section class="tl-hero">
     <div class="tl-kicker">CFO FINOPS WATERFALL &bull; CACHING + CASCADE + BATCH</div>
@@ -1576,14 +1576,14 @@ registerPage('/tools/batch-vs-realtime-router.html', 'tools/batch-vs-realtime-ro
 }), '0.9');
 
 // --- PAGE 15: SPEECH-TO-TEXT (STT) & TEXT-TO-SPEECH (TTS) AUDIO API COST CALCULATOR ---
-registerPage('/tools/audio-transcription-cost.html', 'tools/audio-transcription-cost.html', renderShell({
-  path: '/tools/audio-transcription-cost.html',
+registerPage('/tools/audio-transcription-cost', 'tools/audio-transcription-cost.html', renderShell({
+  path: '/tools/audio-transcription-cost',
   active: 'multimodal',
   title: 'Speech-to-Text (STT) & TTS Audio API Cost Calculator — Whisper, Deepgram, Groq, ElevenLabs',
   description: 'Compare monthly & annual audio API pricing across OpenAI Whisper, Deepgram Nova-3, AssemblyAI, Groq Whisper, Gemini Audio, OpenAI TTS, Cartesia Sonic, and ElevenLabs with VAD silence trimming.',
   scripts: ['/js/audio-transcription-cost.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger STT & TTS Audio API Cost Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/audio-transcription-cost.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger STT & TTS Audio API Cost Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/audio-transcription-cost`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How much does VAD silence trimming save on Whisper or Deepgram bills?', acceptedAnswer: { '@type': 'Answer', text: 'Real-world phone calls and meetings contain 25% to 40% silence. Running lightweight Voice Activity Detection (VAD) before transcription trims dead air and reduces billed STT minutes proportionally.' } }
     ] }
@@ -1635,14 +1635,14 @@ registerPage('/tools/audio-transcription-cost.html', 'tools/audio-transcription-
 }), '0.9');
 
 // --- PAGE 16: AI IMAGE & VIDEO GENERATION STUDIO BUDGET CALCULATOR ---
-registerPage('/tools/image-video-gen-budget.html', 'tools/image-video-gen-budget.html', renderShell({
-  path: '/tools/image-video-gen-budget.html',
+registerPage('/tools/image-video-gen-budget', 'tools/image-video-gen-budget.html', renderShell({
+  path: '/tools/image-video-gen-budget',
   active: 'multimodal',
   title: 'AI Image & Video Generation API Cost Calculator — FLUX, GPT-Image-1, Imagen 3, Veo, Runway, Sora',
   description: 'Model agency & SaaS creative API budgets across FLUX 1.1 Pro, OpenAI GPT-Image-1, Google Imagen 3, Veo 2/3, Runway Gen-4 Turbo, Kling, and Sora with realistic retry multipliers and draft cascades.',
   scripts: ['/js/image-video-gen-budget.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Image & Video Generation Budget Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/image-video-gen-budget.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Image & Video Generation Budget Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/image-video-gen-budget`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How does a FLUX schnell draft cascade reduce AI image generation costs?', acceptedAnswer: { '@type': 'Answer', text: 'Instead of paying $0.04–$0.167 for every rejected draft, teams generate composition drafts on FLUX.1 schnell ($0.003/image) and invoke the hero model only for the final approved asset, cutting monthly spend by 50–70%.' } }
     ] }
@@ -1694,14 +1694,14 @@ registerPage('/tools/image-video-gen-budget.html', 'tools/image-video-gen-budget
 }), '0.9');
 
 // --- PAGE 17: LLM LATENCY, TTFT & STREAMING UX SPEED CALCULATOR ---
-registerPage('/tools/llm-latency-ttft-calculator.html', 'tools/llm-latency-ttft-calculator.html', renderShell({
-  path: '/tools/llm-latency-ttft-calculator.html',
+registerPage('/tools/llm-latency-ttft-calculator', 'tools/llm-latency-ttft-calculator.html', renderShell({
+  path: '/tools/llm-latency-ttft-calculator',
   active: 'selfhost',
   title: 'LLM Latency, TTFT & Streaming UX Speed Calculator — Cerebras, Groq, OpenAI, Anthropic, Gemini',
   description: 'Calculate Time-to-First-Token (TTFT), inter-token generation speed, total response time, and SLA compliance across 12 inference providers including Cerebras, Groq, Fireworks, GPT-5, and Claude 4.5.',
   scripts: ['/js/llm-latency-ttft-calculator.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger LLM Latency & TTFT Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/llm-latency-ttft-calculator.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger LLM Latency & TTFT Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/llm-latency-ttft-calculator`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How is total LLM streaming response latency calculated?', acceptedAnswer: { '@type': 'Answer', text: 'Total end-to-end latency equals Network RTT + Time-to-First-Token (prefill time) + (Output Tokens divided by Output Tokens Per Second).' } }
     ] }
@@ -1740,14 +1740,14 @@ registerPage('/tools/llm-latency-ttft-calculator.html', 'tools/llm-latency-ttft-
 }), '0.9');
 
 // --- PAGE 18: AI SAAS PRICING TIER & CREDIT-PACK ARCHITECT ---
-registerPage('/tools/ai-pricing-tier-designer.html', 'tools/ai-pricing-tier-designer.html', renderShell({
-  path: '/tools/ai-pricing-tier-designer.html',
+registerPage('/tools/ai-pricing-tier-designer', 'tools/ai-pricing-tier-designer.html', renderShell({
+  path: '/tools/ai-pricing-tier-designer',
   active: 'saas',
   title: 'AI SaaS Pricing Tier & Credit-Pack Architect — Margin-Safe Credit Caps & Stripe JSON',
   description: 'Design Free, Pro, Team, and Enterprise AI SaaS pricing tiers with mathematically safe monthly credit caps, Stripe fee modeling, overage pack pricing, and copyable Markdown/JSON.',
   scripts: ['/js/ai-pricing-tier-designer.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger AI SaaS Pricing Tier Architect', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-pricing-tier-designer.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger AI SaaS Pricing Tier Architect', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-pricing-tier-designer`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How do you set safe monthly AI credit limits per SaaS tier?', acceptedAnswer: { '@type': 'Answer', text: 'Subtract Stripe fees (2.9% + $0.30) and fixed hosting overhead from your allowable COGS budget at your target gross margin floor (e.g. 78%), then divide the remaining AI budget by your per-action LLM token cost.' } }
     ] }
@@ -1799,14 +1799,14 @@ registerPage('/tools/ai-pricing-tier-designer.html', 'tools/ai-pricing-tier-desi
 }), '0.9');
 
 // --- PAGE 19: VECTOR DATABASE CLOUD COST COMPARATOR ---
-registerPage('/tools/vector-db-cost-calculator.html', 'tools/vector-db-cost-calculator.html', renderShell({
-  path: '/tools/vector-db-cost-calculator.html',
+registerPage('/tools/vector-db-cost-calculator', 'tools/vector-db-cost-calculator.html', renderShell({
+  path: '/tools/vector-db-cost-calculator',
   active: 'rag',
   title: 'Vector Database Cloud Cost Comparator — Pinecone vs Qdrant vs pgvector vs Weaviate vs Turbopuffer',
   description: 'Compare monthly and 12-month TCO across Pinecone Serverless, Qdrant Cloud, PostgreSQL pgvector, Weaviate, and Turbopuffer with FP32, FP16, INT8, and Binary quantization.',
   scripts: ['/js/vector-db-cost-calculator.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger Vector DB Cost Comparator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/vector-db-cost-calculator.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Vector DB Cost Comparator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/vector-db-cost-calculator`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How much RAM does INT8 or binary quantization save in a vector database?', acceptedAnswer: { '@type': 'Answer', text: 'Converting float32 embeddings to INT8 scalar quantization shrinks raw vector memory by 4x, while 1-bit binary quantization reduces raw memory by 32x—cutting managed HNSW hosting costs dramatically.' } }
     ] }
@@ -1846,14 +1846,14 @@ registerPage('/tools/vector-db-cost-calculator.html', 'tools/vector-db-cost-calc
 }), '0.9');
 
 // --- PAGE 20: AI CODING ASSISTANT SEAT VS BYOK API CALCULATOR ---
-registerPage('/tools/ai-coding-seat-vs-api.html', 'tools/ai-coding-seat-vs-api.html', renderShell({
-  path: '/tools/ai-coding-seat-vs-api.html',
+registerPage('/tools/ai-coding-seat-vs-api', 'tools/ai-coding-seat-vs-api.html', renderShell({
+  path: '/tools/ai-coding-seat-vs-api',
   active: 'agent',
   title: 'AI Coding Assistant Seat vs BYOK API Calculator — Cursor, Copilot, Windsurf, Claude Max',
   description: 'Calculate exact monthly team costs and break-even sessions per day comparing Cursor Pro/Business, GitHub Copilot, Windsurf, and Claude Max flat seats against direct cached BYOK LLM API keys.',
   scripts: ['/js/ai-coding-seat-vs-api.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Coding Seat vs BYOK API Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-coding-seat-vs-api.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Coding Seat vs BYOK API Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-coding-seat-vs-api`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'When is a flat-rate AI coding seat cheaper than a BYOK API key?', acceptedAnswer: { '@type': 'Answer', text: 'Light or occasional users running a few sessions per day are often cheaper on cached BYOK API keys, whereas heavy autonomous coding-agent users rapidly surpass flat $20–$100/seat tiers.' } }
     ] }
@@ -1894,14 +1894,14 @@ registerPage('/tools/ai-coding-seat-vs-api.html', 'tools/ai-coding-seat-vs-api.h
 }), '0.9');
 
 // --- PAGE 21: LLM CONTEXT CACHING WRITE-PREMIUM & TTL ROI CALCULATOR ---
-registerPage('/tools/llm-context-caching-roi.html', 'tools/llm-context-caching-roi.html', renderShell({
-  path: '/tools/llm-context-caching-roi.html',
+registerPage('/tools/llm-context-caching-roi', 'tools/llm-context-caching-roi.html', renderShell({
+  path: '/tools/llm-context-caching-roi',
   active: 'home',
   title: 'LLM Prompt Caching TTL & Write-Premium ROI Calculator — 5-Min vs 1-Hour vs Storage Cache',
   description: 'Calculate exact break-even hits per hour and monthly savings comparing No Caching, 5-minute ephemeral caching (1.25x write), 1-hour extended caching (2.0x write), and explicit storage TTL caches.',
   scripts: ['/js/llm-context-caching-roi.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger Prompt Caching TTL ROI Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/llm-context-caching-roi.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Prompt Caching TTL ROI Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/llm-context-caching-roi`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How many cache hits are needed to break even on Anthropic 5-minute vs 1-hour prompt caching?', acceptedAnswer: { '@type': 'Answer', text: 'At a 90% cached-read discount, a 1.25x write premium (5-minute ephemeral cache) breaks even after 2 hits within the TTL window, while a 2.0x write premium (1-hour extended cache) breaks even after 3 hits.' } }
     ] }
@@ -1941,14 +1941,14 @@ registerPage('/tools/llm-context-caching-roi.html', 'tools/llm-context-caching-r
 }), '0.9');
 
 // --- PAGE 22: LLM-AS-A-JUDGE & AI EVALUATION PIPELINE BUDGET CALCULATOR ---
-registerPage('/tools/ai-eval-judge-budget.html', 'tools/ai-eval-judge-budget.html', renderShell({
-  path: '/tools/ai-eval-judge-budget.html',
+registerPage('/tools/ai-eval-judge-budget', 'tools/ai-eval-judge-budget.html', renderShell({
+  path: '/tools/ai-eval-judge-budget',
   active: 'agent',
   title: 'LLM-as-a-Judge & AI Evaluation Pipeline Budget Calculator — CI/CD + Prod Trace Sampling',
   description: 'Calculate monthly LLM-as-a-Judge API spend across CI pull-request regression suites and production trace sampling with rubric prompt caching and 50% async Batch discounts.',
   scripts: ['/js/ai-eval-judge-budget.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger LLM-as-a-Judge Eval Budget Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-eval-judge-budget.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger LLM-as-a-Judge Eval Budget Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-eval-judge-budget`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How do AI teams cut LLM-as-a-Judge evaluation costs without losing grading quality?', acceptedAnswer: { '@type': 'Answer', text: 'Keep grading rubrics identical at the top of the prompt for 65–85% prefix cache hits, route nightly regression and prod sampling through 50%-off async Batch APIs, and calibrate mini judge models (GPT-5 mini / Gemini 2.5 Flash) against frontier gold sets.' } }
     ] }
@@ -1994,14 +1994,14 @@ registerPage('/tools/ai-eval-judge-budget.html', 'tools/ai-eval-judge-budget.htm
 }), '0.9');
 
 // --- PAGE 23: AI GUARDRAIL, PII REDACTION & SAFETY MODERATION COST CALCULATOR ---
-registerPage('/tools/ai-guardrail-moderation-cost.html', 'tools/ai-guardrail-moderation-cost.html', renderShell({
-  path: '/tools/ai-guardrail-moderation-cost.html',
+registerPage('/tools/ai-guardrail-moderation-cost', 'tools/ai-guardrail-moderation-cost.html', renderShell({
+  path: '/tools/ai-guardrail-moderation-cost',
   active: 'saas',
   title: 'AI Guardrail, PII Redaction & Safety Moderation API Cost Calculator — Bedrock, Azure, Llama Guard',
   description: 'Calculate monthly AI safety guardrail overhead % across OpenAI Moderation, Llama Guard 3 8B, Azure Content Safety, AWS Bedrock Guardrails, and custom LLM policy checks.',
   scripts: ['/js/ai-guardrail-moderation-cost.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Guardrail & Moderation Cost Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-guardrail-moderation-cost.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Guardrail & Moderation Cost Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-guardrail-moderation-cost`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How much do AI guardrails and PII redaction add to an LLM API bill?', acceptedAnswer: { '@type': 'Answer', text: 'Hosted open-weight classifiers like Llama Guard 3 add under 1–3% overhead, whereas per-character cloud guardrails (AWS Bedrock Guardrails, Azure Content Safety) can add 15–50%+ on long-context inputs and outputs.' } }
     ] }
@@ -2042,14 +2042,14 @@ registerPage('/tools/ai-guardrail-moderation-cost.html', 'tools/ai-guardrail-mod
 }), '0.9');
 
 // --- PAGE 24: MULTI-AGENT ORCHESTRATION & SWARM COST CALCULATOR ---
-registerPage('/tools/multi-agent-orchestration-cost.html', 'tools/multi-agent-orchestration-cost.html', renderShell({
-  path: '/tools/multi-agent-orchestration-cost.html',
+registerPage('/tools/multi-agent-orchestration-cost', 'tools/multi-agent-orchestration-cost.html', renderShell({
+  path: '/tools/multi-agent-orchestration-cost',
   active: 'agent',
   title: 'Multi-Agent Orchestration & Swarm Cost Calculator — LangGraph, CrewAI, Planner + Workers',
   description: 'Model multi-agent Planner + Worker + Critic swarm token costs across LangGraph, CrewAI, and AutoGen — comparing All-Frontier swarms against Tiered Role Routing and Compact Handoff State.',
   scripts: ['/js/multi-agent-orchestration-cost.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger Multi-Agent Swarm Cost Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/multi-agent-orchestration-cost.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Multi-Agent Swarm Cost Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/multi-agent-orchestration-cost`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'How do you cut multi-agent LangGraph or CrewAI API costs?', acceptedAnswer: { '@type': 'Answer', text: 'Assign your frontier model strictly to the Planner/Orchestrator role, route parallel Worker agents to fast Flash/Mini models, and pass compact JSON state summaries instead of full raw transcripts between handoffs.' } }
     ] }
@@ -2094,14 +2094,14 @@ registerPage('/tools/multi-agent-orchestration-cost.html', 'tools/multi-agent-or
 }), '0.9');
 
 // --- PAGE 25: LONG-SESSION CONTEXT COMPACTION & ROLLING SUMMARY ROI ---
-registerPage('/tools/llm-context-compaction-roi.html', 'tools/llm-context-compaction-roi.html', renderShell({
-  path: '/tools/llm-context-compaction-roi.html',
+registerPage('/tools/llm-context-compaction-roi', 'tools/llm-context-compaction-roi.html', renderShell({
+  path: '/tools/llm-context-compaction-roi',
   active: 'agent',
   title: 'LLM Context Compaction & Rolling Summary ROI Calculator — Long-Session Agent FinOps',
   description: 'Model 30–100 turn AI agent context growth, tool-output truncation, and threshold rolling compaction savings across 48 LLM models with prompt caching.',
   scripts: ['/js/llm-context-compaction-roi.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger Context Compaction ROI Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/llm-context-compaction-roi.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Context Compaction ROI Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/llm-context-compaction-roi`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'When should a long-running AI agent compact conversation context?', acceptedAnswer: { '@type': 'Answer', text: 'Triggering structured rolling compaction whenever active context crosses 28K–48K tokens alongside 45% tool-output truncation typically cuts 30-turn session costs by 55–75%.' } }
     ] }
@@ -2146,14 +2146,14 @@ registerPage('/tools/llm-context-compaction-roi.html', 'tools/llm-context-compac
 }), '0.9');
 
 // --- PAGE 26: ENTERPRISE PROVISIONED THROUGHPUT (PTU / GSU) VS PAY-AS-YOU-GO ---
-registerPage('/tools/enterprise-ptu-vs-paygo.html', 'tools/enterprise-ptu-vs-paygo.html', renderShell({
-  path: '/tools/enterprise-ptu-vs-paygo.html',
+registerPage('/tools/enterprise-ptu-vs-paygo', 'tools/enterprise-ptu-vs-paygo.html', renderShell({
+  path: '/tools/enterprise-ptu-vs-paygo',
   active: 'selfhost',
   title: 'Enterprise PTU / GSU vs Pay-As-You-Go Break-Even Calculator — Azure, Bedrock, Vertex',
   description: 'Calculate exact utilization break-even for Azure OpenAI PTU, AWS Bedrock Provisioned Throughput, and Google Vertex GSU versus Pay-As-You-Go and Hybrid Base+Burst routing.',
   scripts: ['/js/enterprise-ptu-vs-paygo.js'],
   schemaGraph: [
-    { '@type': 'SoftwareApplication', name: 'TokenLedger Enterprise PTU vs PayGo Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/enterprise-ptu-vs-paygo.html`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Enterprise PTU vs PayGo Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/enterprise-ptu-vs-paygo`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'When is Azure PTU or Bedrock Provisioned Throughput cheaper than PayGo?', acceptedAnswer: { '@type': 'Answer', text: 'Dedicated PTUs beat Pay-As-You-Go once sustained 24/7 average utilization crosses break-even (typically 45–65%); for spiky business-hours workloads, Hybrid Base PTU + PayGo Spill yields the lowest TCO.' } }
     ] }
@@ -2213,7 +2213,7 @@ for (const c of COMPARISONS) {
     return `        <tr><td><strong>${esc(s.name)}</strong></td><td class="num">${ENGINE.formatUsd(rA.monthly)}/mo</td><td class="num">${ENGINE.formatUsd(rB.monthly)}/mo</td><td><span class="tl-badge best">${esc(winner)} (-${ENGINE.formatUsd(save)}/mo)</span></td></tr>`;
   }).join('\n');
 
-  const urlPath = `/compare/${c.slug}.html`;
+  const urlPath = `/compare/${c.slug}`;
   registerPage(urlPath, `compare/${c.slug}.html`, renderShell({
     path: urlPath,
     active: 'home',
@@ -2233,7 +2233,7 @@ for (const c of COMPARISONS) {
     <p>${esc(c.summary)}</p>
     <div class="tl-btn-bar">
       <a class="tl-btn tl-btn-primary" href="/?frontier=${mA.id}&amp;mini=${mB.id}&amp;in=2500&amp;out=600&amp;req=1000&amp;cache=50">Simulate Custom Workload Live →</a>
-      <a class="tl-btn" href="/tools/saas-margin.html">Check SaaS Margin Impact</a>
+      <a class="tl-btn" href="/tools/saas-margin">Check SaaS Margin Impact</a>
     </div>
   </section>
 
@@ -2271,7 +2271,7 @@ ${rowsHtml}
 
 // --- PAGES 14–17: 4 DEEP ENGINEERING FINOPS GUIDES ---
 for (const g of GUIDES) {
-  const urlPath = `/guides/${g.slug}.html`;
+  const urlPath = `/guides/${g.slug}`;
   const secHtml = g.sections.map(s => `    <h2>${esc(s.h2)}</h2>\n    <p>${esc(s.p)}</p>`).join('\n');
   registerPage(urlPath, `guides/${g.slug}.html`, renderShell({
     path: urlPath,
@@ -2294,23 +2294,23 @@ for (const g of GUIDES) {
   </section>
   <article class="tl-panel tl-prose">
 ${secHtml}
-    <div class="tl-btn-bar" style="margin-top:24px"><a class="tl-btn tl-btn-primary" href="${g.ctaHref}">${esc(g.ctaLabel)}</a><a class="tl-btn" href="/">All 24 Models Estimator</a></div>
+    <div class="tl-btn-bar" style="margin-top:24px"><a class="tl-btn tl-btn-primary" href="${g.ctaHref}">${esc(g.ctaLabel)}</a><a class="tl-btn" href="/">All ${ENGINE.MODELS.length} Models Estimator</a></div>
   </article>`
   }), '0.8');
 }
 
 // --- PAGES 18–19: ABOUT/METHODOLOGY & PRIVACY ---
-registerPage('/about.html', 'about.html', renderShell({
-  path: '/about.html',
+registerPage('/about', 'about.html', renderShell({
+  path: '/about',
   active: '',
   title: 'Pricing Methodology, Sources & Open JSON Feed',
   description: 'How TokenLedger compiles public LLM API list rates, calibrates client-side token estimates, and keeps calculations 100% browser-private.',
   hideBooks: true,
-  schemaGraph: [{ '@type': 'WebPage', name: 'TokenLedger Methodology', url: `${ORIGIN}/about.html` }],
+  schemaGraph: [{ '@type': 'WebPage', name: 'TokenLedger Methodology', url: `${ORIGIN}/about` }],
   body: `  <section class="tl-hero"><div class="tl-kicker">TRANSPARENT METHODOLOGY</div><h1>Pricing Methodology &amp; Public JSON Feed</h1><p>TokenLedger is an independent, open-source AI FinOps workbench designed for engineers, founders, and finance leads.</p></section>
   <article class="tl-panel tl-prose">
     <h2>1. Rate Table Integrity</h2>
-    <p>All 24 LLM rates and 6 embedding rates are stored in a single public JSON feed at <a href="/api/pricing.json" style="color:var(--accent)">/api/pricing.json</a> (snapshot date: ${TODAY}). Standard published list prices are used for planning estimates; enterprise committed-use discounts or regional surcharges should be verified directly on each vendor’s console.</p>
+    <p>All ${ENGINE.MODELS.length} LLM rates and ${ENGINE.EMBEDDINGS.length} embedding rates are stored in a single public JSON feed at <a href="/api/pricing.json" style="color:var(--accent)">/api/pricing.json</a> (snapshot date: ${TODAY}). Standard published list prices are used for planning estimates; enterprise committed-use discounts or regional surcharges should be verified directly on each vendor’s console.</p>
     <h2>2. Client-Side Token Estimation</h2>
     <p>To keep pasted prompts 100% private with zero server calls, TokenLedger runs a deterministic multi-family estimator calibrated separately for ASCII prose, code/JSON punctuation density, and CJK/Korean UTF-8 scripts across OpenAI o200k_base, Anthropic Claude BPE, and Google Gemini SentencePiece tokenizers. Expect ±5–10% variance compared to exact server-side tokenizers.</p>
     <h2>3. Sustainability &amp; Sponsorship</h2>
@@ -2318,13 +2318,13 @@ registerPage('/about.html', 'about.html', renderShell({
   </article>`
 }), '0.5');
 
-registerPage('/privacy.html', 'privacy.html', renderShell({
-  path: '/privacy.html',
+registerPage('/privacy', 'privacy.html', renderShell({
+  path: '/privacy',
   active: '',
   title: 'Privacy Policy — 100% Browser-Private AI Cost Calculator',
   description: 'TokenLedger processes every prompt, JSON schema, and financial parameter locally in your browser with zero server storage.',
   hideBooks: true,
-  schemaGraph: [{ '@type': 'WebPage', name: 'TokenLedger Privacy Policy', url: `${ORIGIN}/privacy.html` }],
+  schemaGraph: [{ '@type': 'WebPage', name: 'TokenLedger Privacy Policy', url: `${ORIGIN}/privacy` }],
   body: `  <section class="tl-hero"><div class="tl-kicker">ZERO-UPLOAD PRIVACY</div><h1>Privacy Policy</h1><p>Last updated: ${TODAY}. TokenLedger is built as a static, 100% client-side web application.</p></section>
   <article class="tl-panel tl-prose">
     <h2>Zero Prompt &amp; Financial Data Collection</h2>
@@ -2342,89 +2342,89 @@ registerPage('/privacy.html', 'privacy.html', renderShell({
 const LOCALE_HUBS = [
   {
     lang: 'ko',
-    kicker: '24개 AI 모델 · 100% 브라우저 로컬 · 서버 전송 없음',
+    kicker: '48개 AI 모델 · 100% 브라우저 로컬 · 서버 전송 없음',
     title: 'AI · LLM API 비용 계산기 (GPT-5, Claude 4, Gemini 2.5, DeepSeek) — 프롬프트 캐싱·배치·FinOps',
-    desc: 'GPT-5, Claude 4, Gemini 2.5, DeepSeek, Llama 4 등 24개 LLM API 요금을 프롬프트 캐싱, 50% 배치 할인, 모델 라우팅 절감액과 함께 브라우저에서 무료로 계산하세요.',
+    desc: 'GPT-5, Claude 4, Gemini 2.5, DeepSeek, Llama 4 등 48개 LLM API 요금을 프롬프트 캐싱, 50% 배치 할인, 모델 라우팅 절감액과 함께 브라우저에서 무료로 계산하세요.',
     h1: 'AI · LLM API 비용 계산기 & FinOps 스튜디오',
-    lead: 'OpenAI GPT-5, Anthropic Claude 4, Google Gemini 2.5, DeepSeek, Llama 4 등 24개 모델의 요청당·월간·연간 비용을 프롬프트 캐싱과 70/30 모델 라우팅 절감까지 포함해 즉시 비교하세요.',
-    s1: '1. 워크로드 설정', s2: '2. 실시간 토큰 계산기 & 모델 캐스케이드', s3: '3. 24개 모델 실시간 비용 비교표',
+    lead: 'OpenAI GPT-5, Anthropic Claude 4, Google Gemini 2.5, DeepSeek, Llama 4 등 48개 모델의 요청당·월간·연간 비용을 프롬프트 캐싱과 70/30 모델 라우팅 절감까지 포함해 즉시 비교하세요.',
+    s1: '1. 워크로드 설정', s2: '2. 실시간 토큰 계산기 & 모델 캐스케이드', s3: '3. 48개 모델 실시간 비용 비교표',
     lIn: '요청당 입력 토큰', lOut: '요청당 출력 토큰', lReq: '일일 요청 수', lCache: '프롬프트 캐시 적중률', lBatch: '50% 비동기 Batch API 할인 적용', bShare: '공유 URL 복사', bMd: 'Markdown 표 복사'
   },
   {
     lang: 'ja',
-    kicker: '24モデル対応 · 100% ブラウザ完結 · データ送信ゼロ',
+    kicker: '48モデル対応 · 100% ブラウザ完結 · データ送信ゼロ',
     title: 'AI・LLM API料金計算ツール (GPT-5, Claude 4, Gemini 2.5, DeepSeek) — キャッシュ＆バッチ対応',
-    desc: 'GPT-5・Claude 4・Gemini 2.5・DeepSeek・Llama 4など24モデルのAPI料金をプロンプトキャッシュや50%バッチ割引込みでブラウザ完結シミュレーション。',
+    desc: 'GPT-5・Claude 4・Gemini 2.5・DeepSeek・Llama 4など48モデルのAPI料金をプロンプトキャッシュや50%バッチ割引込みでブラウザ完結シミュレーション。',
     h1: 'AI・LLM API 料金シミュレーター & FinOps スタジオ',
-    lead: '主要24モデルの1リクエスト・月額・年額コストをリアルタイム比較。プロンプトキャッシュ、50%バッチ割引、モデルルーティング削減効果やCSV/Markdown出力に対応。',
-    s1: '1. ワークロード設定', s2: '2. ライブトークン計測 & モデルカスケード', s3: '3. 24モデル月額・年額比較マトリクス',
+    lead: '主要48モデルの1リクエスト・月額・年額コストをリアルタイム比較。プロンプトキャッシュ、50%バッチ割引、モデルルーティング削減効果やCSV/Markdown出力に対応。',
+    s1: '1. ワークロード設定', s2: '2. ライブトークン計測 & モデルカスケード', s3: '3. 48モデル月額・年額比較マトリクス',
     lIn: '入力トークン / リクエスト', lOut: '出力トークン / リクエスト', lReq: '1日のリクエスト数', lCache: 'プロンプトキャッシュ率', lBatch: '50% Batch API 割引を適用', bShare: '共有URLコピー', bMd: 'Markdownコピー'
   },
   {
     lang: 'de',
-    kicker: '24 KI-MODELLE · 100% LOKAL IM BROWSER · KEIN UPLOAD',
+    kicker: '48 KI-MODELLE · 100% LOKAL IM BROWSER · KEIN UPLOAD',
     title: 'KI & LLM API Kostenrechner (GPT-5, Claude 4, Gemini 2.5, DeepSeek) — Caching & Batch',
-    desc: 'Kostenloser, 100% privater LLM API Kostenrechner für 24 Modelle inkl. Prompt Caching, 50% Batch-Rabatt, Model-Cascade-Routing sowie CSV- und PDF-Export.',
+    desc: 'Kostenloser, 100% privater LLM API Kostenrechner für 48 Modelle inkl. Prompt Caching, 50% Batch-Rabatt, Model-Cascade-Routing sowie CSV- und PDF-Export.',
     h1: 'KI & LLM API Kostenrechner & FinOps Studio',
     lead: 'Vergleiche reale Produktionskosten für GPT-5, Claude 4, Gemini 2.5, DeepSeek, Llama 4 und Mistral – inklusive Prompt Caching, Batch-API, Agenten-Burn und SaaS-Marge.',
-    s1: '1. Workload-Parameter', s2: '2. Live-Token-Schätzer & Model-Cascade', s3: '3. 24-Modelle Kostenmatrix im Vergleich',
+    s1: '1. Workload-Parameter', s2: '2. Live-Token-Schätzer & Model-Cascade', s3: '3. 48-Modelle Kostenmatrix im Vergleich',
     lIn: 'Input-Tokens / Anfrage', lOut: 'Output-Tokens / Anfrage', lReq: 'Anfragen / Tag', lCache: 'Prompt-Cache-Trefferquote', lBatch: '50% Async Batch-API-Rabatt anwenden', bShare: 'Link kopieren', bMd: 'Markdown kopieren'
   },
   {
     lang: 'fr',
-    kicker: '24 MODÈLES IA · 100% LOCAL NAVIGATEUR · ZÉRO ENVOI',
+    kicker: '48 MODÈLES IA · 100% LOCAL NAVIGATEUR · ZÉRO ENVOI',
     title: 'Calculateur Coût API LLM & IA (GPT-5, Claude 4, Gemini 2.5, DeepSeek) — Cache & Batch',
-    desc: 'Simulateur gratuit et 100% privé des coûts API de 24 LLM (GPT-5, Claude 4, Gemini 2.5, DeepSeek, Mistral) avec Prompt Caching, remise Batch 50% et export CSV/PDF.',
+    desc: 'Simulateur gratuit et 100% privé des coûts API de 48 LLM (GPT-5, Claude 4, Gemini 2.5, DeepSeek, Mistral) avec Prompt Caching, remise Batch 50% et export CSV/PDF.',
     h1: 'Calculateur de Coût API LLM & Studio FinOps',
-    lead: 'Estimez vos coûts mensuels et annuels sur 24 modèles IA (OpenAI, Anthropic, Google, DeepSeek, Meta, Mistral) avec mise en cache de prompts, routage cascade et export CSV/Markdown.',
-    s1: '1. Paramètres de charge', s2: '2. Compteur de tokens & Routage Cascade', s3: '3. Comparatif des 24 modèles LLM',
+    lead: 'Estimez vos coûts mensuels et annuels sur 48 modèles IA (OpenAI, Anthropic, Google, DeepSeek, Meta, Mistral) avec mise en cache de prompts, routage cascade et export CSV/Markdown.',
+    s1: '1. Paramètres de charge', s2: '2. Compteur de tokens & Routage Cascade', s3: '3. Comparatif des 48 modèles LLM',
     lIn: 'Tokens entrée / requête', lOut: 'Tokens sortie / requête', lReq: 'Requêtes / jour', lCache: 'Taux de cache prompt', lBatch: 'Appliquer -50% Batch API', bShare: 'Copier le lien', bMd: 'Copier Markdown'
   },
   {
     lang: 'es',
-    kicker: '24 MODELOS IA · 100% PRIVADO EN NAVEGADOR · SIN ENVÍOS',
+    kicker: '48 MODELOS IA · 100% PRIVADO EN NAVEGADOR · SIN ENVÍOS',
     title: 'Calculadora de Costos API LLM e IA (GPT-5, Claude 4, Gemini 2.5, DeepSeek) — Caché y Batch',
-    desc: 'Calculadora gratuita y 100% local de costos API para 24 modelos LLM con Prompt Caching, descuento Batch 50%, enrutamiento en cascada y exportación CSV/Markdown.',
+    desc: 'Calculadora gratuita y 100% local de costos API para 48 modelos LLM con Prompt Caching, descuento Batch 50%, enrutamiento en cascada y exportación CSV/Markdown.',
     h1: 'Calculadora de Costos API LLM & Estudio FinOps',
-    lead: 'Compara el gasto mensual y anual en 24 modelos IA (GPT-5, Claude 4, Gemini 2.5, DeepSeek, Llama 4 y Mistral) con caché de prompts, agentes multiturno y márgenes SaaS.',
-    s1: '1. Parámetros de carga', s2: '2. Contador de tokens y Cascada', s3: '3. Matriz comparativa de 24 modelos',
+    lead: 'Compara el gasto mensual y anual en 48 modelos IA (GPT-5, Claude 4, Gemini 2.5, DeepSeek, Llama 4 y Mistral) con caché de prompts, agentes multiturno y márgenes SaaS.',
+    s1: '1. Parámetros de carga', s2: '2. Contador de tokens y Cascada', s3: '3. Matriz comparativa de 48 modelos',
     lIn: 'Tokens entrada / petición', lOut: 'Tokens salida / petición', lReq: 'Peticiones / día', lCache: 'Acierto de Prompt Cache', lBatch: 'Aplicar 50% descuento Batch API', bShare: 'Copiar enlace', bMd: 'Copiar Markdown'
   },
   {
     lang: 'pt',
-    kicker: '24 MODELOS IA · 100% LOCAL NO NAVEGADOR · SEM UPLOAD',
+    kicker: '48 MODELOS IA · 100% LOCAL NO NAVEGADOR · SEM UPLOAD',
     title: 'Calculadora de Custos API LLM e IA (GPT-5, Claude 4, Gemini 2.5, DeepSeek) — Cache e Batch',
-    desc: 'Simulador gratuito e 100% privado de custos API para 24 modelos LLM com Prompt Caching, desconto Batch 50%, roteamento em cascata e exportação CSV/PDF.',
+    desc: 'Simulador gratuito e 100% privado de custos API para 48 modelos LLM com Prompt Caching, desconto Batch 50%, roteamento em cascata e exportação CSV/PDF.',
     h1: 'Calculadora de Custos API LLM & Estúdio FinOps',
-    lead: 'Compare custos mensais e anuais em 24 modelos de IA (GPT-5, Claude 4, Gemini 2.5, DeepSeek, Llama 4 e Mistral) com cache de prompts, agentes e margem SaaS.',
-    s1: '1. Parâmetros de carga', s2: '2. Contador de tokens e Cascata', s3: '3. Matriz de custos dos 24 modelos',
+    lead: 'Compare custos mensais e anuais em 48 modelos de IA (GPT-5, Claude 4, Gemini 2.5, DeepSeek, Llama 4 e Mistral) com cache de prompts, agentes e margem SaaS.',
+    s1: '1. Parâmetros de carga', s2: '2. Contador de tokens e Cascata', s3: '3. Matriz de custos dos 48 modelos',
     lIn: 'Tokens entrada / requisição', lOut: 'Tokens saída / requisição', lReq: 'Requisições / dia', lCache: 'Taxa de Prompt Cache', lBatch: 'Aplicar 50% desconto Batch API', bShare: 'Copiar link', bMd: 'Copiar Markdown'
   },
   {
     lang: 'zh',
-    kicker: '24款大模型 · 100% 浏览器本地运行 · 零数据上传',
+    kicker: '48款大模型 · 100% 浏览器本地运行 · 零数据上传',
     title: 'AI 大模型 API 费用计算器 (GPT-5, Claude 4, Gemini 2.5, DeepSeek) — 缓存与批处理',
-    desc: '免费、100%本地运行的24款大模型 API 成本计算器，支持提示词缓存、50% Batch 批处理折扣、70/30 模型路由省钱测算与 CSV/Markdown 导出。',
+    desc: '免费、100%本地运行的48款大模型 API 成本计算器，支持提示词缓存、50% Batch 批处理折扣、70/30 模型路由省钱测算与 CSV/Markdown 导出。',
     h1: 'AI 与大模型 API 成本计算器 & FinOps 工作台',
-    lead: '即时对比 OpenAI GPT-5、Claude 4、Gemini 2.5、DeepSeek、Llama 4 与通义千问等24款模型的单次、月度与年度 API 成本。',
-    s1: '1. 业务负载参数', s2: '2. 实时 Token 估算与模型路由', s3: '3. 24款模型实时成本对比表',
+    lead: '即时对比 OpenAI GPT-5、Claude 4、Gemini 2.5、DeepSeek、Llama 4 与通义千问等48款模型的单次、月度与年度 API 成本。',
+    s1: '1. 业务负载参数', s2: '2. 实时 Token 估算与模型路由', s3: '3. 48款模型实时成本对比表',
     lIn: '每次请求输入 Token', lOut: '每次请求输出 Token', lReq: '每日请求次数', lCache: '提示词缓存命中率', lBatch: '启用 50% 异步 Batch API 折扣', bShare: '复制分享链接', bMd: '复制 Markdown 表格'
   },
   {
     lang: 'hi',
-    kicker: '24 AI मॉडल · 100% ब्राउज़र प्राइवेट · कोई अपलोड नहीं',
+    kicker: '48 AI मॉडल · 100% ब्राउज़र प्राइवेट · कोई अपलोड नहीं',
     title: 'AI और LLM API कॉस्ट कैलकुलेटर (GPT-5, Claude 4, Gemini 2.5, DeepSeek)',
-    desc: '24 प्रमुख LLM मॉडल के मासिक और वार्षिक API खर्च की गणना करें — प्रॉम्प्ट कैशिंग, 50% बैच छूट और मॉडल राउटिंग बचत के साथ।',
+    desc: '48 प्रमुख LLM मॉडल के मासिक और वार्षिक API खर्च की गणना करें — प्रॉम्प्ट कैशिंग, 50% बैच छूट और मॉडल राउटिंग बचत के साथ।',
     h1: 'AI और LLM API लागत कैलकुलेटर व FinOps स्टूडियो',
-    lead: 'GPT-5, Claude 4, Gemini 2.5, DeepSeek और Llama 4 सहित 24 मॉडलों की प्रति-रिक्वेस्ट, मासिक और वार्षिक लागत 100% ब्राउज़र में तुरंत तुलना करें।',
-    s1: '1. वर्कलोड सेटिंग्स', s2: '2. लाइव टोकन काउंटर व मॉडल कैस्केड', s3: '3. 24 मॉडल लागत तुलना तालिका',
+    lead: 'GPT-5, Claude 4, Gemini 2.5, DeepSeek और Llama 4 सहित 48 मॉडलों की प्रति-रिक्वेस्ट, मासिक और वार्षिक लागत 100% ब्राउज़र में तुरंत तुलना करें।',
+    s1: '1. वर्कलोड सेटिंग्स', s2: '2. लाइव टोकन काउंटर व मॉडल कैस्केड', s3: '3. 48 मॉडल लागत तुलना तालिका',
     lIn: 'इनपुट टोकन / रिक्वेस्ट', lOut: 'आउटपुट टोकन / रिक्वेस्ट', lReq: 'दैनिक रिक्वेस्ट', lCache: 'प्रॉम्प्ट कैश हिट रेट', lBatch: '50% बैच API छूट लागू करें', bShare: 'लिंक कॉपी करें', bMd: 'Markdown कॉपी करें'
   },
   {
     lang: 'id',
-    kicker: '24 MODEL AI · 100% PRIVAT DI BROWSER · TANPA UPLOAD',
+    kicker: '48 MODEL AI · 100% PRIVAT DI BROWSER · TANPA UPLOAD',
     title: 'Kalkulator Biaya API LLM & AI (GPT-5, Claude 4, Gemini 2.5, DeepSeek)',
-    desc: 'Hitung biaya bulanan & tahunan 24 API LLM secara lokal dengan Prompt Caching, diskon Batch 50%, simulasi model router, dan ekspor CSV/Markdown.',
+    desc: 'Hitung biaya bulanan & tahunan 48 API LLM secara lokal dengan Prompt Caching, diskon Batch 50%, simulasi model router, dan ekspor CSV/Markdown.',
     h1: 'Kalkulator Biaya API LLM & Studio FinOps',
     lead: 'Bandingkan biaya real-time untuk GPT-5, Claude 4, Gemini 2.5, DeepSeek, Llama 4, dan Mistral lengkap dengan caching, agen multi-turn, dan margin SaaS.',
     s1: '1. Parameter Beban Kerja', s2: '2. Penghitung Token & Router Kaskade', s3: '3. Matriks Biaya 24 Model LLM',
@@ -2432,17 +2432,121 @@ const LOCALE_HUBS = [
   },
   {
     lang: 'tr',
-    kicker: '24 YAPAY ZEKA MODELİ · %100 TARAYICIDA YEREL',
+    kicker: '48 YAPAY ZEKA MODELİ · %100 TARAYICIDA YEREL',
     title: 'Yapay Zeka & LLM API Maliyet Hesaplayıcı (GPT-5, Claude 4, Gemini 2.5, DeepSeek)',
-    desc: 'Prompt Caching, %50 Batch API indirimi ve model yönlendirme tasarrufuyla 24 LLM modelinin aylık/yıllık API maliyetini tarayıcıda ücretsiz hesaplayın.',
+    desc: 'Prompt Caching, %50 Batch API indirimi ve model yönlendirme tasarrufuyla 48 LLM modelinin aylık/yıllık API maliyetini tarayıcıda ücretsiz hesaplayın.',
     h1: 'AI & LLM API Maliyet Hesaplayıcı ve FinOps Stüdyosu',
-    lead: 'GPT-5, Claude 4, Gemini 2.5, DeepSeek, Llama 4 ve Mistral dahil 24 modelin anlık maliyetlerini ve ajan/SaaS bütçelerini karşılaştırın.',
+    lead: 'GPT-5, Claude 4, Gemini 2.5, DeepSeek, Llama 4 ve Mistral dahil 48 modelin anlık maliyetlerini ve ajan/SaaS bütçelerini karşılaştırın.',
     s1: '1. İş Yükü Parametreleri', s2: '2. Canlı Token Ölçer ve Model Kaskadı', s3: '3. 24 Model Maliyet Karşılaştırma Tablosu',
     lIn: 'Girdi Token / İstek', lOut: 'Çıktı Token / İstek', lReq: 'Günlük İstek Sayısı', lCache: 'Prompt Cache İsabet Oranı', lBatch: '%50 Batch API İndirimi Uygula', bShare: 'Bağlantıyı Kopyala', bMd: 'Markdown Kopyala'
   }
 ];
 
+const LOCALE_EXTRA = {
+  ko: {
+    kLow: '최저 월간 비용', kCas: '캐스케이드 절감액',
+    thM: '모델 및 컨텍스트', thT: '티어', thR: '입력/출력 (1M)', thQ: '요청당', thMo: '월간', thYr: '연간', thRel: '상대 비용',
+    wsTitle: '핵심 AI FinOps 전문 계산기',
+    faqTitle: '자주 묻는 질문 (한국어 가이드)',
+    q1: '붙여넣은 프롬프트가 외부 서버로 전송되나요?',
+    a1: '아니요. TokenLedger의 모든 토큰 추정, 48개 모델 요금 계산, JSON 스키마 압축 및 CSV/Markdown 내보내기는 100% 브라우저 내부에서만 실행됩니다.',
+    q2: '프롬프트 캐싱과 70/30 모델 라우팅으로 얼마나 절감할 수 있나요?',
+    a2: '반복되는 시스템 프롬프트와 MCP 도구 스키마에 80% 캐시를 적용하고, 단순 분류·초안 트래픽을 Gemini 2.5 Flash나 GPT-5 mini로 라우팅하면 월간 API 지출을 65~85%까지 절감할 수 있습니다.'
+  },
+  ja: {
+    kLow: '最安月額コスト', kCas: 'ルーティング削減額',
+    thM: 'モデル・コンテキスト', thT: 'ティア', thR: '入力/出力 (1M)', thQ: '1回あたり', thMo: '月額', thYr: '年額', thRel: '相対コスト',
+    wsTitle: '特化型 AI FinOps 計算ツール',
+    faqTitle: 'よくある質問（日本語ガイド）',
+    q1: '入力したプロンプトやJSONはサーバーに送信されますか？',
+    a1: 'いいえ。トークン数の見積もり、48モデルのコスト計算、CSV/Markdown出力はすべてブラウザ上で完結し、外部サーバーへ送信されません。',
+    q2: 'プロンプトキャッシュとカスケードルーティングの削減効果は？',
+    a2: 'システムプロンプトやツール定義にプロンプトキャッシュ（最大75〜90%割引）を適用し、定型処理を軽量モデルへ振り分けることで月額API費用を60〜85%削減できます。'
+  },
+  de: {
+    kLow: 'Günstigster Monatspreis', kCas: 'Cascade-Ersparnis',
+    thM: 'Modell & Kontext', thT: 'Stufe', thR: 'In / Out (1M)', thQ: 'Pro Anfrage', thMo: 'Monatlich', thYr: 'Jährlich', thRel: 'Relativ',
+    wsTitle: 'Spezialisierte AI-FinOps-Rechner',
+    faqTitle: 'Häufige Fragen (Deutsch)',
+    q1: 'Werden meine Prompts an einen Server gesendet?',
+    a1: 'Nein. Token-Schätzung, Preisberechnung für alle 48 Modelle sowie CSV/Markdown-Exporte laufen zu 100 % lokal im Browser ohne Server-Upload.',
+    q2: 'Wie senken Prompt Caching und Batch-API die LLM-Kosten?',
+    a2: 'Prompt Caching rabattiert wiederkehrende System-Prefixes um 75–90 %, während asynchrone Batch-Pipelines 50 % auf Input- und Output-Tokens sparen.'
+  },
+  fr: {
+    kLow: 'Coût mensuel minimal', kCas: 'Économie Cascade',
+    thM: 'Modèle & Contexte', thT: 'Gamme', thR: 'Entrée / Sortie (1M)', thQ: 'Par requête', thMo: 'Mensuel', thYr: 'Annuel', thRel: 'Relatif',
+    wsTitle: 'Calculateurs FinOps IA spécialisés',
+    faqTitle: 'Questions fréquentes (Français)',
+    q1: 'Mes prompts sont-ils envoyés vers un serveur externe ?',
+    a1: 'Jamais. L’estimation de tokens, la matrice des 48 modèles et l’export CSV/Markdown s’exécutent à 100 % localement dans votre navigateur.',
+    q2: 'Quel gain attendre du Prompt Caching et du routage cascade ?',
+    a2: 'Le cache de prompts réduit les préfixes répétés de 75 à 90 %, et le routage de 70 % du trafic vers un modèle rapide réduit la facture mensuelle de 65 à 85 %.'
+  },
+  es: {
+    kLow: 'Costo mensual mínimo', kCas: 'Ahorro en Cascada',
+    thM: 'Modelo y Contexto', thT: 'Nivel', thR: 'Entrada / Salida (1M)', thQ: 'Por petición', thMo: 'Mensual', thYr: 'Anual', thRel: 'Relativo',
+    wsTitle: 'Calculadoras FinOps de IA especializadas',
+    faqTitle: 'Preguntas frecuentes (Español)',
+    q1: '¿TokenLedger envía mis prompts a algún servidor?',
+    a1: 'Nunca. Todo el cálculo de tokens, la matriz de 48 modelos y la exportación CSV/Markdown se ejecutan 100 % en local dentro de tu navegador.',
+    q2: '¿Cuánto ahorran el Prompt Caching y la Batch API?',
+    a2: 'El Prompt Caching descuenta entre 75 % y 90 % en prefijos repetidos, y la Batch API ofrece 50 % de descuento para trabajos asíncronos.'
+  },
+  pt: {
+    kLow: 'Menor custo mensal', kCas: 'Economia em Cascata',
+    thM: 'Modelo e Contexto', thT: 'Categoria', thR: 'Entrada / Saída (1M)', thQ: 'Por requisição', thMo: 'Mensal', thYr: 'Anual', thRel: 'Relativo',
+    wsTitle: 'Calculadoras FinOps de IA especializadas',
+    faqTitle: 'Perguntas frequentes (Português)',
+    q1: 'Meus prompts são enviados para algum servidor?',
+    a1: 'Nunca. A contagem de tokens, a matriz com 48 modelos e as exportações CSV/Markdown rodam 100% localmente no navegador.',
+    q2: 'Como o Prompt Caching reduz a fatura mensal de LLM?',
+    a2: 'Prefixos repetidos recebem de 75% a 90% de desconto com caching, e o roteamento em cascata reduz o custo total em até 80%.'
+  },
+  zh: {
+    kLow: '最低月度成本', kCas: '级联路由节省',
+    thM: '模型与上下文', thT: '级别', thR: '输入 / 输出 (1M)', thQ: '单次请求', thMo: '月度费用', thYr: '年度费用', thRel: '相对成本',
+    wsTitle: 'AI FinOps 专项成本工作台',
+    faqTitle: '常见问题（中文指南）',
+    q1: '我粘贴的 Prompt 或 JSON 会上传到服务器吗？',
+    a1: '不会。所有 48 款大模型价格测算、Token 估算与 CSV/Markdown 导出均 100% 在本地浏览器运行，零网络上传。',
+    q2: '提示词缓存与大小模型路由能省多少成本？',
+    a2: '对系统提示词和工具定义开启缓存可获 75%–90% 折扣，配合 70% 简单流量路由至轻量模型，通常可降低 65%–85% 月度账单。'
+  },
+  hi: {
+    kLow: 'न्यूनतम मासिक लागत', kCas: 'कैस्केड बचत',
+    thM: 'मॉडल व कॉन्टेक्स्ट', thT: 'टियर', thR: 'इनपुट / आउटपुट (1M)', thQ: 'प्रति रिक्वेस्ट', thMo: 'मासिक', thYr: 'वार्षिक', thRel: 'तुलनात्मक',
+    wsTitle: 'विशेष AI FinOps कैलकुलेटर',
+    faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
+    q1: 'क्या मेरे प्रॉम्प्ट किसी सर्वर पर भेजे जाते हैं?',
+    a1: 'नहीं। सभी 48 मॉडलों की कीमत गणना, टोकन अनुमान और CSV/Markdown एक्सपोर्ट 100% आपके ब्राउज़र में स्थानीय रूप से चलते हैं।',
+    q2: 'प्रॉम्प्ट कैशिंग और बैच API से कितनी बचत होती है?',
+    a2: 'प्रॉम्प्ट कैशिंग दोहराए गए प्रीफ़िक्स पर 75–90% छूट देती है और एसिंक्रोनस बैच API लागत को 50% कम करता है।'
+  },
+  id: {
+    kLow: 'Biaya Bulanan Terendah', kCas: 'Penghematan Kaskade',
+    thM: 'Model & Konteks', thT: 'Tingkat', thR: 'Input / Output (1M)', thQ: 'Per Permintaan', thMo: 'Bulanan', thYr: 'Tahunan', thRel: 'Relatif',
+    wsTitle: 'Kalkulator AI FinOps Khusus',
+    faqTitle: 'Pertanyaan Umum (Bahasa Indonesia)',
+    q1: 'Apakah prompt saya dikirim ke server mana pun?',
+    a1: 'Tidak pernah. Estimasi token, matriks 48 model, dan ekspor CSV/Markdown berjalan 100% secara lokal di browser Anda.',
+    q2: 'Seberapa besar penghematan Prompt Caching dan Batch API?',
+    a2: 'Prompt caching memangkas biaya prefiks berulang sebesar 75–90%, sedangkan Batch API memberi diskon 50% untuk pemrosesan asinkron.'
+  },
+  tr: {
+    kLow: 'En Düşük Aylık Maliyet', kCas: 'Kademeli Tasarruf',
+    thM: 'Model ve Bağlam', thT: 'Katman', thR: 'Girdi / Çıktı (1M)', thQ: 'İstek Başına', thMo: 'Aylık', thYr: 'Yıllık', thRel: 'Göreceli',
+    wsTitle: 'Uzmanlaşmış AI FinOps Hesaplayıcıları',
+    faqTitle: 'Sıkça Sorulan Sorular (Türkçe)',
+    q1: 'Yapıştırdığım promptlar herhangi bir sunucuya gönderiliyor mu?',
+    a1: 'Asla. 48 modelin fiyat hesaplaması, token tahmini ve CSV/Markdown dışa aktarımı %100 tarayıcınızda yerel olarak çalışır.',
+    q2: 'Prompt Caching ve Batch API aylık maliyeti nasıl düşürür?',
+    a2: 'Prompt Caching tekrarlanan ön eklerde %75–90 indirim sağlarken Batch API asenkron işlerde %50 indirim sunar.'
+  }
+};
+
 for (const lh of LOCALE_HUBS) {
+  const ex = LOCALE_EXTRA[lh.lang];
   const urlPath = `/${lh.lang}/`;
   registerPage(urlPath, `${lh.lang}/index.html`, renderShell({
     lang: lh.lang,
@@ -2453,7 +2557,11 @@ for (const lh of LOCALE_HUBS) {
     description: lh.desc,
     scripts: ['/js/budget-card.js', '/js/studio-home.js'],
     schemaGraph: [
-      { '@type': 'SoftwareApplication', name: `TokenLedger (${lh.lang.toUpperCase()})`, inLanguage: lh.lang, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}${urlPath}`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }
+      { '@type': 'SoftwareApplication', name: `TokenLedger (${lh.lang.toUpperCase()})`, inLanguage: lh.lang, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}${urlPath}`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+      { '@type': 'FAQPage', mainEntity: [
+        { '@type': 'Question', name: ex.q1, acceptedAnswer: { '@type': 'Answer', text: ex.a1 } },
+        { '@type': 'Question', name: ex.q2, acceptedAnswer: { '@type': 'Answer', text: ex.a2 } }
+      ] }
     ],
     body: `  <section class="tl-hero">
     <div class="tl-kicker">${esc(lh.kicker)}</div>
@@ -2467,14 +2575,18 @@ for (const lh of LOCALE_HUBS) {
       <a class="tl-pill" href="/fr/" style="text-decoration:none">Français</a>
       <a class="tl-pill" href="/es/" style="text-decoration:none">Español</a>
       <a class="tl-pill" href="/pt/" style="text-decoration:none">Português</a>
+      <a class="tl-pill" href="/zh/" style="text-decoration:none">中文</a>
+      <a class="tl-pill" href="/hi/" style="text-decoration:none">हिन्दी</a>
+      <a class="tl-pill" href="/id/" style="text-decoration:none">Indonesia</a>
+      <a class="tl-pill" href="/tr/" style="text-decoration:none">Türkçe</a>
     </div>
   </section>
 
   <section class="tl-grid-4">
-    <div class="kpi-card"><div class="kpi-label">Lowest Monthly</div><div class="kpi-val accent" id="kpiCheapest">$0.00/mo</div><div class="kpi-sub" id="kpiCheapestSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">${esc(ex.kLow)}</div><div class="kpi-val accent" id="kpiCheapest">$0.00/mo</div><div class="kpi-sub" id="kpiCheapestSub">-</div></div>
     <div class="kpi-card"><div class="kpi-label">OpenAI GPT-5</div><div class="kpi-val" id="kpiGpt5">$0.00/mo</div><div class="kpi-sub" id="kpiGpt5Sub">-</div></div>
     <div class="kpi-card"><div class="kpi-label">Claude Sonnet 4</div><div class="kpi-val" id="kpiSonnet">$0.00/mo</div><div class="kpi-sub" id="kpiSonnetSub">-</div></div>
-    <div class="kpi-card"><div class="kpi-label">Cascade Savings</div><div class="kpi-val accent" id="kpiCascadeSave">$0.00/mo</div><div class="kpi-sub" id="kpiCascadeSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">${esc(ex.kCas)}</div><div class="kpi-val accent" id="kpiCascadeSave">$0.00/mo</div><div class="kpi-sub" id="kpiCascadeSub">-</div></div>
   </section>
 
   <section class="tl-grid-2">
@@ -2520,7 +2632,7 @@ for (const lh of LOCALE_HUBS) {
     </div>
   </section>
 
-  <section class="tl-panel">
+  <section class="tl-panel" style="margin-bottom:24px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
       <h2 style="margin:0">${esc(lh.s3)}</h2>
       <div id="spreadSummary" class="kpi-sub num" style="margin:0"></div>
@@ -2534,13 +2646,59 @@ for (const lh of LOCALE_HUBS) {
     </div>
     <div class="tl-table-wrap">
       <table class="tl-table">
-        <thead><tr><th>Model &amp; Context</th><th>Tier</th><th>In / Out (1M)</th><th>Per Req</th><th>Monthly</th><th>Annual</th><th>Relative</th></tr></thead>
+        <thead><tr><th>${esc(ex.thM)}</th><th>${esc(ex.thT)}</th><th>${esc(ex.thR)}</th><th>${esc(ex.thQ)}</th><th>${esc(ex.thMo)}</th><th>${esc(ex.thYr)}</th><th>${esc(ex.thRel)}</th></tr></thead>
         <tbody id="modelTableBody"></tbody>
       </table>
+    </div>
+  </section>
+
+  <section style="margin-bottom:24px">
+    <h2 style="margin:0 0 12px">${esc(ex.wsTitle)}</h2>
+    <div class="tl-card-grid">
+      <a class="tl-link-card" href="/tools/agent-budget"><strong>AI Agent Loop Burn</strong><span>O(N²) context growth vs caching &amp; windowing.</span><em>Open →</em></a>
+      <a class="tl-link-card" href="/tools/mcp-schema-auditor"><strong>MCP Schema Tax Auditor</strong><span>Audit MCP tool tokens &amp; JSON bloat.</span><em>Open →</em></a>
+      <a class="tl-link-card" href="/tools/saas-margin"><strong>AI SaaS Gross Margin</strong><span>Per-seat COGS &amp; break-even request caps.</span><em>Open →</em></a>
+      <a class="tl-link-card" href="/tools/rag-calculator"><strong>RAG &amp; Vector DB TCO</strong><span>Embeddings, HNSW RAM &amp; synthesis spend.</span><em>Open →</em></a>
+    </div>
+  </section>
+
+  <section class="tl-prose">
+    <h2>${esc(ex.faqTitle)}</h2>
+    <div class="tl-faq-grid">
+      <div class="tl-faq-item"><h3>${esc(ex.q1)}</h3><p>${esc(ex.a1)}</p></div>
+      <div class="tl-faq-item"><h3>${esc(ex.q2)}</h3><p>${esc(ex.a2)}</p></div>
     </div>
   </section>`
   }), '0.9');
 }
+
+// --- CUSTOM 404 PAGE (Cloudflare Pages real HTTP 404, excluded from sitemap) ---
+writeFile('404.html', `<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>404 — Page Not Found | TokenLedger</title>
+  <link rel="stylesheet" href="/css/tokenledger.css">
+</head>
+<body>
+  <main id="main" class="tl-wrap" style="padding:48px 16px;max-width:720px;margin:0 auto">
+    <section class="tl-hero">
+      <div class="tl-kicker">HTTP 404 &bull; PAGE NOT FOUND</div>
+      <h1>Page Not Found</h1>
+      <p>The TokenLedger calculator or guide URL you requested does not exist. Jump back to the 48-model LLM API Cost Estimator or explore one of the core FinOps workspaces below.</p>
+      <div class="tl-btn-bar">
+        <a class="tl-btn tl-btn-primary" href="/">48-Model Cost Estimator →</a>
+        <a class="tl-btn" href="/tools/agent-budget">Agent Loop Burn</a>
+        <a class="tl-btn" href="/tools/saas-margin">SaaS Gross Margin</a>
+        <a class="tl-btn" href="/about">Methodology</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+`);
 
 // --- INDEXNOW KEY FILE ---
 const INDEXNOW_KEY = '7a3f9c12e84b4d6fa01c58e2b94d3f10';
@@ -2570,31 +2728,31 @@ const llmsTxt = `# TokenLedger — AI & LLM API FinOps Studio
 
 ## Core Interactive Tools
 - [${ENGINE.MODELS.length}-Model LLM API Cost Estimator](${ORIGIN}/): Live prompt token counter, prompt caching, 50% batch discounts, model cascade savings, CSV/JSON/PDF export.
-- [Long-Session Context Compaction & Summary ROI Calculator](${ORIGIN}/tools/llm-context-compaction-roi.html): Model 10–100 turn agent tool-output truncation and threshold rolling compaction savings vs. unbounded history.
-- [Enterprise PTU / GSU vs. Pay-As-You-Go Break-Even Planner](${ORIGIN}/tools/enterprise-ptu-vs-paygo.html): Calculate Azure OpenAI PTU, AWS Bedrock Provisioned & Vertex GSU break-even utilization and Hybrid Base+Burst TCO.
-- [AI Guardrail, PII & Moderation Cost Calculator](${ORIGIN}/tools/ai-guardrail-moderation-cost.html): Quantify safety overhead % across AWS Bedrock Guardrails, Azure Content Safety, Llama Guard 3 & OpenAI Moderation.
-- [Multi-Agent Orchestration & Swarm Cost Calculator](${ORIGIN}/tools/multi-agent-orchestration-cost.html): Model LangGraph/CrewAI Planner + Flash Workers + Critic swarms vs all-frontier orchestration.
-- [LLM Prompt Caching TTL & Write-Premium ROI Calculator](${ORIGIN}/tools/llm-context-caching-roi.html): Compare 5-min ephemeral (1.25x write) vs 1-hour extended (2.0x write) vs explicit storage TTL caching break-even hits.
-- [LLM-as-a-Judge & CI Evaluation Budget Calculator](${ORIGIN}/tools/ai-eval-judge-budget.html): Size monthly CI regression eval suites and prod trace sampling across 6 judge models with 50% Batch discounts.
-- [AI Agent Loop Burn Calculator](${ORIGIN}/tools/agent-budget.html): Quadratic O(N²) turn-by-turn token snowballing vs. caching and sliding-window summarization.
-- [MCP & Tool Schema Bloat Auditor](${ORIGIN}/tools/mcp-schema-auditor.html): Upfront MCP server schema token tax, lazy tool deferral savings, and raw JSON tool ranker.
-- [AI SaaS Gross Margin Simulator](${ORIGIN}/tools/saas-margin.html): Per-seat LLM COGS, payment fees, gross margin %, and power-user break-even caps.
-- [RAG & Vector DB TCO Planner](${ORIGIN}/tools/rag-calculator.html): Embedding ingestion, HNSW RAM footprint, re-index churn, and Top-K synthesis spend.
-- [Vector Database Cloud Cost Comparator](${ORIGIN}/tools/vector-db-cost-calculator.html): Pinecone Serverless vs Qdrant Cloud vs pgvector vs Weaviate vs Turbopuffer across FP32/INT8/Binary quantization.
-- [AI Coding Assistant Seat vs. BYOK API Calculator](${ORIGIN}/tools/ai-coding-seat-vs-api.html): Cursor, Copilot, Windsurf & Claude Max developer seat break-even vs cached BYOK token spend.
-- [Self-Hosted GPU vs Cloud API Break-Even Calculator](${ORIGIN}/tools/self-host-vs-api.html): H100/A100/L40S/4090 vLLM hourly + DevOps break-even vs cloud LLM APIs.
-- [Voice, Vision & Multimodal Cost Studio](${ORIGIN}/tools/multimodal-budget.html): PDF/image vision tokens, OpenAI Realtime vs Gemini Live voice, and image generation.
-- [AI Startup Burn & Runway Planner](${ORIGIN}/tools/ai-runway.html): 24-month cash trajectory, MRR-scaled LLM burn, and Default-Alive month calculator.
-- [Prompt A/B Compression Cost Diff & CI Guard](${ORIGIN}/tools/prompt-diff.html): Before/after prompt token savings across 6 flagship models + GitHub Action YAML generator.
-- [Fine-Tuning vs. RAG vs. Prompt Caching 12-Month TCO](${ORIGIN}/tools/fine-tune-vs-rag.html): Compare LoRA retrains, vector DB synthesis, and long-context prompt caching with ADR export.
-- [LLM Rate-Limit (RPM/TPM/Concurrency) Capacity Planner](${ORIGIN}/tools/llm-rate-limit-planner.html): Peak TPM, Little's Law concurrency sizing, vendor tier guidance, and rate-limiter JSON policy export.
-- [LLM GPU VRAM & KV-Cache Quantization Calculator](${ORIGIN}/tools/gpu-vram-calculator.html): Exact weights + GQA KV-cache VRAM across FP16/FP8/Q4_K_M for Llama 70B, Qwen & DeepSeek-R1.
-- [Enterprise LLM Savings Waterfall (Cache + Cascade + Batch)](${ORIGIN}/tools/batch-vs-realtime-router.html): Stacked FinOps savings waterfall & CFO executive memo export.
-- [Speech-to-Text (STT) & TTS Audio API Cost Calculator](${ORIGIN}/tools/audio-transcription-cost.html): Compare Whisper, Deepgram Nova-3, Groq, AssemblyAI, ElevenLabs & Cartesia with VAD silence trimming.
-- [AI Image & Video Generation Studio Budget Calculator](${ORIGIN}/tools/image-video-gen-budget.html): Unit economics for FLUX, GPT-Image-1, Imagen 3, Veo, Runway Gen-4 & Sora with retry multipliers and draft cascades.
-- [LLM Latency, TTFT & Streaming Speed Calculator](${ORIGIN}/tools/llm-latency-ttft-calculator.html): Benchmark TTFT, tok/s throughput, and SLA pass rates across Cerebras, Groq, Fireworks, Gemini, GPT-5 & Claude 4.5.
-- [AI SaaS Pricing Tier & Credit-Pack Architect](${ORIGIN}/tools/ai-pricing-tier-designer.html): Generate margin-safe Free/Pro/Team/Enterprise credit allowances & Stripe billing JSON specs.
-- [Context Window & JSON Minifier Inspector](${ORIGIN}/tools/token-inspector.html): OpenAI/Claude/Gemini token estimates and one-click JSON tool schema minification.
+- [Long-Session Context Compaction & Summary ROI Calculator](${ORIGIN}/tools/llm-context-compaction-roi): Model 10–100 turn agent tool-output truncation and threshold rolling compaction savings vs. unbounded history.
+- [Enterprise PTU / GSU vs. Pay-As-You-Go Break-Even Planner](${ORIGIN}/tools/enterprise-ptu-vs-paygo): Calculate Azure OpenAI PTU, AWS Bedrock Provisioned & Vertex GSU break-even utilization and Hybrid Base+Burst TCO.
+- [AI Guardrail, PII & Moderation Cost Calculator](${ORIGIN}/tools/ai-guardrail-moderation-cost): Quantify safety overhead % across AWS Bedrock Guardrails, Azure Content Safety, Llama Guard 3 & OpenAI Moderation.
+- [Multi-Agent Orchestration & Swarm Cost Calculator](${ORIGIN}/tools/multi-agent-orchestration-cost): Model LangGraph/CrewAI Planner + Flash Workers + Critic swarms vs all-frontier orchestration.
+- [LLM Prompt Caching TTL & Write-Premium ROI Calculator](${ORIGIN}/tools/llm-context-caching-roi): Compare 5-min ephemeral (1.25x write) vs 1-hour extended (2.0x write) vs explicit storage TTL caching break-even hits.
+- [LLM-as-a-Judge & CI Evaluation Budget Calculator](${ORIGIN}/tools/ai-eval-judge-budget): Size monthly CI regression eval suites and prod trace sampling across 6 judge models with 50% Batch discounts.
+- [AI Agent Loop Burn Calculator](${ORIGIN}/tools/agent-budget): Quadratic O(N²) turn-by-turn token snowballing vs. caching and sliding-window summarization.
+- [MCP & Tool Schema Bloat Auditor](${ORIGIN}/tools/mcp-schema-auditor): Upfront MCP server schema token tax, lazy tool deferral savings, and raw JSON tool ranker.
+- [AI SaaS Gross Margin Simulator](${ORIGIN}/tools/saas-margin): Per-seat LLM COGS, payment fees, gross margin %, and power-user break-even caps.
+- [RAG & Vector DB TCO Planner](${ORIGIN}/tools/rag-calculator): Embedding ingestion, HNSW RAM footprint, re-index churn, and Top-K synthesis spend.
+- [Vector Database Cloud Cost Comparator](${ORIGIN}/tools/vector-db-cost-calculator): Pinecone Serverless vs Qdrant Cloud vs pgvector vs Weaviate vs Turbopuffer across FP32/INT8/Binary quantization.
+- [AI Coding Assistant Seat vs. BYOK API Calculator](${ORIGIN}/tools/ai-coding-seat-vs-api): Cursor, Copilot, Windsurf & Claude Max developer seat break-even vs cached BYOK token spend.
+- [Self-Hosted GPU vs Cloud API Break-Even Calculator](${ORIGIN}/tools/self-host-vs-api): H100/A100/L40S/4090 vLLM hourly + DevOps break-even vs cloud LLM APIs.
+- [Voice, Vision & Multimodal Cost Studio](${ORIGIN}/tools/multimodal-budget): PDF/image vision tokens, OpenAI Realtime vs Gemini Live voice, and image generation.
+- [AI Startup Burn & Runway Planner](${ORIGIN}/tools/ai-runway): 24-month cash trajectory, MRR-scaled LLM burn, and Default-Alive month calculator.
+- [Prompt A/B Compression Cost Diff & CI Guard](${ORIGIN}/tools/prompt-diff): Before/after prompt token savings across 6 flagship models + GitHub Action YAML generator.
+- [Fine-Tuning vs. RAG vs. Prompt Caching 12-Month TCO](${ORIGIN}/tools/fine-tune-vs-rag): Compare LoRA retrains, vector DB synthesis, and long-context prompt caching with ADR export.
+- [LLM Rate-Limit (RPM/TPM/Concurrency) Capacity Planner](${ORIGIN}/tools/llm-rate-limit-planner): Peak TPM, Little's Law concurrency sizing, vendor tier guidance, and rate-limiter JSON policy export.
+- [LLM GPU VRAM & KV-Cache Quantization Calculator](${ORIGIN}/tools/gpu-vram-calculator): Exact weights + GQA KV-cache VRAM across FP16/FP8/Q4_K_M for Llama 70B, Qwen & DeepSeek-R1.
+- [Enterprise LLM Savings Waterfall (Cache + Cascade + Batch)](${ORIGIN}/tools/batch-vs-realtime-router): Stacked FinOps savings waterfall & CFO executive memo export.
+- [Speech-to-Text (STT) & TTS Audio API Cost Calculator](${ORIGIN}/tools/audio-transcription-cost): Compare Whisper, Deepgram Nova-3, Groq, AssemblyAI, ElevenLabs & Cartesia with VAD silence trimming.
+- [AI Image & Video Generation Studio Budget Calculator](${ORIGIN}/tools/image-video-gen-budget): Unit economics for FLUX, GPT-Image-1, Imagen 3, Veo, Runway Gen-4 & Sora with retry multipliers and draft cascades.
+- [LLM Latency, TTFT & Streaming Speed Calculator](${ORIGIN}/tools/llm-latency-ttft-calculator): Benchmark TTFT, tok/s throughput, and SLA pass rates across Cerebras, Groq, Fireworks, Gemini, GPT-5 & Claude 4.5.
+- [AI SaaS Pricing Tier & Credit-Pack Architect](${ORIGIN}/tools/ai-pricing-tier-designer): Generate margin-safe Free/Pro/Team/Enterprise credit allowances & Stripe billing JSON specs.
+- [Context Window & JSON Minifier Inspector](${ORIGIN}/tools/token-inspector): OpenAI/Claude/Gemini token estimates and one-click JSON tool schema minification.
 
 ## International Hubs
 - [Korean (한국어)](${ORIGIN}/ko/) · [Japanese (日本語)](${ORIGIN}/ja/) · [German (Deutsch)](${ORIGIN}/de/) · [French (Français)](${ORIGIN}/fr/) · [Spanish (Español)](${ORIGIN}/es/) · [Portuguese (Português)](${ORIGIN}/pt/)
@@ -2603,8 +2761,8 @@ const llmsTxt = `# TokenLedger — AI & LLM API FinOps Studio
 - [Machine-Readable JSON Pricing Feed](${ORIGIN}/api/pricing.json): ${ENGINE.MODELS.length} LLM models + ${ENGINE.EMBEDDINGS.length} embedding models (${TODAY}).
 
 ## Model Comparisons & Playbooks
-${COMPARISONS.map(c => `- [${c.title}](${ORIGIN}/compare/${c.slug}.html): ${c.summary}`).join('\n')}
-${GUIDES.map(g => `- [${g.title}](${ORIGIN}/guides/${g.slug}.html): ${g.desc}`).join('\n')}
+${COMPARISONS.map(c => `- [${c.title}](${ORIGIN}/compare/${c.slug}): ${c.summary}`).join('\n')}
+${GUIDES.map(g => `- [${g.title}](${ORIGIN}/guides/${g.slug}): ${g.desc}`).join('\n')}
 `;
 writeFile('llms.txt', llmsTxt);
 writeFile('llms-full.txt', llmsTxt + `\n## Supported Models (${ENGINE.MODELS.length})\n` + ENGINE.MODELS.map(m => `- ${m.name} (${m.provider}): $${m.input}/1M in, $${m.cachedInput}/1M cached, $${m.output}/1M out, ${m.context} ctx`).join('\n') + '\n');

@@ -173,7 +173,7 @@
     });
 
     document.getElementById('spreadSummary').textContent =
-      'Spread across 24 models: ' + E.formatUsd(cheapest.monthly) + '/mo (' + cheapest.model.name +
+      'Spread across ' + rows.length + ' models: ' + E.formatUsd(cheapest.monthly) + '/mo (' + cheapest.model.name +
       ') to ' + E.formatUsd(priciest.monthly) + '/mo (' + priciest.model.name + ') — a ' +
       Math.round(priciest.monthly / Math.max(0.000001, cheapest.monthly)) + 'x cost gap.';
   }
