@@ -1598,6 +1598,148 @@
     };
   }
 
+  // AI Agent API Cost vs. Human FTE Headcount ROI Calculator
+  function calcAgentRoiVsFte(opts) {
+    var model = getModel(opts.modelId || 'claude-sonnet-4.5');
+    var monthlyTasks = clamp(opts.monthlyTasks || 12000, 100, 10000000);
+    var minsPerTaskHuman = clamp(opts.minsPerTaskHuman || 14, 1, 240);
+    var fteHourlyCost = clamp(opts.fteHourlyCost || 42, 5, 400);
+    var automationRatePct = clamp(opts.automationRatePct != null ? opts.automationRatePct : 65, 5, 98);
+    var tokensInPerTask = clamp(opts.tokensInPerTask || 8500, 200, 500000);
+    var tokensOutPerTask = clamp(opts.tokensOutPerTask || 1200, 50, 50000);
+    var cacheHitRate = clamp(opts.cacheHitRate != null ? opts.cacheHitRate : 65, 0, 95);
+    var engSetupCost = clamp(opts.engSetupCost != null ? opts.engSetupCost : 18000, 0, 2000000);
+    var engMaintMonthly = clamp(opts.engMaintMonthly != null ? opts.engMaintMonthly : 1800, 0, 200000);
+
+    var humanHoursMo = (monthlyTasks * minsPerTaskHuman) / 60;
+    var humanMonthlyCost = humanHoursMo * fteHourlyCost;
+    var fteEquivalent = humanHoursMo / 160;
+
+    function evalRate(ratePct) {
+      var autoTasks = monthlyTasks * (ratePct / 100);
+      var dailyReqs = autoTasks / 30;
+      var apiRes = calcModelWorkload(model, {
+        inputTokens: tokensInPerTask,
+        outputTokens: tokensOutPerTask,
+        dailyRequests: dailyReqs,
+        cacheHitRate: cacheHitRate,
+        useBatch: false
+      });
+      var grossHumanSaved = humanMonthlyCost * (ratePct / 100);
+      var aiTotalMonthly = apiRes.monthly + engMaintMonthly;
+      var netMonthlySavings = grossHumanSaved - aiTotalMonthly;
+      var paybackMonths = netMonthlySavings > 0 ? (engSetupCost / netMonthlySavings) : 999;
+      var annualNetSavings = netMonthlySavings * 12;
+      var year1RoiPct = (engSetupCost + aiTotalMonthly * 12) > 0
+        ? (((grossHumanSaved * 12) - (engSetupCost + aiTotalMonthly * 12)) / (engSetupCost + aiTotalMonthly * 12)) * 100
+        : 0;
+      return {
+        ratePct: ratePct,
+        autoTasks: Math.round(autoTasks),
+        apiMonthly: apiRes.monthly,
+        aiTotalMonthly: aiTotalMonthly,
+        grossHumanSaved: grossHumanSaved,
+        netMonthlySavings: netMonthlySavings,
+        annualNetSavings: annualNetSavings,
+        paybackMonths: paybackMonths,
+        year1RoiPct: year1RoiPct
+      };
+    }
+
+    var current = evalRate(automationRatePct);
+    var apiCostPerTask = current.autoTasks > 0 ? (current.apiMonthly / current.autoTasks) : 0;
+    var humanCostPerTask = (minsPerTaskHuman / 60) * fteHourlyCost;
+    var netPerTask = Math.max(0.0001, humanCostPerTask - apiCostPerTask);
+    var breakEvenTasksMo = engMaintMonthly / netPerTask;
+    var breakEvenAutomationPct = Math.min(100, (breakEvenTasksMo / monthlyTasks) * 100);
+
+    var scenarios = [
+      Object.assign({ label: 'Conservative Rollout (40% Automated)' }, evalRate(40)),
+      Object.assign({ label: 'Your Target Plan (' + automationRatePct + '% Automated)' }, current),
+      Object.assign({ label: 'Mature Flywheel (85% Automated)' }, evalRate(85))
+    ];
+
+    return {
+      model: model,
+      fteEquivalent: fteEquivalent,
+      humanMonthlyCost: humanMonthlyCost,
+      aiApiMonthlyCost: current.apiMonthly,
+      aiTotalMonthlyCost: current.aiTotalMonthly,
+      netMonthlySavings: current.netMonthlySavings,
+      annualNetSavings: current.annualNetSavings,
+      paybackMonths: current.paybackMonths,
+      year1RoiPct: current.year1RoiPct,
+      breakEvenAutomationPct: breakEvenAutomationPct,
+      scenarios: scenarios
+    };
+  }
+
+  // LLM Monthly Spend Cap, Per-User Quota & Runaway-Loop Circuit-Breaker Planner
+  function calcBudgetCircuitBreaker(opts) {
+    var model = getModel(opts.modelId || 'gpt-5-mini');
+    var monthlyBudgetCap = clamp(opts.monthlyBudgetCap || 5000, 50, 5000000);
+    var activeUsers = Math.round(clamp(opts.activeUsers || 2000, 1, 5000000));
+    var avgInTok = clamp(opts.avgInTok || 3500, 100, 500000);
+    var avgOutTok = clamp(opts.avgOutTok || 650, 50, 50000);
+    var cacheHitRate = clamp(opts.cacheHitRate != null ? opts.cacheHitRate : 60, 0, 95);
+    var maxLoopsPerReq = Math.round(clamp(opts.maxLoopsPerReq || 12, 1, 200));
+    var softAlertPct = clamp(opts.softAlertPct != null ? opts.softAlertPct : 75, 20, 95);
+    var hardCapPct = clamp(opts.hardCapPct != null ? opts.hardCapPct : 100, 50, 150);
+
+    var single = calcModelWorkload(model, {
+      inputTokens: avgInTok,
+      outputTokens: avgOutTok,
+      dailyRequests: 1,
+      cacheHitRate: cacheHitRate,
+      useBatch: false
+    });
+    var costPerReq = single.perReq;
+    var costPerRunawayLoop = costPerReq * maxLoopsPerReq * 1.45;
+    var maxTotalReqsMo = costPerReq > 0 ? Math.floor(monthlyBudgetCap / costPerReq) : 0;
+    var maxReqsPerUserMo = Math.max(1, Math.floor(maxTotalReqsMo / activeUsers));
+    var maxReqsPerUserDay = Math.max(1, Math.floor(maxReqsPerUserMo / 30));
+    var softAlertUsd = monthlyBudgetCap * (softAlertPct / 100);
+    var hardCapUsd = monthlyBudgetCap * (hardCapPct / 100);
+
+    // Blast radius of 1 stuck agent firing 600 runaway loops/hour for 24h without a circuit breaker
+    var blastRadius24hUsd = costPerRunawayLoop * 600 * 24;
+    var dailyCapUsd = hardCapUsd / 30;
+    var hourlyCapUsd = (dailyCapUsd / 24) * 2.5;
+
+    var scenarios = [
+      { name: 'Steady Baseline (Within Quota)', reqsPerDay: Math.round(maxTotalReqsMo / 30), dailyUsd: monthlyBudgetCap / 30, monthlyUsd: monthlyBudgetCap, action: 'Allow Primary Model' },
+      { name: 'Soft Alert Threshold (' + softAlertPct + '% Cap)', reqsPerDay: Math.round((maxTotalReqsMo * (softAlertPct / 100)) / 30), dailyUsd: softAlertUsd / 30, monthlyUsd: softAlertUsd, action: 'Slack/PagerDuty Alert + Degrade to Mini' },
+      { name: 'Unprotected 24h Runaway Loop Bug', reqsPerDay: 600 * 24, dailyUsd: blastRadius24hUsd, monthlyUsd: blastRadius24hUsd * 30, action: 'Blocked @ ' + formatUsd(hourlyCapUsd) + '/hr Circuit Breaker' }
+    ];
+
+    var policyJson = JSON.stringify({
+      service: 'tokenledger-budget-guard',
+      model: model.id,
+      monthlyHardCapUsd: Number(hardCapUsd.toFixed(2)),
+      softAlertUsd: Number(softAlertUsd.toFixed(2)),
+      hourlyCircuitBreakerUsd: Number(hourlyCapUsd.toFixed(2)),
+      perUserDailyRequestQuota: maxReqsPerUserDay,
+      maxAgentLoopsPerTrace: maxLoopsPerReq,
+      onSoftAlert: 'downgrade_to_mini_tier_and_notify_slack',
+      onHardCap: 'http_429_budget_exhausted_circuit_open'
+    }, null, 2);
+
+    return {
+      model: model,
+      costPerReq: costPerReq,
+      costPerRunawayLoop: costPerRunawayLoop,
+      maxTotalReqsMo: maxTotalReqsMo,
+      maxReqsPerUserMo: maxReqsPerUserMo,
+      maxReqsPerUserDay: maxReqsPerUserDay,
+      softAlertUsd: softAlertUsd,
+      hardCapUsd: hardCapUsd,
+      hourlyCapUsd: hourlyCapUsd,
+      blastRadius24hUsd: blastRadius24hUsd,
+      scenarios: scenarios,
+      policyJson: policyJson
+    };
+  }
+
   return {
     MODELS: MODELS,
     EMBEDDINGS: EMBEDDINGS,
@@ -1647,6 +1789,8 @@
     calcMultiAgentSwarmCost: calcMultiAgentSwarmCost,
     calcContextCompactionRoi: calcContextCompactionRoi,
     calcPtuVsPaygo: calcPtuVsPaygo,
+    calcAgentRoiVsFte: calcAgentRoiVsFte,
+    calcBudgetCircuitBreaker: calcBudgetCircuitBreaker,
     formatUsd: formatUsd,
     formatInt: formatInt
   };

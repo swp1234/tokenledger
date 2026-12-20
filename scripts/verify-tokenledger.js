@@ -115,6 +115,10 @@ function runUnitTests() {
   assert(cp.strategies.length === 4 && cp.hybrid.monthly < cp.naive.monthly && cp.savePct > 40);
   const ptu = ENGINE.calcPtuVsPaygo({ modelId: 'gpt-5', ptuCount: 100, ptuUnitMonthly: 200, tpmPerPtu: 2500, avgUtilPct: 48, peakToAvg: 2.2, outputRatioPct: 22, cacheHitRate: 50 });
   assert(ptu.options.length === 3 && ptu.breakEvenUtilPct > 0 && ptu.breakEvenUtilPct <= 100 && ptu.winner.monthly > 0);
+  const roi = ENGINE.calcAgentRoiVsFte({ modelId: 'claude-sonnet-4.5', monthlyTasks: 12000, minsPerTaskHuman: 14, fteHourlyCost: 42, automationRatePct: 65, tokensInPerTask: 8500, tokensOutPerTask: 1200, cacheHitRate: 65, engSetupCost: 18000, engMaintMonthly: 1800 });
+  assert(roi.scenarios.length === 3 && roi.netMonthlySavings > 0 && roi.paybackMonths > 0 && roi.paybackMonths < 12);
+  const cb = ENGINE.calcBudgetCircuitBreaker({ modelId: 'gpt-5-mini', monthlyBudgetCap: 5000, activeUsers: 2000, avgInTok: 3500, avgOutTok: 650, cacheHitRate: 60, maxLoopsPerReq: 12, softAlertPct: 75 });
+  assert(cb.scenarios.length === 3 && cb.maxReqsPerUserDay >= 1 && cb.blastRadius24hUsd > cb.hourlyCapUsd && cb.policyJson.includes('tokenledger-budget-guard'));
 
   // OG PNG check
   const ogBuf = fs.readFileSync(path.join(ROOT, 'og-image.png'));
@@ -164,7 +168,7 @@ function startServer() {
 async function runBrowserTests() {
   const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const paths = [...sm.matchAll(/<loc>https:\/\/tokenledger-8x7\.pages\.dev([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert(paths.length === 160, `Expected 160 sitemap URLs, got ${paths.length}`);
+  assert(paths.length === 165, `Expected 165 sitemap URLs, got ${paths.length}`);
   assert(paths.every(p => !p.endsWith('.html')), 'sitemap.xml must use extensionless clean URLs (no .html)');
 
   const { srv, origin } = await startServer();
@@ -312,6 +316,14 @@ async function runBrowserTests() {
     await page.goto(`${origin}/tools/enterprise-ptu-vs-paygo`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#ptuTableBody tr').count()) === 3);
     assert((await page.textContent('#kpiPtuBe')).includes('%'));
+    await page.goto(`${origin}/tools/ai-agent-roi-vs-headcount`, { waitUntil: 'domcontentloaded' });
+    assert((await page.locator('#roiTableBody tr').count()) === 3);
+    assert((await page.textContent('#kpiRoiNet')).includes('/yr'));
+    await page.goto(`${origin}/tools/llm-budget-alert-circuit-breaker`, { waitUntil: 'domcontentloaded' });
+    assert((await page.locator('#cbTableBody tr').count()) === 3);
+    assert((await page.textContent('#cbPolicyPreview')).includes('tokenledger-budget-guard'));
+    await page.goto(`${origin}/sponsor`, { waitUntil: 'domcontentloaded' });
+    assert((await page.textContent('main')).includes('$250/mo'));
     await page.click('#tlCmdOpen');
     await page.fill('#tlCmdInput', 'pinecone');
     assert((await page.locator('#tlCmdList .tl-cmd-item').count()) === 1, 'Command palette search failed');

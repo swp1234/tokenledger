@@ -7,7 +7,7 @@ const ROOT = path.resolve(__dirname, '..');
 const ENGINE = require(path.join(ROOT, 'js', 'pricing-engine.js'));
 const ORIGIN = 'https://tokenledger-8x7.pages.dev';
 const REPO_URL = 'https://github.com/swp1234/tokenledger';
-const TODAY = '2026-12-08';
+const TODAY = '2026-12-21';
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -30,7 +30,7 @@ function renderResourcesCard() {
     <div class="tl-res-grid">
 ${cards}
     </div>
-    <p class="tl-disclosure">Editorial note: Curated technical books for AI engineers and FinOps teams. Amazon links include affiliate tag dopabrain-20 (no extra cost to you) and help keep TokenLedger 100% free and ad-free. Interested in sponsoring TokenLedger? <a href="${REPO_URL}" target="_blank" rel="noopener" style="color:var(--accent)">Open a Sponsor / Partnership thread on GitHub ↗</a>.</p>
+    <p class="tl-disclosure">Editorial note: Curated technical books for AI engineers and FinOps teams. Amazon links include affiliate tag dopabrain-20 (no extra cost to you) and help keep TokenLedger 100% free and ad-free. Interested in reaching AI engineering &amp; FinOps leads? <a href="/sponsor" style="color:var(--accent);font-weight:700">Sponsor TokenLedger ($150–$250/mo) →</a> · More browser-private tools: <a href="https://dopabrain.com/stress-check/?utm_source=tokenledger&amp;utm_medium=ecosystem&amp;utm_campaign=v11" target="_blank" rel="noopener" style="color:var(--accent-2)">DopaBrain Stress Check</a> &amp; <a href="https://dopabrain.com/portal/tools/wellness-lab.html?utm_source=tokenledger&amp;utm_medium=ecosystem&amp;utm_campaign=v11" target="_blank" rel="noopener" style="color:var(--accent-2)">225 Wellness Labs ↗</a>.</p>
   </section>`;
 }
 
@@ -114,6 +114,7 @@ ${opts.hideBooks ? '' : renderResourcesCard()}
       <div><strong>TokenLedger</strong> &bull; 100% Browser-Private AI &amp; LLM FinOps Studio &bull; Pricing snapshot: ${TODAY}</div>
       <div>
         <a href="/about">Methodology</a>
+        <a href="/sponsor">Sponsor / Partner</a>
         <a href="/privacy">Privacy</a>
         <a href="/api/pricing.json">Pricing JSON</a>
         <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub ↗</a>
@@ -586,6 +587,26 @@ const GUIDES = [
       { h2: '2. Hybrid 60% Base PTU + Elastic PayGo Spill Routing', p: 'Reserving dedicated PTUs strictly for steady baseline traffic while routing morning burst spikes to PayGo secures zero-429 SLAs at 25–45% lower monthly TCO.' }
     ],
     ctaHref: '/tools/enterprise-ptu-vs-paygo', ctaLabel: 'Model PTU vs PayGo Break-Even →'
+  },
+  {
+    slug: 'ai-agent-roi-vs-human-headcount-business-case',
+    title: 'AI Agent API Spend vs. Human Headcount ROI: Building a CFO-Ready 2027 Business Case',
+    desc: 'Quantify exact payback period, Year-1 ROI, and break-even automation percentage before committing engineering budget to autonomous AI workflows.',
+    sections: [
+      { h2: '1. Why Token Cost Is Only 15–30% of True AI Automation TCO', p: 'Most early AI pilots compare raw API spend against FTE salaries while ignoring initial orchestration engineering ($15K–$40K) and ongoing eval/maintenance overhead. Including both gives CFOs a realistic payback month.' },
+      { h2: '2. Finding Your Break-Even Automation Rate', p: 'Even at 40–65% workflow automation with prompt caching enabled, repetitive support, triage, and back-office document pipelines routinely hit 2–5 month payback periods.' }
+    ],
+    ctaHref: '/tools/ai-agent-roi-vs-headcount', ctaLabel: 'Build Your Agent ROI Business Case →'
+  },
+  {
+    slug: 'llm-runaway-agent-loop-budget-circuit-breaker-guide',
+    title: 'LLM Budget Circuit Breakers: Stopping $10,000 Overnight Runaway Agent Loops',
+    desc: 'How to size per-user request quotas, soft mini-tier degradation thresholds, and hourly circuit breakers so a single stuck tool loop cannot drain your API balance.',
+    sections: [
+      { h2: '1. The 24-Hour Infinite-Loop Blast Radius', p: 'A single misconfigured retry loop firing 12-turn agent calls at 600 requests/hour can burn $3,000–$18,000 before an engineer checks the billing dashboard on Monday morning.' },
+      { h2: '2. Three-Layer Spend Defense: Per-User Quota + Soft Degrade + Hard Hourly Cap', p: 'Pair a 75% soft alert (auto-degrading non-critical traffic to mini/flash tiers) with a hard hourly circuit breaker at 2.5x average burn rate and explicit max-loop trace limits.' }
+    ],
+    ctaHref: '/tools/llm-budget-alert-circuit-breaker', ctaLabel: 'Generate Circuit-Breaker Policy JSON →'
   }
 ];
 
@@ -766,6 +787,8 @@ registerPage('/', 'index.html', renderShell({
       <a class="tl-link-card" href="/tools/multi-agent-orchestration-cost"><strong>Multi-Agent Swarm Cost Calculator</strong><span>Model LangGraph/CrewAI Planner + Flash Workers + Critic handoffs vs. all-frontier orchestration.</span><em>Model Swarm Cost →</em></a>
       <a class="tl-link-card" href="/tools/llm-context-compaction-roi"><strong>Context Compaction &amp; Summary ROI</strong><span>Model 30–60 turn agent tool truncation + threshold rolling compaction savings vs. unbounded history.</span><em>Simulate Compaction →</em></a>
       <a class="tl-link-card" href="/tools/enterprise-ptu-vs-paygo"><strong>Enterprise PTU / GSU vs. PayGo</strong><span>Calculate Azure PTU / Bedrock Provisioned utilization break-even and Hybrid Base+Burst TCO.</span><em>Compare PTU vs PayGo →</em></a>
+      <a class="tl-link-card" href="/tools/ai-agent-roi-vs-headcount"><strong>AI Agent ROI vs. Human FTE Headcount</strong><span>Build a CFO-ready business case comparing agent API + eng cost against FTE hours &amp; payback months.</span><em>Calculate Agent ROI →</em></a>
+      <a class="tl-link-card" href="/tools/llm-budget-alert-circuit-breaker"><strong>LLM Spend Cap &amp; Loop Circuit Breaker</strong><span>Size per-user quotas, 24h runaway-loop blast radius, and export ready-to-paste budget-guard JSON.</span><em>Generate Guard JSON →</em></a>
       <a class="tl-link-card" href="/tools/token-inspector"><strong>Context &amp; JSON Minifier Inspector</strong><span>Inspect OpenAI/Claude/Gemini tokens and minify tool JSON schemas for instant savings.</span><em>Open Inspector →</em></a>
     </div>
     <div class="tl-pills" style="margin-top:14px">
@@ -2196,6 +2219,177 @@ registerPage('/tools/enterprise-ptu-vs-paygo', 'tools/enterprise-ptu-vs-paygo.ht
   </section>`
 }), '0.9');
 
+// --- PAGE 27: AI AGENT ROI VS HUMAN FTE HEADCOUNT ---
+registerPage('/tools/ai-agent-roi-vs-headcount', 'tools/ai-agent-roi-vs-headcount.html', renderShell({
+  path: '/tools/ai-agent-roi-vs-headcount',
+  active: 'saas',
+  title: 'AI Agent API Cost vs Human Headcount ROI Calculator — CFO Business Case',
+  description: 'Calculate exact payback period, Year-1 ROI, and annual net savings comparing AI agent LLM API spend + engineering maintenance against human FTE workload costs.',
+  scripts: ['/js/ai-agent-roi-vs-headcount.js'],
+  schemaGraph: [
+    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Agent ROI vs FTE Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-agent-roi-vs-headcount`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'How do you calculate realistic AI agent payback period?', acceptedAnswer: { '@type': 'Answer', text: 'Divide initial agent engineering setup cost by monthly net savings (human FTE cost saved minus monthly LLM API spend and ongoing engineering maintenance).' } }
+    ] }
+  ],
+  body: `  <section class="tl-hero">
+    <div class="tl-kicker">EXECUTIVE AI FINOPS &bull; HEADCOUNT ROI &amp; PAYBACK</div>
+    <h1>AI Agent API Cost vs. Human Headcount ROI Calculator</h1>
+    <p>Build a defensible 2027 CFO business case comparing multi-step LLM agent API spend and engineering maintenance against fully loaded human FTE hours, payback period, and Year-1 ROI.</p>
+  </section>
+
+  <section class="tl-grid-4">
+    <div class="kpi-card"><div class="kpi-label">Human FTE Baseline</div><div class="kpi-val" id="kpiRoiHuman">$0/mo</div><div class="kpi-sub" id="kpiRoiHumanSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Total AI Run-Rate</div><div class="kpi-val warn" id="kpiRoiAi">$0/mo</div><div class="kpi-sub" id="kpiRoiAiSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Annual Net Savings</div><div class="kpi-val accent" id="kpiRoiNet">$0/yr</div><div class="kpi-sub" id="kpiRoiNetSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Payback Period</div><div class="kpi-val accent" id="kpiRoiPayback">0 mo</div><div class="kpi-sub" id="kpiRoiPaybackSub">-</div></div>
+  </section>
+
+  <section class="tl-panel" style="margin-bottom:20px">
+    <h2>Workflow Volume, FTE Cost &amp; Agent Economics</h2>
+    <div class="tl-row">
+      <div class="tl-field"><label for="roiModel">Agent LLM Model</label><select id="roiModel" class="tl-select"></select></div>
+      <div class="tl-field"><label for="roiTasks">Monthly Workflow Tasks</label><input id="roiTasks" class="tl-input num" type="number" min="100" step="500" value="12000"></div>
+      <div class="tl-field"><label for="roiMins">Human Minutes / Task</label><input id="roiMins" class="tl-input num" type="number" min="1" step="1" value="14"></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-field"><label for="roiHourly">Loaded FTE Hourly Cost ($)</label><input id="roiHourly" class="tl-input num" type="number" min="5" step="5" value="42"></div>
+      <div class="tl-field"><label for="roiInTok">Input Tokens / Task</label><input id="roiInTok" class="tl-input num" type="number" min="200" step="500" value="8500"></div>
+      <div class="tl-field"><label for="roiOutTok">Output Tokens / Task</label><input id="roiOutTok" class="tl-input num" type="number" min="50" step="100" value="1200"></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-field"><label for="roiSetup">Initial Eng Setup ($)</label><input id="roiSetup" class="tl-input num" type="number" min="0" step="2000" value="18000"></div>
+      <div class="tl-field"><label for="roiMaint">Monthly Maint &amp; Evals ($)</label><input id="roiMaint" class="tl-input num" type="number" min="0" step="200" value="1800"></div>
+      <div class="tl-field"><label for="roiAuto">Target Automation Rate <strong id="roiAutoVal">65%</strong></label><input id="roiAuto" class="tl-range" type="range" min="10" max="95" step="5" value="65"></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-field"><label for="roiCache">Prompt Cache Hit Rate <strong id="roiCacheVal">65%</strong></label><input id="roiCache" class="tl-range" type="range" min="0" max="95" step="5" value="65"></div>
+    </div>
+    <div class="tl-btn-bar"><button type="button" id="btnRoiCopyMd" class="tl-btn tl-btn-primary">Copy CFO Business Case (Markdown)</button></div>
+  </section>
+
+  <section class="tl-panel">
+    <h2>3-Scenario Automation ROI Sensitivity</h2>
+    <div class="tl-table-wrap"><table class="tl-table" style="min-width:600px"><thead><tr><th>Automation Scenario</th><th>Tasks/Mo</th><th>Total AI Cost</th><th>Net Savings</th><th>Payback</th></tr></thead><tbody id="roiTableBody"></tbody></table></div>
+  </section>`
+}), '0.9');
+
+// --- PAGE 28: LLM BUDGET ALERT & RUNAWAY-LOOP CIRCUIT BREAKER ---
+registerPage('/tools/llm-budget-alert-circuit-breaker', 'tools/llm-budget-alert-circuit-breaker.html', renderShell({
+  path: '/tools/llm-budget-alert-circuit-breaker',
+  active: 'agent',
+  title: 'LLM Monthly Spend Cap, Per-User Quota & Runaway-Loop Circuit-Breaker Planner',
+  description: 'Calculate safe per-user LLM request quotas, 24-hour runaway agent loop blast radius, soft degradation thresholds, and export ready-to-paste budget-guard JSON policies.',
+  scripts: ['/js/llm-budget-alert-circuit-breaker.js'],
+  schemaGraph: [
+    { '@type': 'SoftwareApplication', name: 'TokenLedger LLM Budget Circuit-Breaker Planner', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/llm-budget-alert-circuit-breaker`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'How do you prevent runaway AI agent loops from blowing up monthly API bills?', acceptedAnswer: { '@type': 'Answer', text: 'Enforce per-user daily request caps, a max-loop trace ceiling (8-15 iterations), a 75% soft alert that degrades traffic to mini models, and an automated hourly spend circuit breaker.' } }
+    ] }
+  ],
+  body: `  <section class="tl-hero">
+    <div class="tl-kicker">PRODUCTION COST SAFETY &bull; QUOTAS &amp; CIRCUIT BREAKERS</div>
+    <h1>LLM Spend Cap &amp; Runaway-Loop Circuit-Breaker Planner</h1>
+    <p>Protect your production AI budget against infinite tool-calling retries and traffic spikes — calculate safe per-user quotas, quantify 24h runaway blast radius, and copy a ready-to-deploy JSON guard policy.</p>
+  </section>
+
+  <section class="tl-grid-4">
+    <div class="kpi-card"><div class="kpi-label">Safe User Quota</div><div class="kpi-val accent" id="kpiCbQuota">0 req/d</div><div class="kpi-sub" id="kpiCbQuotaSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Soft Alert / Degrade</div><div class="kpi-val" id="kpiCbSoft">$0</div><div class="kpi-sub" id="kpiCbSoftSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Hourly Circuit Cap</div><div class="kpi-val warn" id="kpiCbHourly">$0/hr</div><div class="kpi-sub" id="kpiCbHourlySub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">24h Runaway Exposure</div><div class="kpi-val" id="kpiCbBlast">$0</div><div class="kpi-sub" id="kpiCbBlastSub">-</div></div>
+  </section>
+
+  <section class="tl-panel" style="margin-bottom:20px">
+    <h2>Budget Ceiling &amp; Runaway Protection Inputs</h2>
+    <div class="tl-row">
+      <div class="tl-field"><label for="cbModel">Primary Model</label><select id="cbModel" class="tl-select"></select></div>
+      <div class="tl-field"><label for="cbBudget">Monthly Hard Budget ($)</label><input id="cbBudget" class="tl-input num" type="number" min="50" step="250" value="5000"></div>
+      <div class="tl-field"><label for="cbUsers">Monthly Active Users</label><input id="cbUsers" class="tl-input num" type="number" min="1" step="100" value="2000"></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-field"><label for="cbInTok">Avg Input Tokens / Req</label><input id="cbInTok" class="tl-input num" type="number" min="100" step="500" value="3500"></div>
+      <div class="tl-field"><label for="cbOutTok">Avg Output Tokens / Req</label><input id="cbOutTok" class="tl-input num" type="number" min="50" step="50" value="650"></div>
+      <div class="tl-field"><label for="cbLoops">Max Loops / Agent Trace</label><input id="cbLoops" class="tl-input num" type="number" min="1" max="100" step="1" value="12"></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-field"><label for="cbCache">Prompt Cache Hit Rate <strong id="cbCacheVal">60%</strong></label><input id="cbCache" class="tl-range" type="range" min="0" max="95" step="5" value="60"></div>
+      <div class="tl-field"><label for="cbSoft">Soft Alert Threshold <strong id="cbSoftVal">75%</strong></label><input id="cbSoft" class="tl-range" type="range" min="40" max="95" step="5" value="75"></div>
+    </div>
+    <div class="tl-btn-bar"><button type="button" id="btnCbCopyJson" class="tl-btn tl-btn-primary">Copy Budget-Guard JSON Policy</button></div>
+  </section>
+
+  <section class="tl-grid-2">
+    <div class="tl-panel">
+      <h2>Spend Exposure &amp; Mitigation Scenarios</h2>
+      <div class="tl-table-wrap"><table class="tl-table" style="min-width:480px"><thead><tr><th>Scenario</th><th>Req/Day</th><th>Daily</th><th>Monthly</th><th>Guard Action</th></tr></thead><tbody id="cbTableBody"></tbody></table></div>
+    </div>
+    <div class="tl-panel">
+      <h2>Ready-to-Deploy Budget Circuit-Breaker JSON</h2>
+      <pre id="cbPolicyPreview" style="margin:0;padding:14px;border-radius:10px;background:var(--bg-input);border:1px solid var(--line);overflow:auto;font-family:var(--mono);font-size:0.82rem;line-height:1.5"></pre>
+    </div>
+  </section>`
+}), '0.9');
+
+// --- DEDICATED B2B SPONSORSHIP & ECOSYSTEM PAGE (/sponsor) ---
+registerPage('/sponsor', 'sponsor.html', renderShell({
+  path: '/sponsor',
+  active: 'home',
+  title: 'Sponsor TokenLedger & Privacy-First DopaTools Ecosystem',
+  description: 'Reach AI engineers, FinOps architects, and technical founders evaluating 48+ LLM APIs, GPU clouds, and vector databases. Transparent B2B sponsorship tiers & sister privacy-first tools.',
+  hideBooks: true,
+  schemaGraph: [
+    { '@type': 'WebPage', name: 'Sponsor TokenLedger', url: `${ORIGIN}/sponsor`, description: 'B2B sponsorship tiers for AI gateways, GPU clouds, and observability tools.' }
+  ],
+  body: `  <section class="tl-hero">
+    <div class="tl-kicker">B2B PARTNERSHIPS &bull; HIGH-INTENT AI FINOPS AUDIENCE</div>
+    <h1>Sponsor TokenLedger</h1>
+    <p>Reach technical founders, AI platform engineers, and FinOps architects actively comparing LLM APIs, GPU clouds, prompt-caching gateways, and vector databases across <strong>28 interactive workspaces</strong> and <strong>165 static pages</strong>.</p>
+    <div class="tl-btn-bar">
+      <a class="tl-btn tl-btn-primary" href="mailto:woodori1234@gmail.com?subject=TokenLedger%20B2B%20Sponsorship%20Inquiry">Book a Sponsor Slot (Email) →</a>
+      <a class="tl-btn" href="${REPO_URL}" target="_blank" rel="noopener">Open Partnership Thread on GitHub ↗</a>
+    </div>
+  </section>
+
+  <section class="tl-grid-2" style="margin-bottom:24px">
+    <div class="tl-panel">
+      <h2>Transparent Sponsorship Tiers</h2>
+      <div class="tl-table-wrap">
+        <table class="tl-table" style="min-width:440px">
+          <thead><tr><th>Placement</th><th>Scope</th><th>Rate</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Category Tool Sponsor</strong></td><td>1 dedicated FinOps workspace (e.g. GPU VRAM, Vector DB, Agent Burn)</td><td class="num"><strong>$150/mo</strong></td></tr>
+            <tr><td><strong>Sitewide FinOps Partner</strong></td><td>Non-intrusive native badge across Home Estimator + 80 /compare/ pages</td><td class="num"><strong>$250/mo</strong></td></tr>
+            <tr><td><strong>Custom Benchmark Report</strong></td><td>Interactive calculator preset + deep engineering comparison guide</td><td class="num"><strong>$400 one-time</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="kpi-sub" style="margin-top:12px">Ideal partners: AI API Gateways (OpenRouter, Portkey), Observability (Helicone, Langfuse), GPU Clouds (RunPod, Together, Fireworks, Cerebras), and Vector DBs.</p>
+    </div>
+
+    <div class="tl-panel">
+      <h2>Sister Privacy-First Browser Products (DopaTools &amp; DopaBrain)</h2>
+      <div class="tl-card-grid" style="grid-template-columns:1fr">
+        <a class="tl-link-card" href="https://dopabrain.com/stress-check/?utm_source=tokenledger&amp;utm_medium=sponsor_page&amp;utm_campaign=v11" target="_blank" rel="noopener">
+          <strong>DopaBrain Stress &amp; Burnout Screener</strong>
+          <span>Free 100% browser-private 5-domain stress &amp; nervous-system check for overloaded engineers.</span>
+          <em>Open Stress Check ↗</em>
+        </a>
+        <a class="tl-link-card" href="https://dopabrain.com/portal/tools/wellness-lab.html?utm_source=tokenledger&amp;utm_medium=sponsor_page&amp;utm_campaign=v11" target="_blank" rel="noopener">
+          <strong>225-Tool Mental Wellness &amp; Focus Lab</strong>
+          <span>Zero-signup Pomodoro, dopamine detox, deep-work transition &amp; burnout recovery micro-tools across 12 languages.</span>
+          <em>Explore 225 Labs ↗</em>
+        </a>
+        <div class="tl-link-card" style="cursor:default">
+          <strong>DopaTools Local Chrome Extensions (PromptVault · CommentPulse · ReviewRadar)</strong>
+          <span>100% local in-browser Markdown/Obsidian exporter for ChatGPT/Claude/Gemini/Perplexity, YouTube comment intent miner, and Amazon/Coupang review pain-point analyzer.</span>
+          <em>Powered by license.dopabrain.com</em>
+        </div>
+      </div>
+    </div>
+  </section>`
+}), '0.7');
+
 // --- PAGES 6–13: 8 PROGRAMMATIC MODEL COMPARISON PAGES ---
 for (const c of COMPARISONS) {
   const mA = ENGINE.getModel(c.a);
@@ -2724,10 +2918,13 @@ writeFile('_headers', `/*
 
 const llmsTxt = `# TokenLedger — AI & LLM API FinOps Studio
 
-> Browser-private AI & LLM API cost calculator, multi-turn agent burn simulator, SaaS gross margin calculator, Long-Session Context Compaction ROI planner, Enterprise PTU vs PayGo calculator, AI Guardrail/PII cost planner, Multi-Agent Swarm calculator, Prompt Caching TTL ROI planner, LLM-as-a-Judge eval budgeter, Vector DB comparator, AI coding seat vs BYOK planner, and public JSON pricing feed covering ${ENGINE.MODELS.length} flagship models across 26 interactive workspaces.
+> Browser-private AI & LLM API cost calculator, multi-turn agent burn simulator, SaaS gross margin calculator, AI Agent ROI vs FTE headcount planner, LLM Budget Circuit-Breaker planner, Long-Session Context Compaction ROI planner, Enterprise PTU vs PayGo calculator, AI Guardrail/PII cost planner, Multi-Agent Swarm calculator, Prompt Caching TTL ROI planner, LLM-as-a-Judge eval budgeter, Vector DB comparator, AI coding seat vs BYOK planner, and public JSON pricing feed covering ${ENGINE.MODELS.length} flagship models across 28 interactive workspaces.
 
 ## Core Interactive Tools
 - [${ENGINE.MODELS.length}-Model LLM API Cost Estimator](${ORIGIN}/): Live prompt token counter, prompt caching, 50% batch discounts, model cascade savings, CSV/JSON/PDF export.
+- [AI Agent API Cost vs Human Headcount ROI Calculator](${ORIGIN}/tools/ai-agent-roi-vs-headcount): Build a CFO-ready business case comparing agent API + eng maintenance against human FTE hours, payback months, and Year-1 ROI.
+- [LLM Monthly Spend Cap & Runaway-Loop Circuit-Breaker Planner](${ORIGIN}/tools/llm-budget-alert-circuit-breaker): Size per-user quotas, 24h runaway-loop blast radius, and export budget-guard JSON policies.
+- [Sponsor TokenLedger & B2B Partnerships](${ORIGIN}/sponsor): Transparent B2B sponsorship tiers for AI gateways, GPU clouds, and observability tools.
 - [Long-Session Context Compaction & Summary ROI Calculator](${ORIGIN}/tools/llm-context-compaction-roi): Model 10–100 turn agent tool-output truncation and threshold rolling compaction savings vs. unbounded history.
 - [Enterprise PTU / GSU vs. Pay-As-You-Go Break-Even Planner](${ORIGIN}/tools/enterprise-ptu-vs-paygo): Calculate Azure OpenAI PTU, AWS Bedrock Provisioned & Vertex GSU break-even utilization and Hybrid Base+Burst TCO.
 - [AI Guardrail, PII & Moderation Cost Calculator](${ORIGIN}/tools/ai-guardrail-moderation-cost): Quantify safety overhead % across AWS Bedrock Guardrails, Azure Content Safety, Llama Guard 3 & OpenAI Moderation.

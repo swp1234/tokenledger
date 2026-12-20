@@ -116,6 +116,9 @@
 
   var CMD_ITEMS = [
     { t: '48-Model Live Cost Estimator', u: '/', k: 'home pricing gpt-5 gpt-4o grok 4 claude 4.5 3.7 3.5 gemini 2.5 2.0 deepseek qwen 3 32b nova micro mistral codestral cohere llama 3.3' },
+    { t: 'AI Agent ROI vs. Human FTE Headcount', u: '/tools/ai-agent-roi-vs-headcount', k: 'agent roi headcount fte cfo business case payback automation savings' },
+    { t: 'LLM Spend Cap & Runaway-Loop Circuit Breaker', u: '/tools/llm-budget-alert-circuit-breaker', k: 'budget cap alert quota circuit breaker runaway loop rate limit guard json' },
+    { t: 'Sponsor TokenLedger & B2B Partnerships', u: '/sponsor', k: 'sponsor partner advertise b2b media kit dopabrain dopatools' },
     { t: 'Long-Session Context Compaction & Summary ROI', u: '/tools/llm-context-compaction-roi', k: 'context compaction rolling summary truncation long session agent memory 30 turn 60 turn' },
     { t: 'Enterprise PTU / GSU vs. Pay-As-You-Go Planner', u: '/tools/enterprise-ptu-vs-paygo', k: 'ptu gsu provisioned throughput azure openai bedrock vertex paygo enterprise reservation sla' },
     { t: 'AI Guardrail, PII & Safety Moderation Cost', u: '/tools/ai-guardrail-moderation-cost', k: 'guardrail moderation pii redaction bedrock guardrails azure content safety llama guard 3 compliance' },

@@ -1,9 +1,12 @@
 # TokenLedger — AI & LLM API FinOps Studio
 
-> Browser-private AI & LLM API cost calculator, multi-turn agent burn simulator, SaaS gross margin calculator, Long-Session Context Compaction ROI planner, Enterprise PTU vs PayGo calculator, AI Guardrail/PII cost planner, Multi-Agent Swarm calculator, Prompt Caching TTL ROI planner, LLM-as-a-Judge eval budgeter, Vector DB comparator, AI coding seat vs BYOK planner, and public JSON pricing feed covering 48 flagship models across 26 interactive workspaces.
+> Browser-private AI & LLM API cost calculator, multi-turn agent burn simulator, SaaS gross margin calculator, AI Agent ROI vs FTE headcount planner, LLM Budget Circuit-Breaker planner, Long-Session Context Compaction ROI planner, Enterprise PTU vs PayGo calculator, AI Guardrail/PII cost planner, Multi-Agent Swarm calculator, Prompt Caching TTL ROI planner, LLM-as-a-Judge eval budgeter, Vector DB comparator, AI coding seat vs BYOK planner, and public JSON pricing feed covering 48 flagship models across 28 interactive workspaces.
 
 ## Core Interactive Tools
 - [48-Model LLM API Cost Estimator](https://tokenledger-8x7.pages.dev/): Live prompt token counter, prompt caching, 50% batch discounts, model cascade savings, CSV/JSON/PDF export.
+- [AI Agent API Cost vs Human Headcount ROI Calculator](https://tokenledger-8x7.pages.dev/tools/ai-agent-roi-vs-headcount): Build a CFO-ready business case comparing agent API + eng maintenance against human FTE hours, payback months, and Year-1 ROI.
+- [LLM Monthly Spend Cap & Runaway-Loop Circuit-Breaker Planner](https://tokenledger-8x7.pages.dev/tools/llm-budget-alert-circuit-breaker): Size per-user quotas, 24h runaway-loop blast radius, and export budget-guard JSON policies.
+- [Sponsor TokenLedger & B2B Partnerships](https://tokenledger-8x7.pages.dev/sponsor): Transparent B2B sponsorship tiers for AI gateways, GPU clouds, and observability tools.
 - [Long-Session Context Compaction & Summary ROI Calculator](https://tokenledger-8x7.pages.dev/tools/llm-context-compaction-roi): Model 10–100 turn agent tool-output truncation and threshold rolling compaction savings vs. unbounded history.
 - [Enterprise PTU / GSU vs. Pay-As-You-Go Break-Even Planner](https://tokenledger-8x7.pages.dev/tools/enterprise-ptu-vs-paygo): Calculate Azure OpenAI PTU, AWS Bedrock Provisioned & Vertex GSU break-even utilization and Hybrid Base+Burst TCO.
 - [AI Guardrail, PII & Moderation Cost Calculator](https://tokenledger-8x7.pages.dev/tools/ai-guardrail-moderation-cost): Quantify safety overhead % across AWS Bedrock Guardrails, Azure Content Safety, Llama Guard 3 & OpenAI Moderation.
@@ -34,7 +37,7 @@
 - [Korean (한국어)](https://tokenledger-8x7.pages.dev/ko/) · [Japanese (日本語)](https://tokenledger-8x7.pages.dev/ja/) · [German (Deutsch)](https://tokenledger-8x7.pages.dev/de/) · [French (Français)](https://tokenledger-8x7.pages.dev/fr/) · [Spanish (Español)](https://tokenledger-8x7.pages.dev/es/) · [Portuguese (Português)](https://tokenledger-8x7.pages.dev/pt/)
 
 ## Public Pricing Data API
-- [Machine-Readable JSON Pricing Feed](https://tokenledger-8x7.pages.dev/api/pricing.json): 48 LLM models + 6 embedding models (2026-12-08).
+- [Machine-Readable JSON Pricing Feed](https://tokenledger-8x7.pages.dev/api/pricing.json): 48 LLM models + 6 embedding models (2026-12-21).
 
 ## Model Comparisons & Playbooks
 - [Claude Sonnet 4 vs GPT-4.1 API Cost & Context Comparison (2026)](https://tokenledger-8x7.pages.dev/compare/claude-sonnet-vs-gpt-4-1): Compare per-request, monthly, prompt-cached, and batch API pricing between Anthropic Claude Sonnet 4 and OpenAI GPT-4.1 across real production workloads.
@@ -159,6 +162,8 @@
 - [Multi-Agent Swarm FinOps: Cutting LangGraph & CrewAI Token Burn by 75%+](https://tokenledger-8x7.pages.dev/guides/multi-agent-swarm-orchestration-finops): Why naive all-frontier multi-agent swarms burn 15x more tokens than single prompts, and how tiered Planner/Worker/Critic routing plus compact handoff state tames bills.
 - [Long-Session Agent Context Compaction: Tool Truncation + Rolling Summaries Guide](https://tokenledger-8x7.pages.dev/guides/long-session-context-compaction-finops): How 30–60 turn coding and deep-research agents quietly hit 80K+ context windows—and how hybrid truncation + threshold compaction saves 55–80% without breaking cache prefixes.
 - [Enterprise PTU / GSU vs. Pay-As-You-Go: Hybrid Base+Burst Capacity FinOps](https://tokenledger-8x7.pages.dev/guides/enterprise-ptu-gsu-vs-paygo-capacity-guide): Avoid over-buying idle Azure PTUs or AWS Bedrock Provisioned Throughput by calculating exact utilization break-even and spilling peak bursts to PayGo.
+- [AI Agent API Spend vs. Human Headcount ROI: Building a CFO-Ready 2027 Business Case](https://tokenledger-8x7.pages.dev/guides/ai-agent-roi-vs-human-headcount-business-case): Quantify exact payback period, Year-1 ROI, and break-even automation percentage before committing engineering budget to autonomous AI workflows.
+- [LLM Budget Circuit Breakers: Stopping $10,000 Overnight Runaway Agent Loops](https://tokenledger-8x7.pages.dev/guides/llm-runaway-agent-loop-budget-circuit-breaker-guide): How to size per-user request quotas, soft mini-tier degradation thresholds, and hourly circuit breakers so a single stuck tool loop cannot drain your API balance.
 
 ## Supported Models (48)
 - GPT-5 (OpenAI): $1.25/1M in, $0.125/1M cached, $10/1M out, 400000 ctx
