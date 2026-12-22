@@ -168,7 +168,7 @@ function startServer() {
 async function runBrowserTests() {
   const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const paths = [...sm.matchAll(/<loc>https:\/\/tokenledger-8x7\.pages\.dev([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert(paths.length === 165, `Expected 165 sitemap URLs, got ${paths.length}`);
+  assert(paths.length === 169, `Expected 169 sitemap URLs, got ${paths.length}`);
   assert(paths.every(p => !p.endsWith('.html')), 'sitemap.xml must use extensionless clean URLs (no .html)');
 
   const { srv, origin } = await startServer();
@@ -322,6 +322,12 @@ async function runBrowserTests() {
     await page.goto(`${origin}/tools/llm-budget-alert-circuit-breaker`, { waitUntil: 'domcontentloaded' });
     assert((await page.locator('#cbTableBody tr').count()) === 3);
     assert((await page.textContent('#cbPolicyPreview')).includes('tokenledger-budget-guard'));
+    await page.goto(`${origin}/tools/reasoning-thinking-token-budget`, { waitUntil: 'domcontentloaded' });
+    assert((await page.locator('#rtTableBody tr').count()) === 6);
+    assert((await page.textContent('#kpiRtSave')).includes('/yr'));
+    await page.goto(`${origin}/tools/ai-gateway-fallback-savings`, { waitUntil: 'domcontentloaded' });
+    assert((await page.locator('#gwTableBody tr').count()) === 4);
+    assert((await page.textContent('#gwPolicyPreview')).includes('tokenledger-routing-policy'));
     await page.goto(`${origin}/sponsor`, { waitUntil: 'domcontentloaded' });
     assert((await page.textContent('main')).includes('$250/mo'));
     await page.click('#tlCmdOpen');

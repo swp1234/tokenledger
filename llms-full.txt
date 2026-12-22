@@ -1,9 +1,11 @@
 # TokenLedger — AI & LLM API FinOps Studio
 
-> Browser-private AI & LLM API cost calculator, multi-turn agent burn simulator, SaaS gross margin calculator, AI Agent ROI vs FTE headcount planner, LLM Budget Circuit-Breaker planner, Long-Session Context Compaction ROI planner, Enterprise PTU vs PayGo calculator, AI Guardrail/PII cost planner, Multi-Agent Swarm calculator, Prompt Caching TTL ROI planner, LLM-as-a-Judge eval budgeter, Vector DB comparator, AI coding seat vs BYOK planner, and public JSON pricing feed covering 48 flagship models across 28 interactive workspaces.
+> Browser-private AI & LLM API cost calculator, hidden reasoning token tax planner, AI Gateway fallback ROI calculator, multi-turn agent burn simulator, SaaS gross margin calculator, AI Agent ROI vs FTE headcount planner, LLM Budget Circuit-Breaker planner, Long-Session Context Compaction ROI planner, Enterprise PTU vs PayGo calculator, and public JSON pricing feed covering 48 flagship models across 30 interactive workspaces.
 
 ## Core Interactive Tools
 - [48-Model LLM API Cost Estimator](https://tokenledger-8x7.pages.dev/): Live prompt token counter, prompt caching, 50% batch discounts, model cascade savings, CSV/JSON/PDF export.
+- [Hidden Reasoning & Extended Thinking Token Cost Calculator](https://tokenledger-8x7.pages.dev/tools/reasoning-thinking-token-budget): Quantify hidden chain-of-thought output bills on o3, o4-mini, Claude 4.5, Gemini Deep Think, DeepSeek-R1 & Grok 4 with adaptive effort routing.
+- [AI Gateway & Fallback Routing Savings Calculator](https://tokenledger-8x7.pages.dev/tools/ai-gateway-fallback-savings): Compare LiteLLM, Portkey, Helicone & OpenRouter fees vs semantic cache and mini fallback savings with JSON policy export.
 - [AI Agent API Cost vs Human Headcount ROI Calculator](https://tokenledger-8x7.pages.dev/tools/ai-agent-roi-vs-headcount): Build a CFO-ready business case comparing agent API + eng maintenance against human FTE hours, payback months, and Year-1 ROI.
 - [LLM Monthly Spend Cap & Runaway-Loop Circuit-Breaker Planner](https://tokenledger-8x7.pages.dev/tools/llm-budget-alert-circuit-breaker): Size per-user quotas, 24h runaway-loop blast radius, and export budget-guard JSON policies.
 - [Sponsor TokenLedger & B2B Partnerships](https://tokenledger-8x7.pages.dev/sponsor): Transparent B2B sponsorship tiers for AI gateways, GPU clouds, and observability tools.
@@ -164,6 +166,8 @@
 - [Enterprise PTU / GSU vs. Pay-As-You-Go: Hybrid Base+Burst Capacity FinOps](https://tokenledger-8x7.pages.dev/guides/enterprise-ptu-gsu-vs-paygo-capacity-guide): Avoid over-buying idle Azure PTUs or AWS Bedrock Provisioned Throughput by calculating exact utilization break-even and spilling peak bursts to PayGo.
 - [AI Agent API Spend vs. Human Headcount ROI: Building a CFO-Ready 2027 Business Case](https://tokenledger-8x7.pages.dev/guides/ai-agent-roi-vs-human-headcount-business-case): Quantify exact payback period, Year-1 ROI, and break-even automation percentage before committing engineering budget to autonomous AI workflows.
 - [LLM Budget Circuit Breakers: Stopping $10,000 Overnight Runaway Agent Loops](https://tokenledger-8x7.pages.dev/guides/llm-runaway-agent-loop-budget-circuit-breaker-guide): How to size per-user request quotas, soft mini-tier degradation thresholds, and hourly circuit breakers so a single stuck tool loop cannot drain your API balance.
+- [Hidden Reasoning & Extended Thinking Token Tax: Why o3 and Thinking Models Cost 4x–10x Visible Output](https://tokenledger-8x7.pages.dev/guides/reasoning-token-hidden-cost-extended-thinking-budget-guide): How hidden chain-of-thought reasoning tokens inflate output bills on o3, o4-mini, Claude Extended Thinking, Gemini Deep Think, and DeepSeek-R1 — and how adaptive effort routing cuts spend 50%+.
+- [AI Gateway ROI: Comparing LiteLLM, Portkey, Helicone & OpenRouter Fees vs. Semantic Caching Savings](https://tokenledger-8x7.pages.dev/guides/ai-gateway-semantic-cache-fallback-routing-roi-guide): Quantify when a 5% gateway pass-through fee or fixed platform seat pays for itself through semantic caching, automatic 429 failover, and flagship-to-mini routing.
 
 ## Supported Models (48)
 - GPT-5 (OpenAI): $1.25/1M in, $0.125/1M cached, $10/1M out, 400000 ctx

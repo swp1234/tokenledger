@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="SaGeXV5HO2lva9I9zv9PY--mkPvtS7n29UgDVj5rM9I">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>AI Gateway, Semantic Cache &amp; Fallback Routing ROI Calculator (LiteLLM / Portkey / OpenRouter) | TokenLedger</title>
+  <meta name="description" content="Compare single-provider LLM API spend against multi-provider AI gateways with semantic caching, mini fallback routing, and platform fees — plus export ready-to-deploy routing JSON.">
+  <meta name="dateModified" content="2026-12-21">
+  <link rel="canonical" href="https://tokenledger-8x7.pages.dev/tools/ai-gateway-fallback-savings">
+
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Gateway, Semantic Cache &amp; Fallback Routing ROI Calculator (LiteLLM / Portkey / OpenRouter) | TokenLedger">
+  <meta property="og:description" content="Compare single-provider LLM API spend against multi-provider AI gateways with semantic caching, mini fallback routing, and platform fees — plus export ready-to-deploy routing JSON.">
+  <meta property="og:url" content="https://tokenledger-8x7.pages.dev/tools/ai-gateway-fallback-savings">
+  <meta property="og:image" content="https://tokenledger-8x7.pages.dev/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Gateway, Semantic Cache &amp; Fallback Routing ROI Calculator (LiteLLM / Portkey / OpenRouter) | TokenLedger">
+  <meta name="twitter:description" content="Compare single-provider LLM API spend against multi-provider AI gateways with semantic caching, mini fallback routing, and platform fees — plus export ready-to-deploy routing JSON.">
+  <meta name="twitter:image" content="https://tokenledger-8x7.pages.dev/og-image.png">
+
+  <link rel="stylesheet" href="/css/tokenledger.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "TokenLedger AI Gateway & Fallback Routing Calculator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "url": "https://tokenledger-8x7.pages.dev/tools/ai-gateway-fallback-savings",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do AI gateway platform fees pay for themselves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When semantic caching deflects 20%+ duplicate traffic and simple queries route to a mini fallback model, net monthly savings routinely exceed 45% even after a 5% aggregator fee or $49/mo managed gateway plan."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="tl-header">
+    <div class="tl-nav-inner">
+      <a href="/" class="tl-brand"><span class="tl-logo" aria-hidden="true">TL</span><span>TokenLedger</span></a>
+      <nav class="tl-nav-links" aria-label="Primary">
+        <a href="/">Estimator</a>
+        <a href="/tools/agent-budget">Agent Burn</a>
+        <a href="/tools/mcp-schema-auditor">MCP Tax</a>
+        <a href="/tools/saas-margin" class="active">SaaS Margin</a>
+        <a href="/tools/rag-calculator">RAG TCO</a>
+        <a href="/tools/self-host-vs-api">GPU vs API</a>
+        <a href="/tools/multimodal-budget">Voice & Vision</a>
+        <a href="/tools/token-inspector">Inspector</a>
+      </nav>
+      <div class="tl-nav-actions">
+        <button type="button" id="tlCmdOpen" class="tl-icon-btn" title="Quick Search (Ctrl+K)" aria-label="Quick Search">⌘K</button>
+        <select id="tlCurrencySelect" class="tl-icon-btn" aria-label="Display Currency" style="padding:0 6px;cursor:pointer">
+          <option value="USD">USD $</option>
+          <option value="EUR">EUR €</option>
+          <option value="GBP">GBP £</option>
+          <option value="JPY">JPY ¥</option>
+          <option value="KRW">KRW ₩</option>
+        </select>
+        <button type="button" id="tlThemeToggle" class="tl-icon-btn" aria-label="Toggle Light or Dark Theme">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="tl-wrap">
+  <section class="tl-hero">
+    <div class="tl-kicker">MULTI-PROVIDER FINOPS &bull; GATEWAY &amp; SEMANTIC CACHE ROI</div>
+    <h1>AI Gateway &amp; Fallback Routing Savings Calculator</h1>
+    <p>Benchmark direct single-vendor LLM billing against self-hosted LiteLLM, managed gateways (Portkey, Helicone), and 5% pass-through aggregators (OpenRouter) with semantic caching and automatic mini fallback routing.</p>
+  </section>
+
+  <section class="tl-grid-4">
+    <div class="kpi-card"><div class="kpi-label">Single-Vendor Baseline</div><div class="kpi-val warn" id="kpiGwBase">$0/mo</div><div class="kpi-sub" id="kpiGwBaseSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Gateway Routed Spend</div><div class="kpi-val" id="kpiGwRouted">$0/mo</div><div class="kpi-sub" id="kpiGwRoutedSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Net Monthly Savings</div><div class="kpi-val accent" id="kpiGwNetMo">$0/mo</div><div class="kpi-sub" id="kpiGwNetMoSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Annual Net Savings</div><div class="kpi-val accent" id="kpiGwSaveYr">$0/yr</div><div class="kpi-sub" id="kpiGwSaveYrSub">-</div></div>
+  </section>
+
+  <section class="tl-panel" style="margin-bottom:20px">
+    <h2>Gateway Routing, Cache &amp; Platform Fee Inputs</h2>
+    <div class="tl-row">
+      <div class="tl-field"><label for="gwPrimary">Primary Frontier Model</label><select id="gwPrimary" class="tl-select"></select></div>
+      <div class="tl-field"><label for="gwFallback">Fallback / Simple-Query Model</label><select id="gwFallback" class="tl-select"></select></div>
+      <div class="tl-field"><label for="gwReqs">Daily Requests</label><input id="gwReqs" class="tl-input num" type="number" min="50" step="1000" value="15000"></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-field"><label for="gwInTok">Avg Input Tokens</label><input id="gwInTok" class="tl-input num" type="number" min="100" step="200" value="2400"></div>
+      <div class="tl-field"><label for="gwOutTok">Avg Output Tokens</label><input id="gwOutTok" class="tl-input num" type="number" min="50" step="50" value="550"></div>
+      <div class="tl-field"><label for="gwFeePct">Gateway Markup Fee (%)</label><input id="gwFeePct" class="tl-input num" type="number" min="0" max="15" step="0.5" value="0"></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-field"><label for="gwFixedUsd">Gateway Fixed Fee ($/mo)</label><input id="gwFixedUsd" class="tl-input num" type="number" min="0" step="10" value="49"></div>
+      <div class="tl-field"><label for="gwCache">Semantic Cache Deflection <strong id="gwCacheVal">22%</strong></label><input id="gwCache" class="tl-range" type="range" min="0" max="80" step="2" value="22"></div>
+      <div class="tl-field"><label for="gwRoute">Routed to Fallback Model <strong id="gwRouteVal">55%</strong></label><input id="gwRoute" class="tl-range" type="range" min="0" max="95" step="5" value="55"></div>
+    </div>
+    <div class="tl-btn-bar"><button type="button" id="btnGwCopyJson" class="tl-btn tl-btn-primary">Copy Gateway Routing Policy JSON</button></div>
+  </section>
+
+  <section class="tl-grid-2">
+    <div class="tl-panel">
+      <h2>Gateway Architecture Cost Comparison</h2>
+      <div class="tl-table-wrap"><table class="tl-table" style="min-width:480px"><thead><tr><th>Architecture</th><th>Gateway Fee</th><th>Total Spend</th><th>Net Savings</th><th>Notes</th></tr></thead><tbody id="gwTableBody"></tbody></table></div>
+    </div>
+    <div class="tl-panel">
+      <h2>Ready-to-Deploy Gateway Routing JSON</h2>
+      <pre id="gwPolicyPreview" style="margin:0;padding:14px;border-radius:10px;background:var(--bg-input);border:1px solid var(--line);overflow:auto;font-family:var(--mono);font-size:0.82rem;line-height:1.5"></pre>
+    </div>
+  </section>
+  <section class="tl-resources" aria-label="Recommended AI Engineering and FinOps Books">
+    <h2>Recommended AI Engineering &amp; Cloud FinOps Books</h2>
+    <div class="tl-res-grid">
+      <a class="tl-res-item" href="https://www.amazon.com/dp/1098166302?tag=dopabrain-20" target="_blank" rel="noopener noreferrer nofollow sponsored">
+        <strong>AI Engineering</strong>
+        <span>Chip Huyen (O’Reilly) • Production architecture for foundation models, evaluation, RAG, and latency/cost budgets.</span>
+        <span class="tl-res-cta">View on Amazon ↗</span>
+      </a>
+      <a class="tl-res-item" href="https://www.amazon.com/dp/1098150724?tag=dopabrain-20" target="_blank" rel="noopener noreferrer nofollow sponsored">
+        <strong>Cloud FinOps (2nd Ed.)</strong>
+        <span>J.R. Storment &amp; Mike Fuller (O’Reilly) • Collaborative cloud &amp; AI unit-economics governance for engineering teams.</span>
+        <span class="tl-res-cta">View on Amazon ↗</span>
+      </a>
+      <a class="tl-res-item" href="https://www.amazon.com/dp/1098161769?tag=dopabrain-20" target="_blank" rel="noopener noreferrer nofollow sponsored">
+        <strong>Building LLMs for Production</strong>
+        <span>Louis-François Bouchard &amp; Louie Peters • Practical prompting, caching, RAG, and cost-aware inference routing.</span>
+        <span class="tl-res-cta">View on Amazon ↗</span>
+      </a>
+    </div>
+    <p class="tl-disclosure">Editorial note: Curated technical books for AI engineers and FinOps teams. Amazon links include affiliate tag dopabrain-20 (no extra cost to you) and help keep TokenLedger 100% free and ad-free. Interested in reaching AI engineering &amp; FinOps leads? <a href="/sponsor" style="color:var(--accent);font-weight:700">Sponsor TokenLedger ($150–$250/mo) →</a> · More browser-private tools: <a href="https://dopabrain.com/stress-check/?utm_source=tokenledger&amp;utm_medium=ecosystem&amp;utm_campaign=v11" target="_blank" rel="noopener" style="color:var(--accent-2)">DopaBrain Stress Check</a> &amp; <a href="https://dopabrain.com/portal/tools/wellness-lab.html?utm_source=tokenledger&amp;utm_medium=ecosystem&amp;utm_campaign=v11" target="_blank" rel="noopener" style="color:var(--accent-2)">225 Wellness Labs ↗</a>.</p>
+  </section>
+  </main>
+
+  <footer class="tl-footer">
+    <div class="tl-footer-inner">
+      <div><strong>TokenLedger</strong> &bull; 100% Browser-Private AI &amp; LLM FinOps Studio &bull; Pricing snapshot: 2026-12-21</div>
+      <div>
+        <a href="/about">Methodology</a>
+        <a href="/sponsor">Sponsor / Partner</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/api/pricing.json">Pricing JSON</a>
+        <a href="https://github.com/swp1234/tokenledger" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/pricing-engine.js"></script>
+  <script src="/js/ui-shell.js"></script>
+  <script src="/js/ai-gateway-fallback-savings.js" defer></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5b25f3b3091241dfbaf9f4ff2f1f6cdb"}'></script>
+</body>
+</html>

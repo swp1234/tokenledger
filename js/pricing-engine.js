@@ -1740,6 +1740,135 @@
     };
   }
 
+  // Hidden Reasoning & Extended Thinking Token Cost Calculator
+  function calcReasoningTokenBudget(opts) {
+    var model = getModel(opts.modelId || 'o3');
+    var dailyReqs = clamp(opts.dailyReqs || 2500, 10, 5000000);
+    var inputTokens = clamp(opts.inputTokens || 3000, 100, 500000);
+    var visibleOutTokens = clamp(opts.visibleOutTokens || 700, 50, 50000);
+    var thinkingTokens = clamp(opts.thinkingTokens != null ? opts.thinkingTokens : 4500, 0, 128000);
+    var cacheHitRate = clamp(opts.cacheHitRate != null ? opts.cacheHitRate : 50, 0, 95);
+    var adaptiveLowPct = clamp(opts.adaptiveLowPct != null ? opts.adaptiveLowPct : 65, 0, 95);
+
+    var calcForThinking = function (m, thinkTok) {
+      var res = calcModelWorkload(m, {
+        inputTokens: inputTokens,
+        outputTokens: visibleOutTokens + thinkTok,
+        dailyRequests: dailyReqs,
+        cacheHitRate: cacheHitRate,
+        useBatch: false
+      });
+      var baseOnly = calcModelWorkload(m, {
+        inputTokens: inputTokens,
+        outputTokens: visibleOutTokens,
+        dailyRequests: dailyReqs,
+        cacheHitRate: cacheHitRate,
+        useBatch: false
+      });
+      return {
+        monthly: res.monthly,
+        perReq: res.perReq,
+        hiddenMonthly: Math.max(0, res.monthly - baseOnly.monthly),
+        hiddenSharePct: res.monthly > 0 ? ((res.monthly - baseOnly.monthly) / res.monthly) * 100 : 0
+      };
+    };
+
+    var current = calcForThinking(model, thinkingTokens);
+    var lowRun = calcForThinking(model, Math.round(thinkingTokens * 0.25));
+    var adaptiveMonthly = current.monthly * (1 - adaptiveLowPct / 100) + lowRun.monthly * (adaptiveLowPct / 100);
+    var annualAdaptiveSavings = Math.max(0, (current.monthly - adaptiveMonthly) * 12);
+
+    var peerIds = ['o3', 'o4-mini', 'claude-sonnet-4.5', 'gemini-2.5-pro-think', 'deepseek-r1', 'grok-4'];
+    var comparison = peerIds.map(function (id) {
+      var m = getModel(id);
+      var r = calcForThinking(m, thinkingTokens);
+      return {
+        id: m.id,
+        name: m.name,
+        provider: m.provider,
+        outputRate: m.output,
+        monthly: r.monthly,
+        hiddenMonthly: r.hiddenMonthly,
+        hiddenSharePct: r.hiddenSharePct
+      };
+    }).sort(function (a, b) { return a.monthly - b.monthly; });
+
+    return {
+      model: model,
+      thinkingMultiplier: visibleOutTokens > 0 ? thinkingTokens / visibleOutTokens : 0,
+      monthlyCost: current.monthly,
+      hiddenMonthlyCost: current.hiddenMonthly,
+      hiddenSharePct: current.hiddenSharePct,
+      adaptiveMonthly: adaptiveMonthly,
+      annualAdaptiveSavings: annualAdaptiveSavings,
+      comparison: comparison
+    };
+  }
+
+  // AI Gateway, Semantic Cache & Multi-Provider Fallback Routing Savings
+  function calcGatewayRoutingSavings(opts) {
+    var primary = getModel(opts.primaryId || 'claude-sonnet-4.5');
+    var fallback = getModel(opts.fallbackId || 'gpt-5-mini');
+    var dailyReqs = clamp(opts.dailyReqs || 15000, 50, 10000000);
+    var inputTokens = clamp(opts.inputTokens || 2400, 100, 500000);
+    var outputTokens = clamp(opts.outputTokens || 550, 50, 50000);
+    var semanticCachePct = clamp(opts.semanticCachePct != null ? opts.semanticCachePct : 22, 0, 80);
+    var fallbackRoutePct = clamp(opts.fallbackRoutePct != null ? opts.fallbackRoutePct : 55, 0, 95);
+    var gatewayFeePct = clamp(opts.gatewayFeePct != null ? opts.gatewayFeePct : 0, 0, 15);
+    var gatewayFixedUsd = clamp(opts.gatewayFixedUsd != null ? opts.gatewayFixedUsd : 49, 0, 10000);
+
+    var rawPrimary = calcModelWorkload(primary, {
+      inputTokens: inputTokens,
+      outputTokens: outputTokens,
+      dailyRequests: dailyReqs,
+      cacheHitRate: 40,
+      useBatch: false
+    });
+    var uncachedReqs = dailyReqs * (1 - semanticCachePct / 100);
+    var routedPrimaryReqs = uncachedReqs * (1 - fallbackRoutePct / 100);
+    var routedFallbackReqs = uncachedReqs * (fallbackRoutePct / 100);
+
+    var pCost = calcModelWorkload(primary, { inputTokens: inputTokens, outputTokens: outputTokens, dailyRequests: routedPrimaryReqs, cacheHitRate: 50, useBatch: false }).monthly;
+    var fCost = calcModelWorkload(fallback, { inputTokens: inputTokens, outputTokens: outputTokens, dailyRequests: routedFallbackReqs, cacheHitRate: 50, useBatch: false }).monthly;
+    var rawApiAfter = pCost + fCost;
+    var gwOverhead = rawApiAfter * (gatewayFeePct / 100) + gatewayFixedUsd;
+    var totalAfter = rawApiAfter + gwOverhead;
+    var netMonthlySavings = rawPrimary.monthly - totalAfter;
+    var annualSavings = netMonthlySavings * 12;
+    var savingsPct = rawPrimary.monthly > 0 ? (netMonthlySavings / rawPrimary.monthly) * 100 : 0;
+
+    var tiers = [
+      { name: 'Direct Single-Provider (No Gateway)', monthly: rawPrimary.monthly, overhead: 0, netSavings: 0, note: '100% ' + primary.name },
+      { name: 'Self-Hosted LiteLLM + Semantic Cache', monthly: rawApiAfter + 45, overhead: 45, netSavings: rawPrimary.monthly - (rawApiAfter + 45), note: '0% markup + $45/mo container' },
+      { name: 'Managed Gateway (Portkey / Helicone)', monthly: totalAfter, overhead: gwOverhead, netSavings: netMonthlySavings, note: gatewayFeePct + '% + ' + formatUsd(gatewayFixedUsd) + '/mo' },
+      { name: 'Unified Aggregator (5% Platform Fee)', monthly: rawApiAfter * 1.05, overhead: rawApiAfter * 0.05, netSavings: rawPrimary.monthly - (rawApiAfter * 1.05), note: 'Zero fixed seat fee, 5% pass-through' }
+    ];
+
+    var routingJson = JSON.stringify({
+      gateway: 'tokenledger-routing-policy',
+      semanticCache: { enabled: semanticCachePct > 0, similarityThreshold: 0.94, targetHitPct: semanticCachePct },
+      routing: {
+        primaryModel: primary.id,
+        fallbackModel: fallback.id,
+        simpleQueryRoutePct: fallbackRoutePct,
+        failoverOn429Or5xx: true
+      }
+    }, null, 2);
+
+    return {
+      primary: primary,
+      fallback: fallback,
+      baselineMonthly: rawPrimary.monthly,
+      routedMonthly: totalAfter,
+      gatewayOverhead: gwOverhead,
+      netMonthlySavings: netMonthlySavings,
+      annualSavings: annualSavings,
+      savingsPct: savingsPct,
+      tiers: tiers,
+      routingJson: routingJson
+    };
+  }
+
   return {
     MODELS: MODELS,
     EMBEDDINGS: EMBEDDINGS,
@@ -1791,6 +1920,8 @@
     calcPtuVsPaygo: calcPtuVsPaygo,
     calcAgentRoiVsFte: calcAgentRoiVsFte,
     calcBudgetCircuitBreaker: calcBudgetCircuitBreaker,
+    calcReasoningTokenBudget: calcReasoningTokenBudget,
+    calcGatewayRoutingSavings: calcGatewayRoutingSavings,
     formatUsd: formatUsd,
     formatInt: formatInt
   };

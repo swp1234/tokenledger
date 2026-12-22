@@ -607,6 +607,26 @@ const GUIDES = [
       { h2: '2. Three-Layer Spend Defense: Per-User Quota + Soft Degrade + Hard Hourly Cap', p: 'Pair a 75% soft alert (auto-degrading non-critical traffic to mini/flash tiers) with a hard hourly circuit breaker at 2.5x average burn rate and explicit max-loop trace limits.' }
     ],
     ctaHref: '/tools/llm-budget-alert-circuit-breaker', ctaLabel: 'Generate Circuit-Breaker Policy JSON →'
+  },
+  {
+    slug: 'reasoning-token-hidden-cost-extended-thinking-budget-guide',
+    title: 'Hidden Reasoning & Extended Thinking Token Tax: Why o3 and Thinking Models Cost 4x–10x Visible Output',
+    desc: 'How hidden chain-of-thought reasoning tokens inflate output bills on o3, o4-mini, Claude Extended Thinking, Gemini Deep Think, and DeepSeek-R1 — and how adaptive effort routing cuts spend 50%+.',
+    sections: [
+      { h2: '1. Visible Answer Tokens Are Only the Tip of the Iceberg', p: 'Reasoning models bill hidden internal chain-of-thought tokens at full output-token rates. A crisp 700-token final answer frequently burns 3,500–8,000 hidden reasoning tokens behind the scenes.' },
+      { h2: '2. Adaptive Low/High Effort Routing', p: 'Routing routine 65% queries to low reasoning effort (25% thinking budget) while reserving deep thinking exclusively for hard multi-step synthesis typically cuts monthly reasoning spend by 45–55% without losing quality.' }
+    ],
+    ctaHref: '/tools/reasoning-thinking-token-budget', ctaLabel: 'Calculate Hidden Reasoning Tax →'
+  },
+  {
+    slug: 'ai-gateway-semantic-cache-fallback-routing-roi-guide',
+    title: 'AI Gateway ROI: Comparing LiteLLM, Portkey, Helicone & OpenRouter Fees vs. Semantic Caching Savings',
+    desc: 'Quantify when a 5% gateway pass-through fee or fixed platform seat pays for itself through semantic caching, automatic 429 failover, and flagship-to-mini routing.',
+    sections: [
+      { h2: '1. When a 5% Gateway Fee Beats Direct API Billing', p: 'If an AI gateway deflects even 18–25% of repetitive prompts via semantic caching and routes 50% of lightweight requests to a mini tier, net monthly LLM spend drops 45–65% — dwarfing a 5% or $49/mo gateway fee.' },
+      { h2: '2. Zero-Downtime 429/5xx Multi-Provider Failover', p: 'Declaring explicit primary/fallback routing policies insulates customer-facing SLAs from single-vendor rate-limit spikes while preserving deterministic unit economics.' }
+    ],
+    ctaHref: '/tools/ai-gateway-fallback-savings', ctaLabel: 'Simulate Gateway Routing Savings →'
   }
 ];
 
@@ -789,6 +809,8 @@ registerPage('/', 'index.html', renderShell({
       <a class="tl-link-card" href="/tools/enterprise-ptu-vs-paygo"><strong>Enterprise PTU / GSU vs. PayGo</strong><span>Calculate Azure PTU / Bedrock Provisioned utilization break-even and Hybrid Base+Burst TCO.</span><em>Compare PTU vs PayGo →</em></a>
       <a class="tl-link-card" href="/tools/ai-agent-roi-vs-headcount"><strong>AI Agent ROI vs. Human FTE Headcount</strong><span>Build a CFO-ready business case comparing agent API + eng cost against FTE hours &amp; payback months.</span><em>Calculate Agent ROI →</em></a>
       <a class="tl-link-card" href="/tools/llm-budget-alert-circuit-breaker"><strong>LLM Spend Cap &amp; Loop Circuit Breaker</strong><span>Size per-user quotas, 24h runaway-loop blast radius, and export ready-to-paste budget-guard JSON.</span><em>Generate Guard JSON →</em></a>
+      <a class="tl-link-card" href="/tools/reasoning-thinking-token-budget"><strong>Hidden Reasoning &amp; Thinking Token Tax</strong><span>Quantify hidden chain-of-thought output spend on o3, DeepSeek-R1, Claude &amp; Gemini Deep Think.</span><em>Model Thinking Cost →</em></a>
+      <a class="tl-link-card" href="/tools/ai-gateway-fallback-savings"><strong>AI Gateway &amp; Fallback Routing ROI</strong><span>Compare LiteLLM, Portkey, Helicone &amp; OpenRouter fees against semantic cache &amp; mini fallback savings.</span><em>Simulate Gateway ROI →</em></a>
       <a class="tl-link-card" href="/tools/token-inspector"><strong>Context &amp; JSON Minifier Inspector</strong><span>Inspect OpenAI/Claude/Gemini tokens and minify tool JSON schemas for instant savings.</span><em>Open Inspector →</em></a>
     </div>
     <div class="tl-pills" style="margin-top:14px">
@@ -2331,6 +2353,114 @@ registerPage('/tools/llm-budget-alert-circuit-breaker', 'tools/llm-budget-alert-
   </section>`
 }), '0.9');
 
+// --- PAGE 29: HIDDEN REASONING & EXTENDED THINKING TOKEN BUDGET ---
+registerPage('/tools/reasoning-thinking-token-budget', 'tools/reasoning-thinking-token-budget.html', renderShell({
+  path: '/tools/reasoning-thinking-token-budget',
+  active: 'agent',
+  title: 'Hidden Reasoning & Extended Thinking Token Cost Calculator (o3, R1, Claude, Gemini)',
+  description: 'Calculate hidden chain-of-thought thinking token costs across OpenAI o3, o4-mini, Claude 4.5, Gemini 2.5 Deep Think, DeepSeek-R1, and Grok 4 — plus adaptive effort routing savings.',
+  scripts: ['/js/reasoning-thinking-token-budget.js'],
+  schemaGraph: [
+    { '@type': 'SoftwareApplication', name: 'TokenLedger Reasoning & Extended Thinking Token Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/reasoning-thinking-token-budget`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'Are hidden reasoning or thinking tokens billed at output token rates?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. OpenAI o3/o4-mini, Anthropic Extended Thinking, Gemini Thinking, and DeepSeek-R1 bill internal reasoning tokens at full output-token pricing, often multiplying effective output cost by 4x to 10x.' } }
+    ] }
+  ],
+  body: `  <section class="tl-hero">
+    <div class="tl-kicker">REASONING FINOPS &bull; HIDDEN CHAIN-OF-THOUGHT TAX</div>
+    <h1>Reasoning &amp; Extended Thinking Token Cost Calculator</h1>
+    <p>Quantify the hidden chain-of-thought multiplier behind OpenAI o3, o4-mini, Claude 4.5, Gemini 2.5 Deep Think, DeepSeek-R1, and Grok 4 — and model annual savings from adaptive low/high reasoning effort routing.</p>
+  </section>
+
+  <section class="tl-grid-4">
+    <div class="kpi-card"><div class="kpi-label">Total Monthly Bill</div><div class="kpi-val warn" id="kpiRtMonthly">$0/mo</div><div class="kpi-sub" id="kpiRtMonthlySub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Hidden Thinking Tax</div><div class="kpi-val" id="kpiRtHidden">$0/mo</div><div class="kpi-sub" id="kpiRtHiddenSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Thinking Multiplier</div><div class="kpi-val" id="kpiRtMult">0x</div><div class="kpi-sub" id="kpiRtMultSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Adaptive Routing Savings</div><div class="kpi-val accent" id="kpiRtSave">$0/yr</div><div class="kpi-sub" id="kpiRtSaveSub">-</div></div>
+  </section>
+
+  <section class="tl-panel" style="margin-bottom:20px">
+    <h2>Reasoning Workload &amp; Adaptive Effort Inputs</h2>
+    <div class="tl-row">
+      <div class="tl-field"><label for="rtModel">Primary Reasoning Model</label><select id="rtModel" class="tl-select"></select></div>
+      <div class="tl-field"><label for="rtReqs">Daily Requests</label><input id="rtReqs" class="tl-input num" type="number" min="10" step="250" value="2500"></div>
+      <div class="tl-field"><label for="rtInTok">Input Tokens / Req</label><input id="rtInTok" class="tl-input num" type="number" min="100" step="500" value="3000"></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-field"><label for="rtOutTok">Visible Output Tokens</label><input id="rtOutTok" class="tl-input num" type="number" min="50" step="100" value="700"></div>
+      <div class="tl-field"><label for="rtThinkTok">Hidden Thinking Tokens</label><input id="rtThinkTok" class="tl-input num" type="number" min="0" step="500" value="4500"></div>
+      <div class="tl-field"><label for="rtCache">Prompt Cache Hit <strong id="rtCacheVal">50%</strong></label><input id="rtCache" class="tl-range" type="range" min="0" max="95" step="5" value="50"></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-field"><label for="rtAdapt">Low-Effort Routable Queries <strong id="rtAdaptVal">65%</strong></label><input id="rtAdapt" class="tl-range" type="range" min="0" max="95" step="5" value="65"></div>
+    </div>
+    <div class="tl-btn-bar"><button type="button" id="btnRtCopyMd" class="tl-btn tl-btn-primary">Copy Reasoning Cost Memo (Markdown)</button></div>
+  </section>
+
+  <section class="tl-panel">
+    <h2>6-Model Reasoning &amp; Extended Thinking Comparison</h2>
+    <div class="tl-table-wrap"><table class="tl-table" style="min-width:600px"><thead><tr><th>Reasoning Model</th><th>Output Rate</th><th>Hidden Thinking / Mo</th><th>Thinking % of Bill</th><th>Total Monthly</th></tr></thead><tbody id="rtTableBody"></tbody></table></div>
+  </section>`
+}), '0.9');
+
+// --- PAGE 30: AI GATEWAY & FALLBACK ROUTING SAVINGS ---
+registerPage('/tools/ai-gateway-fallback-savings', 'tools/ai-gateway-fallback-savings.html', renderShell({
+  path: '/tools/ai-gateway-fallback-savings',
+  active: 'saas',
+  title: 'AI Gateway, Semantic Cache & Fallback Routing ROI Calculator (LiteLLM / Portkey / OpenRouter)',
+  description: 'Compare single-provider LLM API spend against multi-provider AI gateways with semantic caching, mini fallback routing, and platform fees — plus export ready-to-deploy routing JSON.',
+  scripts: ['/js/ai-gateway-fallback-savings.js'],
+  schemaGraph: [
+    { '@type': 'SoftwareApplication', name: 'TokenLedger AI Gateway & Fallback Routing Calculator', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${ORIGIN}/tools/ai-gateway-fallback-savings`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'Do AI gateway platform fees pay for themselves?', acceptedAnswer: { '@type': 'Answer', text: 'When semantic caching deflects 20%+ duplicate traffic and simple queries route to a mini fallback model, net monthly savings routinely exceed 45% even after a 5% aggregator fee or $49/mo managed gateway plan.' } }
+    ] }
+  ],
+  body: `  <section class="tl-hero">
+    <div class="tl-kicker">MULTI-PROVIDER FINOPS &bull; GATEWAY &amp; SEMANTIC CACHE ROI</div>
+    <h1>AI Gateway &amp; Fallback Routing Savings Calculator</h1>
+    <p>Benchmark direct single-vendor LLM billing against self-hosted LiteLLM, managed gateways (Portkey, Helicone), and 5% pass-through aggregators (OpenRouter) with semantic caching and automatic mini fallback routing.</p>
+  </section>
+
+  <section class="tl-grid-4">
+    <div class="kpi-card"><div class="kpi-label">Single-Vendor Baseline</div><div class="kpi-val warn" id="kpiGwBase">$0/mo</div><div class="kpi-sub" id="kpiGwBaseSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Gateway Routed Spend</div><div class="kpi-val" id="kpiGwRouted">$0/mo</div><div class="kpi-sub" id="kpiGwRoutedSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Net Monthly Savings</div><div class="kpi-val accent" id="kpiGwNetMo">$0/mo</div><div class="kpi-sub" id="kpiGwNetMoSub">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Annual Net Savings</div><div class="kpi-val accent" id="kpiGwSaveYr">$0/yr</div><div class="kpi-sub" id="kpiGwSaveYrSub">-</div></div>
+  </section>
+
+  <section class="tl-panel" style="margin-bottom:20px">
+    <h2>Gateway Routing, Cache &amp; Platform Fee Inputs</h2>
+    <div class="tl-row">
+      <div class="tl-field"><label for="gwPrimary">Primary Frontier Model</label><select id="gwPrimary" class="tl-select"></select></div>
+      <div class="tl-field"><label for="gwFallback">Fallback / Simple-Query Model</label><select id="gwFallback" class="tl-select"></select></div>
+      <div class="tl-field"><label for="gwReqs">Daily Requests</label><input id="gwReqs" class="tl-input num" type="number" min="50" step="1000" value="15000"></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-field"><label for="gwInTok">Avg Input Tokens</label><input id="gwInTok" class="tl-input num" type="number" min="100" step="200" value="2400"></div>
+      <div class="tl-field"><label for="gwOutTok">Avg Output Tokens</label><input id="gwOutTok" class="tl-input num" type="number" min="50" step="50" value="550"></div>
+      <div class="tl-field"><label for="gwFeePct">Gateway Markup Fee (%)</label><input id="gwFeePct" class="tl-input num" type="number" min="0" max="15" step="0.5" value="0"></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-field"><label for="gwFixedUsd">Gateway Fixed Fee ($/mo)</label><input id="gwFixedUsd" class="tl-input num" type="number" min="0" step="10" value="49"></div>
+      <div class="tl-field"><label for="gwCache">Semantic Cache Deflection <strong id="gwCacheVal">22%</strong></label><input id="gwCache" class="tl-range" type="range" min="0" max="80" step="2" value="22"></div>
+      <div class="tl-field"><label for="gwRoute">Routed to Fallback Model <strong id="gwRouteVal">55%</strong></label><input id="gwRoute" class="tl-range" type="range" min="0" max="95" step="5" value="55"></div>
+    </div>
+    <div class="tl-btn-bar"><button type="button" id="btnGwCopyJson" class="tl-btn tl-btn-primary">Copy Gateway Routing Policy JSON</button></div>
+  </section>
+
+  <section class="tl-grid-2">
+    <div class="tl-panel">
+      <h2>Gateway Architecture Cost Comparison</h2>
+      <div class="tl-table-wrap"><table class="tl-table" style="min-width:480px"><thead><tr><th>Architecture</th><th>Gateway Fee</th><th>Total Spend</th><th>Net Savings</th><th>Notes</th></tr></thead><tbody id="gwTableBody"></tbody></table></div>
+    </div>
+    <div class="tl-panel">
+      <h2>Ready-to-Deploy Gateway Routing JSON</h2>
+      <pre id="gwPolicyPreview" style="margin:0;padding:14px;border-radius:10px;background:var(--bg-input);border:1px solid var(--line);overflow:auto;font-family:var(--mono);font-size:0.82rem;line-height:1.5"></pre>
+    </div>
+  </section>`
+}), '0.9');
+
 // --- DEDICATED B2B SPONSORSHIP & ECOSYSTEM PAGE (/sponsor) ---
 registerPage('/sponsor', 'sponsor.html', renderShell({
   path: '/sponsor',
@@ -2344,7 +2474,7 @@ registerPage('/sponsor', 'sponsor.html', renderShell({
   body: `  <section class="tl-hero">
     <div class="tl-kicker">B2B PARTNERSHIPS &bull; HIGH-INTENT AI FINOPS AUDIENCE</div>
     <h1>Sponsor TokenLedger</h1>
-    <p>Reach technical founders, AI platform engineers, and FinOps architects actively comparing LLM APIs, GPU clouds, prompt-caching gateways, and vector databases across <strong>28 interactive workspaces</strong> and <strong>165 static pages</strong>.</p>
+    <p>Reach technical founders, AI platform engineers, and FinOps architects actively comparing LLM APIs, GPU clouds, prompt-caching gateways, and vector databases across <strong>30 interactive workspaces</strong> and <strong>169 static pages</strong>.</p>
     <div class="tl-btn-bar">
       <a class="tl-btn tl-btn-primary" href="mailto:woodori1234@gmail.com?subject=TokenLedger%20B2B%20Sponsorship%20Inquiry">Book a Sponsor Slot (Email) →</a>
       <a class="tl-btn" href="${REPO_URL}" target="_blank" rel="noopener">Open Partnership Thread on GitHub ↗</a>
@@ -2380,11 +2510,11 @@ registerPage('/sponsor', 'sponsor.html', renderShell({
           <span>Zero-signup Pomodoro, dopamine detox, deep-work transition &amp; burnout recovery micro-tools across 12 languages.</span>
           <em>Explore 225 Labs ↗</em>
         </a>
-        <div class="tl-link-card" style="cursor:default">
-          <strong>DopaTools Local Chrome Extensions (PromptVault · CommentPulse · ReviewRadar)</strong>
-          <span>100% local in-browser Markdown/Obsidian exporter for ChatGPT/Claude/Gemini/Perplexity, YouTube comment intent miner, and Amazon/Coupang review pain-point analyzer.</span>
-          <em>Powered by license.dopabrain.com</em>
-        </div>
+        <a class="tl-link-card" href="https://dopabrain.com/dopatools/?utm_source=tokenledger&amp;utm_medium=sponsor_page&amp;utm_campaign=v12" target="_blank" rel="noopener">
+          <strong>DopaTools Local Chrome Extensions &amp; 4 Live Web Demos</strong>
+          <span>100% local in-browser Markdown/Obsidian exporter (PromptVault $19), YouTube comment intent miner (CommentPulse $24), Amazon/Coupang review pain-point analyzer (ReviewRadar $29), and 30-Day Reset Workbook ($4.90).</span>
+          <em>Try 4 Free Web Demos ↗</em>
+        </a>
       </div>
     </div>
   </section>`
@@ -2918,10 +3048,12 @@ writeFile('_headers', `/*
 
 const llmsTxt = `# TokenLedger — AI & LLM API FinOps Studio
 
-> Browser-private AI & LLM API cost calculator, multi-turn agent burn simulator, SaaS gross margin calculator, AI Agent ROI vs FTE headcount planner, LLM Budget Circuit-Breaker planner, Long-Session Context Compaction ROI planner, Enterprise PTU vs PayGo calculator, AI Guardrail/PII cost planner, Multi-Agent Swarm calculator, Prompt Caching TTL ROI planner, LLM-as-a-Judge eval budgeter, Vector DB comparator, AI coding seat vs BYOK planner, and public JSON pricing feed covering ${ENGINE.MODELS.length} flagship models across 28 interactive workspaces.
+> Browser-private AI & LLM API cost calculator, hidden reasoning token tax planner, AI Gateway fallback ROI calculator, multi-turn agent burn simulator, SaaS gross margin calculator, AI Agent ROI vs FTE headcount planner, LLM Budget Circuit-Breaker planner, Long-Session Context Compaction ROI planner, Enterprise PTU vs PayGo calculator, and public JSON pricing feed covering ${ENGINE.MODELS.length} flagship models across 30 interactive workspaces.
 
 ## Core Interactive Tools
 - [${ENGINE.MODELS.length}-Model LLM API Cost Estimator](${ORIGIN}/): Live prompt token counter, prompt caching, 50% batch discounts, model cascade savings, CSV/JSON/PDF export.
+- [Hidden Reasoning & Extended Thinking Token Cost Calculator](${ORIGIN}/tools/reasoning-thinking-token-budget): Quantify hidden chain-of-thought output bills on o3, o4-mini, Claude 4.5, Gemini Deep Think, DeepSeek-R1 & Grok 4 with adaptive effort routing.
+- [AI Gateway & Fallback Routing Savings Calculator](${ORIGIN}/tools/ai-gateway-fallback-savings): Compare LiteLLM, Portkey, Helicone & OpenRouter fees vs semantic cache and mini fallback savings with JSON policy export.
 - [AI Agent API Cost vs Human Headcount ROI Calculator](${ORIGIN}/tools/ai-agent-roi-vs-headcount): Build a CFO-ready business case comparing agent API + eng maintenance against human FTE hours, payback months, and Year-1 ROI.
 - [LLM Monthly Spend Cap & Runaway-Loop Circuit-Breaker Planner](${ORIGIN}/tools/llm-budget-alert-circuit-breaker): Size per-user quotas, 24h runaway-loop blast radius, and export budget-guard JSON policies.
 - [Sponsor TokenLedger & B2B Partnerships](${ORIGIN}/sponsor): Transparent B2B sponsorship tiers for AI gateways, GPU clouds, and observability tools.
